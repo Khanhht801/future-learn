@@ -16,6 +16,8 @@ export function SiteHeader() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const desktop = useMediaQuery('(min-width: 1200px)');
   const activeSection = useActiveSection();
+  const fullName = session?.user.user_metadata?.full_name;
+  const accountName = (typeof fullName === 'string' && fullName.trim()) || session?.user.email || 'Tài khoản';
 
   useEffect(() => {
     if (!supabase) return;
@@ -26,7 +28,8 @@ export function SiteHeader() {
   const accountControl = (mobile = false) => session ? (
     <>
       <a className="site-header__account" href="./dashboard/" aria-label="Tài khoản – vào Góc học tập" title="Vào Góc học tập">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1" /></svg>
+        <span className="site-header__account-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1" /></svg></span>
+        <span className="site-header__account-name">{accountName}</span>
       </a>
       <button type="button" className="site-header__auth" onClick={() => void supabase?.auth.signOut()}>Đăng xuất</button>
     </>
