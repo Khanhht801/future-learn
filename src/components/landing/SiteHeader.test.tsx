@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, expect, it, vi } from 'vitest';
 import { SiteHeader } from './SiteHeader';
 
-const auth = vi.hoisted(() => ({ onAuthStateChange: vi.fn(), signOut: vi.fn() }));
+const auth = vi.hoisted(() => ({ onAuthStateChange: vi.fn() }));
 vi.mock('../../supabase', () => ({ supabase: { auth } }));
 vi.mock('../../hooks/useActiveSection', () => ({ useActiveSection: () => null }));
 vi.mock('../../hooks/useMediaQuery', () => ({ useMediaQuery: () => false }));
@@ -24,10 +24,9 @@ it('shows the account link after sign-in and restores login after sign-out', () 
   const mobileAccount = within(document.getElementById('mobile-menu')!).getByRole('link', { name: 'T\u00e0i kho\u1ea3n \u2013 v\u00e0o G\u00f3c h\u1ecdc t\u1eadp' });
   expect(mobileAccount.getAttribute('href')).toBe('./dashboard/');
   expect(mobileAccount.textContent).toContain('Nguyễn An');
+  expect(screen.queryByRole('button', { name: 'Đăng xuất' })).toBeNull();
   act(() => change('USER_UPDATED', { user: { id: 'learner', email: 'an@example.com', user_metadata: {} } }));
   expect(account.textContent).toContain('an@example.com');
-  fireEvent.click(screen.getAllByRole('button', { name: '\u0110\u0103ng xu\u1ea5t' })[0]);
-  expect(auth.signOut).toHaveBeenCalledOnce();
   act(() => change('SIGNED_OUT', null));
   expect(screen.getByRole('button', { name: '\u0110\u0103ng nh\u1eadp' })).toBeTruthy();
 });
