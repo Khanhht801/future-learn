@@ -22,10 +22,20 @@
 .auth-dialog button:focus-visible, .site-header__auth:focus-visible { outline: 3px solid #00a6ff; outline-offset: 2px; }
 @media (max-width: 575px) { .auth-dialog { padding: 1.75rem 1.25rem; } .auth-intro h2 { font-size: 1.4rem; } .site-header__drawer-cta { flex-wrap: wrap; } }
 
-.site-header__account { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; color: var(--primary-blue-1); font-family: var(--font-display); font-weight: 700; text-decoration: none; }
+.site-header__account-wrap { position: relative; min-width: 0; }
+.site-header__account { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--primary-blue-1); font-family: var(--font-display); font-weight: 700; text-align: left; cursor: pointer; }
 .site-header__account-icon { display: grid; flex: 0 0 42px; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #edf8ff; }
 .site-header__account-name { overflow-wrap: anywhere; }
 .site-header__account:hover { color: var(--primary-blue-2); }
 .site-header__account:hover .site-header__account-icon { background: #d9f1ff; }
 .site-header__account:focus-visible { outline: 3px solid #00a6ff; outline-offset: 2px; }
 .site-header__account svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.account-menu { position: absolute; z-index: 20; top: calc(100% + .6rem); right: 0; width: max-content; min-width: 240px; max-width: min(340px, calc(100vw - 2rem)); overflow: hidden; border: 1px solid #d9e5ec; border-radius: 14px; background: white; box-shadow: 0 12px 32px rgba(15, 43, 66, .16); color: #323232; }
+.account-menu__identity { display: grid; gap: .2rem; padding: 1rem; border-bottom: 1px solid #e4edf2; overflow-wrap: anywhere; }
+.account-menu__identity span { color: #60717d; font-size: .9rem; }
+.account-menu a, .account-menu button { display: block; width: 100%; padding: .8rem 1rem; border: 0; background: transparent; color: inherit; font: inherit; text-align: left; text-decoration: none; cursor: pointer; }
+.account-menu button { border-top: 1px solid #e4edf2; }
+.account-menu a:hover, .account-menu button:hover { background: #edf8ff; }
+.account-menu a:focus-visible, .account-menu button:focus-visible { outline: 3px solid #00a6ff; outline-offset: -3px; }
+.account-menu p { margin: 0; padding: 0 1rem 1rem; color: #a03d24; }
+.site-header__drawer .account-menu { position: static; margin-top: .6rem; }

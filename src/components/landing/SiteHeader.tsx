@@ -10,6 +10,8 @@ import type { Session } from '@supabase/supabase-js';
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [accountOpen, setAccountOpen] = useState<'desktop' | 'mobile' | null>(null);
+  const [signOutError, setSignOutError] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [session, setSession] = useState<Session | null>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -21,18 +23,53 @@ export function SiteHeader() {
 
   useEffect(() => {
     if (!supabase) return;
-    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, next) => setSession(next));
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, next) => {
+      setSession(next);
+      if (!next) setAccountOpen(null);
+    });
     return () => subscription.unsubscribe();
   }, []);
 
   const accountControl = (mobile = false) => session ? (
-      <a className="site-header__account" href="./dashboard/" aria-label="Tài khoản – vào Góc học tập" title="Vào Góc học tập">
+    <div className="site-header__account-wrap">
+      <button type="button" className="site-header__account" aria-label="Mở tài khoản" aria-expanded={accountOpen === (mobile ? 'mobile' : 'desktop')} onClick={() => { setSignOutError(false); setAccountOpen(open => open === (mobile ? 'mobile' : 'desktop') ? null : (mobile ? 'mobile' : 'desktop')); }}>
         <span className="site-header__account-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1" /></svg></span>
         <span className="site-header__account-name">{accountName}</span>
-      </a>
+      </button>
+      {accountOpen === (mobile ? 'mobile' : 'desktop') && (
+        <div className="account-menu" aria-label="Tài khoản">
+          <div className="account-menu__identity"><strong>{accountName}</strong>{session.user.email && <span>{session.user.email}</span>}</div>
+          <a href="./dashboard/">Góc học tập</a>
+          <button type="button" onClick={async () => {
+            try {
+              const result = await supabase!.auth.signOut();
+              if (result.error) setSignOutError(true);
+              else setAccountOpen(null);
+            } catch { setSignOutError(true); }
+          }}>Đăng xuất</button>
+          {signOutError && <p role="status">Không thể đăng xuất. Vui lòng thử lại.</p>}
+        </div>
+      )}
+    </div>
   ) : (
     <button type="button" className="site-header__auth" onClick={() => { setMenuOpen(false); setAuthOpen(true); }}>{mobile ? 'Đăng nhập / Đăng ký' : 'Đăng nhập'}</button>
   );
+
+  useEffect(() => {
+    if (!accountOpen) return;
+    const closeOutside = (event: MouseEvent) => {
+      if (!(event.target instanceof Element) || !event.target.closest('.site-header__account-wrap')) setAccountOpen(null);
+    };
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setAccountOpen(null);
+        headerRef.current?.querySelector<HTMLButtonElement>(accountOpen === 'mobile' ? '#mobile-menu .site-header__account' : '.site-header__cta .site-header__account')?.focus();
+      }
+    };
+    document.addEventListener('click', closeOutside);
+    document.addEventListener('keydown', closeOnEscape);
+    return () => { document.removeEventListener('click', closeOutside); document.removeEventListener('keydown', closeOnEscape); };
+  }, [accountOpen]);
 
   useEffect(() => {
     const updateScroll = () => setScrolled(window.scrollY > 8);
@@ -55,7 +92,7 @@ export function SiteHeader() {
       }
     };
     const closeOnEscape = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') {
+      if (event.key === 'Escape' && !accountOpen) {
         setMenuOpen(false);
         buttonRef.current?.focus();
       }
@@ -66,7 +103,7 @@ export function SiteHeader() {
       document.removeEventListener('click', closeOutside);
       document.removeEventListener('keydown', closeOnEscape);
     };
-  }, [menuOpen]);
+  }, [menuOpen, accountOpen]);
 
   return (
     <header ref={headerRef} className={`site-header${scrolled ? ' is-scrolled' : ''}`} id="site-header">
