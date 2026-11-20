@@ -6,6 +6,9 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "storage:preview": "node scripts/upload-website-images.mjs preview",
+    "storage:upload": "node scripts/upload-website-images.mjs upload",
+    "storage:verify": "node scripts/upload-website-images.mjs verify",
     "db:check": "node scripts/db-pooler.mjs check",
     "db:preview": "node scripts/db-pooler.mjs dry-run",
     "db:migrate": "node scripts/db-pooler.mjs apply",
@@ -25,6 +28,7 @@
     "@types/react-dom": "^19.3.0",
     "jsdom": "^31.0.1",
     "pg": "^8.23.1",
+    "sharp": "^0.35.5",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.1"

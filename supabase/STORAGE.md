@@ -72,5 +72,36 @@ Kiểm tra thủ công khi nối vào giao diện: đăng nhập, chọn ảnh P
 xác nhận trả về URL mở được khi chưa đăng nhập; dùng tài khoản khác kiểm tra
 không thể xóa hoặc ghi đè ảnh đó. Sau đó xóa ảnh thử bằng tài khoản đã tải lên.
 
+## Tải hàng loạt ảnh sẵn có qua Storage API
+
+Script `scripts/upload-website-images.mjs` lấy các ảnh đã được Git quản lý trong
+`public-home/images`, thư mục assets của dashboard, `logo.png` và `favicon.png`.
+Không lấy ảnh chụp kiểm tra trong `test-results` hoặc ảnh chụp giao diện ở thư mục gốc.
+
+Trong `.env.local` (đã được Git bỏ qua), đặt `SUPABASE_SECRET_KEY` hoặc
+`SUPABASE_SERVICE_ROLE_KEY` của cùng dự án với `VITE_SUPABASE_URL`. Đây là khóa
+máy chủ, chỉ được script Node sử dụng; không dùng tiền tố `VITE_` cho khóa này.
+
+```powershell
+npm run storage:preview
+npm run storage:upload
+npm run storage:verify
+```
+
+`preview` kiểm tra ảnh và dung lượng cục bộ, không tải lên. `upload` dùng Storage
+API với `upsert: false`, giữ cấu trúc thư mục dưới `website-assets-20261120`.
+Ảnh JPG/PNG/WebP/GIF giữ nguyên byte. SVG có bản PNG ở mật độ 144 dpi với hậu tố
+`.svg.png` để phù hợp giới hạn MIME hiện tại của bucket. Tệp đã tồn tại chỉ được
+chấp nhận khi nội dung công khai khớp SHA-256; nội dung khác bị báo lỗi, không ghi đè.
+
+Sau khi upload, script tải lại từng URL công khai không kèm thông tin xác thực,
+kiểm tra dung lượng và SHA-256. `verify` chỉ cần URL dự án, đọc lại danh sách đã
+ghi và kiểm tra các ảnh từ Storage. Không dùng khóa máy chủ cho thao tác kiểm tra này.
+
+Đường dẫn và trạng thái từng ảnh nằm trong [website-images.json](website-images.json);
+danh sách liên kết dễ xem nằm trong [WEBSITE-IMAGES.md](WEBSITE-IMAGES.md).
+Chỉ ảnh có trạng thái `verified` đã được xác minh thành công; nếu có ảnh lỗi,
+script trả exit code khác 0 và có thể chạy lại sau khi xử lý nguyên nhân.
+
 Tham khảo: [Storage access control](https://supabase.com/docs/guides/storage/security/access-control),
 [upload JavaScript](https://supabase.com/docs/reference/javascript/storage-from-upload).

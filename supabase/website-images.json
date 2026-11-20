@@ -1,0 +1,1256 @@
+{
+  "bucket": "futurelearn",
+  "prefix": "website-assets-20261120",
+  "images": [
+    {
+      "source": "dashboard/assets/learning-adventure.webp",
+      "storagePath": "website-assets-20261120/dashboard/assets/learning-adventure.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/assets/learning-adventure.webp",
+      "bytes": 197278,
+      "sha256": "47d3cde8e098002af6e45468e5169c0b8be820e7ccddda8d40eefb24097830b9",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/badges/assets/diligent.webp",
+      "storagePath": "website-assets-20261120/dashboard/badges/assets/diligent.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/badges/assets/diligent.webp",
+      "bytes": 35254,
+      "sha256": "e7f20a9b1fe7a83e3a6a0e38000c0503c95a82ad44228b20ada9916a182fbb01",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/badges/assets/explorer.webp",
+      "storagePath": "website-assets-20261120/dashboard/badges/assets/explorer.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/badges/assets/explorer.webp",
+      "bytes": 41030,
+      "sha256": "ab3eca84c96d35e56034e06489309fa7edb0bed8d1f061e1ca489f17a661a2f7",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/badges/assets/first-steps.webp",
+      "storagePath": "website-assets-20261120/dashboard/badges/assets/first-steps.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/badges/assets/first-steps.webp",
+      "bytes": 36112,
+      "sha256": "b6c7ba2b51fc353b2a23d6bd5bc6aaa309c38be14f16bab5f5c0d4e6be5c893d",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/badges/assets/hero.webp",
+      "storagePath": "website-assets-20261120/dashboard/badges/assets/hero.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/badges/assets/hero.webp",
+      "bytes": 294612,
+      "sha256": "8dea19f5dc2590485f6b72da5e8f4bc0285536003b2a8a4ab6420cf233799426",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/badges/assets/math-star.webp",
+      "storagePath": "website-assets-20261120/dashboard/badges/assets/math-star.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/badges/assets/math-star.webp",
+      "bytes": 42136,
+      "sha256": "e293a5cf06e3fea9686e0062ac299e5869893472ab5402aa62e5f9eec2c267f8",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/badges/assets/streak.webp",
+      "storagePath": "website-assets-20261120/dashboard/badges/assets/streak.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/badges/assets/streak.webp",
+      "bytes": 39362,
+      "sha256": "51ef4f75987bbb426c756dc0ad407ca7f0256733086c1467e5cc1c49c0fc92f3",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/badges/assets/trophy.webp",
+      "storagePath": "website-assets-20261120/dashboard/badges/assets/trophy.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/badges/assets/trophy.webp",
+      "bytes": 99606,
+      "sha256": "2452314d609779b8fe616299aba919501768acf34adff6c3b299dbdbcc0ad001",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/badges/assets/vocabulary.webp",
+      "storagePath": "website-assets-20261120/dashboard/badges/assets/vocabulary.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/badges/assets/vocabulary.webp",
+      "bytes": 34394,
+      "sha256": "8ce6806238e68138635cd2b5d2ede7fba94454486e21cdcd6eecc105b1b1151d",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/animals-banner.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/animals-banner.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/animals-banner.webp",
+      "bytes": 176208,
+      "sha256": "0c2575c06cb346c6da6430c5ad59bd22386b1e7406f861002bd09baf75681c3e",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/bird.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/bird.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/bird.webp",
+      "bytes": 67318,
+      "sha256": "77ebb1d15eb3542f9f511a02ecb76db321e5dbafe3ee6577dc42654bcd1da1e4",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/cat.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/cat.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/cat.webp",
+      "bytes": 66684,
+      "sha256": "315d2e228626e6198e5d4f4953c880c81c8f3ed6f55b19903b4b62585eae0911",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/dog.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/dog.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/dog.webp",
+      "bytes": 55954,
+      "sha256": "0e3ba346a8c3a8ed3638c320927f89b6218b84e0215aa4cca0eebcb558a90cee",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/duck.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/duck.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/duck.webp",
+      "bytes": 61442,
+      "sha256": "1d8d29fa0420cb2ae24c4f145b12d6e47f2a01314629d34a800d9b6b82e526ad",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/elephant.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/elephant.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/elephant.webp",
+      "bytes": 70272,
+      "sha256": "1d7a9b3b1e36ec058396894b27686ba3a33a210b69d5627874046c378c22b0e3",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/fish.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/fish.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/fish.webp",
+      "bytes": 48782,
+      "sha256": "c5c39d39ecf84b07e003d3de1fb641c347347d1bbd9d0511904689f51f1495bc",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/lion.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/lion.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/lion.webp",
+      "bytes": 64462,
+      "sha256": "2b7fbf46aea2574007f8de8d6216e17c322622d0dd197cd8eff7a32f2ffd1501",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/monkey.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/monkey.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/monkey.webp",
+      "bytes": 62748,
+      "sha256": "769700293dba09f2c09e0e2c36a3487b34979027c5e732a99bbbac19bf8a405e",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/rabbit.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/rabbit.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/rabbit.webp",
+      "bytes": 49414,
+      "sha256": "4d13d616767159bc39ba3d8dfd96b27627ac3eeff573a8fb8656123846c3ee3b",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/animals/assets/tiger.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/animals/assets/tiger.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/animals/assets/tiger.webp",
+      "bytes": 86438,
+      "sha256": "e7413f6679ab9b1e89a475e3079508a62246e24628071b68c9ee5263d06f8a4b",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/assets/english-island-v2.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/assets/english-island-v2.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/assets/english-island-v2.webp",
+      "bytes": 290190,
+      "sha256": "b0b0fd428831eccf500ec8e9ce0deb18a36708eb1470bd0b0ea4a126dc9eabb8",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/assets/english-island.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/assets/english-island.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/assets/english-island.webp",
+      "bytes": 208444,
+      "sha256": "2e773f8a46df930757f92235833d781ee6c38d895571c97b8673a6656ee9a2ed",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/assets/topic-animals.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/assets/topic-animals.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/assets/topic-animals.webp",
+      "bytes": 76922,
+      "sha256": "94052b4bfe3f0d7d56b44180be8ff52c609a1274f423e6483b3c37da8c57aaf9",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/assets/topic-colors.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/assets/topic-colors.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/assets/topic-colors.webp",
+      "bytes": 60448,
+      "sha256": "7e73295fd36792ea25b5e429d7a6907eaa40a841270fb3be39f1d08c8c325f39",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/assets/topic-fruit.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/assets/topic-fruit.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/assets/topic-fruit.webp",
+      "bytes": 75868,
+      "sha256": "157b586d8e37ed1511db1201803b4904eaba559c37ad9a5daeab8d49de0edc73",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/black.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/black.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/black.svg.png",
+      "bytes": 17780,
+      "sha256": "241f7d4b37df4c429486bdae39468c2ebe70ccd3ad4238b3baa44250fcb3a340",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/black.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/black.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/black.webp",
+      "bytes": 29154,
+      "sha256": "70a1696ced7c0f5809fae78069eea027eefe88feb6876d9a5fdf1f3e52700b33",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/blue.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/blue.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/blue.svg.png",
+      "bytes": 17887,
+      "sha256": "bd1ecc421db318732672ea75add71e08db677ff045723df1ee18b931e121e453",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/blue.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/blue.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/blue.webp",
+      "bytes": 31838,
+      "sha256": "f90161b0b0460d434e09058aa52c12a3708268191db5d3e87aafdc7b2db4fea2",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/brown.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/brown.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/brown.svg.png",
+      "bytes": 18060,
+      "sha256": "0cc53a3e2d63b757976de3052e324e794979caad3a92e325e15746ee4cbe3534",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/brown.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/brown.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/brown.webp",
+      "bytes": 32868,
+      "sha256": "d39e2a56c6364aff2c24bb539c6ac946c991cab38e3dce032c8499d0a632863c",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/green.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/green.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/green.svg.png",
+      "bytes": 17965,
+      "sha256": "fecd619b61c1c2b658dbc57171fdcb0c7729b3d2883dc7c7b668abffe009d49f",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/green.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/green.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/green.webp",
+      "bytes": 31788,
+      "sha256": "33a70ff5e8e564223deda3b5d43dbdd8e33f5888e2664ba7839d963a354e98c0",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/orange.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/orange.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/orange.svg.png",
+      "bytes": 17173,
+      "sha256": "aa56ed445a3daf3b9065379cdae5c0e25e7d72d7c9f6552c5ccb3791e69c2301",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/orange.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/orange.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/orange.webp",
+      "bytes": 30948,
+      "sha256": "1d116ebb20e814b0019e98ac91fba3e2a3f219941ef30e65f4a80c320ef4346b",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/pink.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/pink.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/pink.svg.png",
+      "bytes": 17629,
+      "sha256": "e06c9914d2bf3154129d443e0f89702f417fa2933083bfc95f07ef156ad4cc7a",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/pink.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/pink.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/pink.webp",
+      "bytes": 26922,
+      "sha256": "e8777750278b4a8f590e008ccb894d5a78888b6744dd804796803103c3c8d657",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/purple.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/purple.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/purple.svg.png",
+      "bytes": 17886,
+      "sha256": "9936e1ff050d65ee5e0da958f74ec9fa9d2a9c8f925ad04906d7dd4aa0cfb6c7",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/purple.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/purple.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/purple.webp",
+      "bytes": 32154,
+      "sha256": "b9a2fcb2871c093cb9d83865413cb2afb6686507b921849735c88ea4966b25e3",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/red.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/red.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/red.svg.png",
+      "bytes": 17750,
+      "sha256": "d7c0285903bc6529b0fc47bdceaad279cd32ffe0ac6c3221c6e5bd0c3d4cc8cf",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/red.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/red.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/red.webp",
+      "bytes": 31846,
+      "sha256": "eacabd16cb05457f54978e70d659f68ec8bb1453210dc1b2aaf6be332760213f",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/white.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/white.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/white.svg.png",
+      "bytes": 20900,
+      "sha256": "f64f913fc7c0013b956d6f4f058b7950d35f1b8b4024cb14565b72f0516a3b93",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/white.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/white.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/white.webp",
+      "bytes": 18528,
+      "sha256": "ea06dde660657fa9710a6336285b5c059ac5f40474362dbd5c45e18989b7d9d0",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/yellow.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/yellow.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/yellow.svg.png",
+      "bytes": 17022,
+      "sha256": "6f16fa131535824ad6438ff977fc6d65046471211c1b237b9df48dd89ba2ead0",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/colors/assets/yellow.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/colors/assets/yellow.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/colors/assets/yellow.webp",
+      "bytes": 27008,
+      "sha256": "1321acbdd24fbc0b2bd0cb8405ebde5bb65399e4655ade18ee6cd9ee65c5cef4",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/apple.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/apple.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/apple.svg.png",
+      "bytes": 21954,
+      "sha256": "6bd324a637ced808202eb82e771102b78bd3d57bea3315b9de6cb5fa2a3cbaee",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/apple.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/apple.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/apple.webp",
+      "bytes": 83600,
+      "sha256": "e34fd42e7883b6feb31d352b397b4c9560fa09c12560bba67faebf1c4e41fc6c",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/banana.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/banana.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/banana.svg.png",
+      "bytes": 17784,
+      "sha256": "add81cecc7750f20c11bb6d8c49b6f5d7c139268d2b01749ed5575a9d83d6774",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/banana.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/banana.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/banana.webp",
+      "bytes": 53502,
+      "sha256": "a4a4fa408da9725fff18ec5875a46124ab76e5becd9981d8b201eaacdba6c73d",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/grape.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/grape.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/grape.svg.png",
+      "bytes": 28877,
+      "sha256": "6eedb5fa116f2f9d3833a4829071e596cac8c054b1bb80b3718c893ffae7df8e",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/grape.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/grape.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/grape.webp",
+      "bytes": 85418,
+      "sha256": "4767174d3f51a32d80280d50404292507c1c1a9f7f5dfcfae9d853ad2f1262c3",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/mango.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/mango.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/mango.svg.png",
+      "bytes": 23390,
+      "sha256": "4f834c6b7d3b6cb0ecf472b4bc8e7e4d27b9feb4393deed6b4bab5e4b5c7bb8f",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/mango.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/mango.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/mango.webp",
+      "bytes": 63516,
+      "sha256": "90e5f9aaa70cd1fe0216f74b63000bf08bd0edf4de770621ffc66fe40814643b",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/orange.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/orange.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/orange.svg.png",
+      "bytes": 21664,
+      "sha256": "e36c89a75840d598623e49bf3e565e68ba63f70a4cf551281066d9992b1e5def",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/orange.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/orange.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/orange.webp",
+      "bytes": 71918,
+      "sha256": "9f62df2d2fd8167b6d6e1e02cadf84719df9b7db9f87b1d916d0cbdf0748ca4e",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/peach.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/peach.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/peach.svg.png",
+      "bytes": 26567,
+      "sha256": "4ab23389dd11396487f86d02f7659789f8a6fb8a90d370b7489b72a8d9b332b6",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/peach.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/peach.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/peach.webp",
+      "bytes": 75600,
+      "sha256": "b5753bf8f1fb62949fcc3f71e5847fe45762774abd76161433106b49d8d32459",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/pear.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/pear.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/pear.svg.png",
+      "bytes": 21741,
+      "sha256": "1eef5c44a2b2066dad81d815e25782f762f43afcabc82194cf4c624dde1b1716",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/pear.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/pear.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/pear.webp",
+      "bytes": 64348,
+      "sha256": "9894aac8e729dfd784884c1b5d386ee3aa72b2d2dadf6bdf07f7f086227756fb",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/pineapple.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/pineapple.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/pineapple.svg.png",
+      "bytes": 26345,
+      "sha256": "d59e8de7c978610db20da7967bcddf3647688568fd4f9d6d51a1eb73ec231b8c",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/pineapple.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/pineapple.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/pineapple.webp",
+      "bytes": 80960,
+      "sha256": "fe4b672815a9821bc17b3e44466a1e46fca7d846ee550d8ce9e4d519bcc54a9d",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/strawberry.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/strawberry.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/strawberry.svg.png",
+      "bytes": 21659,
+      "sha256": "13169fe60a37914f8b0f584888f80a7146e48eb3a216222931bb61d5a82ca349",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/strawberry.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/strawberry.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/strawberry.webp",
+      "bytes": 85498,
+      "sha256": "c40d795459563774ce109eca711aec87f3393b3ae525c629bef6145c056c78cd",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/watermelon.svg",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/watermelon.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/watermelon.svg.png",
+      "bytes": 20527,
+      "sha256": "d0fc21a83c8c12b202c611d9fc52aaf2e8474102b3b9f47666716913c13a3ab9",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/english/fruit/assets/watermelon.webp",
+      "storagePath": "website-assets-20261120/dashboard/english/fruit/assets/watermelon.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/english/fruit/assets/watermelon.webp",
+      "bytes": 84724,
+      "sha256": "d759fd3fd8249b4a95ae3302560be6bd7aaef5820ff60145ba19dd7df8841c9e",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/assets/math-space-hero.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/assets/math-space-hero.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/assets/math-space-hero.webp",
+      "bytes": 152460,
+      "sha256": "209f7d550f8e8d262cb2b97316fd64f347f7c4bc508da60fa6eed1cce6ed7e01",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/assets/planet-earth.svg",
+      "storagePath": "website-assets-20261120/dashboard/math/assets/planet-earth.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/assets/planet-earth.svg.png",
+      "bytes": 15347,
+      "sha256": "85fae138c15fa796388e426de880752b6c4e5feac3f08d1361a96d15738f7502",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/assets/planet-mars.svg",
+      "storagePath": "website-assets-20261120/dashboard/math/assets/planet-mars.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/assets/planet-mars.svg.png",
+      "bytes": 14554,
+      "sha256": "6cbc3ca1a5d4c5803be8b73bfe8563f294a62be5883f9fa3a58ae0a293d6ff06",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/assets/planet-mercury.svg",
+      "storagePath": "website-assets-20261120/dashboard/math/assets/planet-mercury.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/assets/planet-mercury.svg.png",
+      "bytes": 16364,
+      "sha256": "849dda3f42e91f72118acdb13451eb901530bd0438b14a608779b37eb95e6f25",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/assets/planet-saturn.svg",
+      "storagePath": "website-assets-20261120/dashboard/math/assets/planet-saturn.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/assets/planet-saturn.svg.png",
+      "bytes": 15610,
+      "sha256": "9bbaac60e4fd02b617322397783e10af6b50afcdc6417c1cd599823c52797b23",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/assets/planet-venus.svg",
+      "storagePath": "website-assets-20261120/dashboard/math/assets/planet-venus.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/assets/planet-venus.svg.png",
+      "bytes": 16179,
+      "sha256": "1390be91408635bdd8153af1b8f6a0a4c0dd272e7de1d4fbd4a3a91648c6f56b",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/mercury/assets/chibi-circle.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/mercury/assets/chibi-circle.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/mercury/assets/chibi-circle.webp",
+      "bytes": 12160,
+      "sha256": "8421c9d1fdd2fc9e4b3428d2a1aeadf03364f0e27d9559ece657f03309db9b37",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/mercury/assets/chibi-crystal.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/mercury/assets/chibi-crystal.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/mercury/assets/chibi-crystal.webp",
+      "bytes": 14644,
+      "sha256": "0fea143de31996e19f3825396e8ce7ba65a578e28e3dad0a397111bce804646f",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/mercury/assets/chibi-flower.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/mercury/assets/chibi-flower.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/mercury/assets/chibi-flower.webp",
+      "bytes": 14694,
+      "sha256": "15a4d68b21a1dc002c2fefe7a254bab70344090b6db158fa93d45abda649c8a7",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/mercury/assets/chibi-heart.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/mercury/assets/chibi-heart.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/mercury/assets/chibi-heart.webp",
+      "bytes": 13030,
+      "sha256": "6a8d0d8be70793299fc49e2fe82769fd65afc51df4b59ed96e56d9ab46ac9a9d",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/mercury/assets/chibi-planet.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/mercury/assets/chibi-planet.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/mercury/assets/chibi-planet.webp",
+      "bytes": 15016,
+      "sha256": "b3641a7070a093799c505e28325592be930b62bf12b42b415f9de5b7db6bb8f3",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/mercury/assets/chibi-robot.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/mercury/assets/chibi-robot.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/mercury/assets/chibi-robot.webp",
+      "bytes": 19240,
+      "sha256": "da76add448e72dd1fe44a6aa2e278253b925429a68c4035e317a74953b9083a0",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/mercury/assets/chibi-square.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/mercury/assets/chibi-square.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/mercury/assets/chibi-square.webp",
+      "bytes": 11886,
+      "sha256": "c1a85a7d039153e0676820c3f35539ae9b4a4fcd93f7c3e164470e4a9e16a882",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/mercury/assets/chibi-star.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/mercury/assets/chibi-star.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/mercury/assets/chibi-star.webp",
+      "bytes": 14278,
+      "sha256": "2ec5182e778e48e601333e226c5016ff27dcdd3eb788fbff511b9da3a95f8f14",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/math/mercury/assets/mercury-banner.webp",
+      "storagePath": "website-assets-20261120/dashboard/math/mercury/assets/mercury-banner.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/math/mercury/assets/mercury-banner.webp",
+      "bytes": 186618,
+      "sha256": "8ea1df40a53d578e6441d402739ac60c2d408ceae9d3e0180a0da2d83a087c22",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/shared/assets/learning-companions.png",
+      "storagePath": "website-assets-20261120/dashboard/shared/assets/learning-companions.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/shared/assets/learning-companions.png",
+      "bytes": 1477893,
+      "sha256": "ff327ecfd63b24e313e75ec763c5b8a315a8d8889b3c1705c4eedfe858fcdc58",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/shared/assets/learning-garden-sidebar-transparent.png",
+      "storagePath": "website-assets-20261120/dashboard/shared/assets/learning-garden-sidebar-transparent.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/shared/assets/learning-garden-sidebar-transparent.png",
+      "bytes": 1605915,
+      "sha256": "804c296caaa8cf7042cf515821c6157f45af031744b5aa2e2b01af003031578c",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/shared/assets/learning-garden-sidebar.png",
+      "storagePath": "website-assets-20261120/dashboard/shared/assets/learning-garden-sidebar.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/shared/assets/learning-garden-sidebar.png",
+      "bytes": 1953725,
+      "sha256": "3c73b652ea1e49fa4875a2e1c79849941837ebe045ad5acea1d5366ec9850e41",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "dashboard/shared/assets/math-planet.svg",
+      "storagePath": "website-assets-20261120/dashboard/shared/assets/math-planet.svg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/dashboard/shared/assets/math-planet.svg.png",
+      "bytes": 2129,
+      "sha256": "efea344c6ebb7b12511102b13d9779bd14b406a80b64af1ea57884ce86944b9a",
+      "contentType": "image/png",
+      "convertedFromSvg": true,
+      "status": "verified"
+    },
+    {
+      "source": "favicon.png",
+      "storagePath": "website-assets-20261120/favicon.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/favicon.png",
+      "bytes": 67014,
+      "sha256": "b2b12b4cdb02396e90a2e08cc5d609f5ab2fd89ac73701c42d26fe257804669a",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "logo.png",
+      "storagePath": "website-assets-20261120/logo.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/logo.png",
+      "bytes": 112194,
+      "sha256": "e8071aa83b0b7aa0535d44ffcd01d47bf5f783854c98ebf4b84d442986eaa850",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/audiences/futurelang-for-everyone.webp",
+      "storagePath": "website-assets-20261120/public-home/images/audiences/futurelang-for-everyone.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/audiences/futurelang-for-everyone.webp",
+      "bytes": 105942,
+      "sha256": "d3b63e1d3ee2eeecec34e43701e1e4ff4ddaf15f90db5e6d741f6cd2c67f946d",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/backg.png",
+      "storagePath": "website-assets-20261120/public-home/images/heros/backg.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/backg.png",
+      "bytes": 1133012,
+      "sha256": "e24946c88bd68d12b7e7545b66b94db5175414e9c76be7bff201c8345b87856c",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/backg2.jpg",
+      "storagePath": "website-assets-20261120/public-home/images/heros/backg2.jpg",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/backg2.jpg",
+      "bytes": 313928,
+      "sha256": "cc39f1d2d259e2fa4c2edd6d4efa2d430d7cd8e3d805c23df8f505d7252e5ec5",
+      "contentType": "image/jpeg",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/caube1.png",
+      "storagePath": "website-assets-20261120/public-home/images/heros/caube1.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/caube1.png",
+      "bytes": 1825304,
+      "sha256": "e0a05fd8517a260692e32812f5a363af1e495cec2b007b492ff62908fa7da6c4",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/hero1.png",
+      "storagePath": "website-assets-20261120/public-home/images/heros/hero1.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/hero1.png",
+      "bytes": 2276240,
+      "sha256": "c5093ca7062d5d56617a4281c13eeeb1a4779642701d7c8c056363ba97b930b2",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/hero2.png",
+      "storagePath": "website-assets-20261120/public-home/images/heros/hero2.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/hero2.png",
+      "bytes": 2534998,
+      "sha256": "f8000bb127dd32a4c3e1b7a2ec9048004d9d3e020ce63545dd7c9475576d5c9d",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/hv.jpg",
+      "storagePath": "website-assets-20261120/public-home/images/heros/hv.jpg",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/hv.jpg",
+      "bytes": 284054,
+      "sha256": "e44af26993c913dad4d4752403733fe8dd9ce08f3466faedc3c2bdb037a5fb1f",
+      "contentType": "image/jpeg",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/hvremove.png",
+      "storagePath": "website-assets-20261120/public-home/images/heros/hvremove.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/hvremove.png",
+      "bytes": 1330505,
+      "sha256": "630b2a0ac60efc909cbce4d7a17ce5e55ec69ef3b4de44a58eabb508ec4507e6",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/logo2.jpg",
+      "storagePath": "website-assets-20261120/public-home/images/heros/logo2.jpg",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/logo2.jpg",
+      "bytes": 236761,
+      "sha256": "d0337e54f7a2006b7cf3104e3753657aa01efa404ae5aec5a576a5d42b744709",
+      "contentType": "image/jpeg",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/logo2remove.png",
+      "storagePath": "website-assets-20261120/public-home/images/heros/logo2remove.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/logo2remove.png",
+      "bytes": 874793,
+      "sha256": "3460b3fcba31f9c5c98d5374f8c3eb8852accc7fd8ed7dbbb5e458cc56cce0ad",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/heros/robot.png",
+      "storagePath": "website-assets-20261120/public-home/images/heros/robot.png",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/heros/robot.png",
+      "bytes": 268314,
+      "sha256": "83af45cfb30c14d07e6dfbdb26c0282b87c3b879497b8c9cc571d377f5dbcfc2",
+      "contentType": "image/png",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/dan-tri.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/dan-tri.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/dan-tri.webp",
+      "bytes": 16682,
+      "sha256": "9f5c57a5383179bed6711dabf7d23a5e6ffd6f6ba2d6e7ab486f5cc443da7b92",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/giao-duc-thoi-dai.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/giao-duc-thoi-dai.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/giao-duc-thoi-dai.webp",
+      "bytes": 34350,
+      "sha256": "d3859626b48a991e2f4cc83ad9d0dc011ef21b8f92c5bea3edd640e6f2257c5e",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/hoi-chu-thap-do.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/hoi-chu-thap-do.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/hoi-chu-thap-do.webp",
+      "bytes": 31606,
+      "sha256": "63f3f6ef40a7569d8087799e971fd77217d4f6f04a3550fb6443dac96e4f1c83",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/htv9.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/htv9.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/htv9.webp",
+      "bytes": 11286,
+      "sha256": "5ffbd8bef604028b69748d92a67af5e367db3c5587fb419a070c51c42242b2bb",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/ky-luc-viet-nam.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/ky-luc-viet-nam.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/ky-luc-viet-nam.webp",
+      "bytes": 76426,
+      "sha256": "62059f662db6488b8dcab56aef88abe7bf5d641e234dce89ae30f9ec7163fb45",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/nguoi-dua-tin.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/nguoi-dua-tin.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/nguoi-dua-tin.webp",
+      "bytes": 23986,
+      "sha256": "8581c109fca9b4008f5656247ef1ac460ac9cd7d309db88bc4cfa03c0c6848f4",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/tap-chi-nhan-dao.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/tap-chi-nhan-dao.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/tap-chi-nhan-dao.webp",
+      "bytes": 49776,
+      "sha256": "f664fcb17a32ca61fb0e0b0eafe1c1fd0a39b9ea361ea360638ec5a2f5abcf0e",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/the-woman.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/the-woman.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/the-woman.webp",
+      "bytes": 21452,
+      "sha256": "40eced25df9cf574dc77026ae0189f9f68aa8d9221424246fb216a8491fb4b28",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/vnexpress.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/vnexpress.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/vnexpress.webp",
+      "bytes": 9984,
+      "sha256": "2207e020af6fa574dfd8b28213f41f4b013f7d1f0d4f932f1d6cfd665bbeb9ce",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/vtc6.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/vtc6.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/vtc6.webp",
+      "bytes": 26588,
+      "sha256": "87c31899a7bce8adc4385ad62ff095bf4e38351eeb84e9914c527dcf09eda6ac",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/press/vtv1.webp",
+      "storagePath": "website-assets-20261120/public-home/images/press/vtv1.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/press/vtv1.webp",
+      "bytes": 16084,
+      "sha256": "fdd5b4606f2a8b369c2c01bab5ebb63bba9b836088f38fd9f8035ce05a6dc482",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/programs/language-certificates.webp",
+      "storagePath": "website-assets-20261120/public-home/images/programs/language-certificates.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/programs/language-certificates.webp",
+      "bytes": 44652,
+      "sha256": "bb43b9751d9d738c99cb7bb17f5c6cb5d325a112a19191098afd107d37809bb4",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/programs/ministry-curriculum.webp",
+      "storagePath": "website-assets-20261120/public-home/images/programs/ministry-curriculum.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/programs/ministry-curriculum.webp",
+      "bytes": 31912,
+      "sha256": "da62d0f4371ce9131ec978774b555ef9b29bffa1fbf30416dff82cf995bae831",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/programs/pronunciation-speaking.webp",
+      "storagePath": "website-assets-20261120/public-home/images/programs/pronunciation-speaking.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/programs/pronunciation-speaking.webp",
+      "bytes": 48086,
+      "sha256": "f8ca04e96901c6f19f45758c1175c675995de91aad7180d2dd9e878d2b7a087c",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/teachers/alexandra-gilliland.webp",
+      "storagePath": "website-assets-20261120/public-home/images/teachers/alexandra-gilliland.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/teachers/alexandra-gilliland.webp",
+      "bytes": 15122,
+      "sha256": "b3ff01d2946c6d7540ad1dbe94f93e8f5577118e37f4f1fc84306724125375ef",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/teachers/do-duc-tho.webp",
+      "storagePath": "website-assets-20261120/public-home/images/teachers/do-duc-tho.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/teachers/do-duc-tho.webp",
+      "bytes": 32822,
+      "sha256": "e571a38a7897fa959e492379b0452cae93304a54ce7608c126f9c2cf0b816c05",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/teachers/emily-francis.webp",
+      "storagePath": "website-assets-20261120/public-home/images/teachers/emily-francis.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/teachers/emily-francis.webp",
+      "bytes": 9816,
+      "sha256": "5c6b2e5237d266c707e9c4a5a3a4b2d64360e69e25580613c5ba0129c9470157",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/teachers/khiem-nguyen.webp",
+      "storagePath": "website-assets-20261120/public-home/images/teachers/khiem-nguyen.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/teachers/khiem-nguyen.webp",
+      "bytes": 9486,
+      "sha256": "2debb3a827d791f706594b20a872d38c45ff0f592a9e29ed8ee58314935c287f",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/teachers/lydia-jayne-sawyer.webp",
+      "storagePath": "website-assets-20261120/public-home/images/teachers/lydia-jayne-sawyer.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/teachers/lydia-jayne-sawyer.webp",
+      "bytes": 12574,
+      "sha256": "8c03cd3132d43a42f6da2cf8625e4f647a85a5a09a058954c46df54d9d13344c",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/teachers/nguyen-van-khuong.webp",
+      "storagePath": "website-assets-20261120/public-home/images/teachers/nguyen-van-khuong.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/teachers/nguyen-van-khuong.webp",
+      "bytes": 9486,
+      "sha256": "fe5078320b753ca624a7014c00ce6d8e57352ab4bf5860c5c3bdb317f6d788e9",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/teachers/oliver-william-rance.webp",
+      "storagePath": "website-assets-20261120/public-home/images/teachers/oliver-william-rance.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/teachers/oliver-william-rance.webp",
+      "bytes": 13098,
+      "sha256": "e99c6a63b7d621255f9556e51bbe864350b2d804d25f10504b7ab20ffb2c23a4",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/teachers/vien-ngoc-sang.webp",
+      "storagePath": "website-assets-20261120/public-home/images/teachers/vien-ngoc-sang.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/teachers/vien-ngoc-sang.webp",
+      "bytes": 29448,
+      "sha256": "a076ebca04090cf28bc3597cdea4a3df3c8d90ede28f2ee4e120b1b5b2f87b5a",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/testimonials/class-presentation.webp",
+      "storagePath": "website-assets-20261120/public-home/images/testimonials/class-presentation.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/testimonials/class-presentation.webp",
+      "bytes": 57258,
+      "sha256": "1638dc5af0843150935a43619991262f3482b5b3d93302b85d5de64997621be8",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/testimonials/independent-study.webp",
+      "storagePath": "website-assets-20261120/public-home/images/testimonials/independent-study.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/testimonials/independent-study.webp",
+      "bytes": 67888,
+      "sha256": "22090386b89362d1fe2eb274c4e9ba598331638b3560326de6aec8bc52212fdd",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/testimonials/online-conversation.webp",
+      "storagePath": "website-assets-20261120/public-home/images/testimonials/online-conversation.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/testimonials/online-conversation.webp",
+      "bytes": 64418,
+      "sha256": "a37f992730468c6db57eca8ab2f11a54f3d905d4b0de5ace248113ffb2fe00cb",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/testimonials/pronunciation-practice.webp",
+      "storagePath": "website-assets-20261120/public-home/images/testimonials/pronunciation-practice.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/testimonials/pronunciation-practice.webp",
+      "bytes": 63580,
+      "sha256": "7c5a1156f4380f503628c46aae17f2149a877c5ee79d09ac431f235f7e843696",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/testimonials/siblings-learning.webp",
+      "storagePath": "website-assets-20261120/public-home/images/testimonials/siblings-learning.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/testimonials/siblings-learning.webp",
+      "bytes": 91714,
+      "sha256": "b5dab102f134b7e234c911013086cf93dda38e7df09fcfde63dd01700403b9c5",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    },
+    {
+      "source": "public-home/images/testimonials/vocabulary-game.webp",
+      "storagePath": "website-assets-20261120/public-home/images/testimonials/vocabulary-game.webp",
+      "publicUrl": "https://xpeyxxezokltetdfvuti.supabase.co/storage/v1/object/public/futurelearn/website-assets-20261120/public-home/images/testimonials/vocabulary-game.webp",
+      "bytes": 90630,
+      "sha256": "b765f5783580115ceac783491b5c4432f8d5b3347a06e0eac6bf7c9809dd5abc",
+      "contentType": "image/webp",
+      "convertedFromSvg": false,
+      "status": "verified"
+    }
+  ]
+}
