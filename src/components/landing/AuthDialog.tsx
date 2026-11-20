@@ -4,7 +4,7 @@ import { supabase } from '../../supabase';
 
 type Mode = 'login' | 'register';
 
-export function AuthDialog({ onClose }: { onClose: () => void }) {
+export function AuthDialog({ onClose, onSignIn }: { onClose: () => void; onSignIn: () => void }) {
   const [mode, setMode] = useState<Mode>('login');
   const [message, setMessage] = useState('');
   const [pending, setPending] = useState(false);
@@ -58,7 +58,7 @@ export function AuthDialog({ onClose }: { onClose: () => void }) {
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
         if (error) setMessage('Không thể đăng nhập. Hãy kiểm tra email, mật khẩu và xác nhận email.');
-        else onClose();
+        else onSignIn();
       }
     } catch {
       setMessage('Không thể kết nối. Vui lòng thử lại sau.');

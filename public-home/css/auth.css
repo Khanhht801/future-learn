@@ -21,3 +21,8 @@
 .auth-switch button { padding: 0; border: 0; background: none; color: #007dd3; font-weight: 700; cursor: pointer; }
 .auth-dialog button:focus-visible, .site-header__auth:focus-visible { outline: 3px solid #00a6ff; outline-offset: 2px; }
 @media (max-width: 575px) { .auth-dialog { padding: 1.75rem 1.25rem; } .auth-intro h2 { font-size: 1.4rem; } .site-header__drawer-cta { flex-wrap: wrap; } }
+
+.site-header__account { display: inline-grid; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #edf8ff; color: var(--primary-blue-1); }
+.site-header__account:hover { background: #d9f1ff; color: var(--primary-blue-2); }
+.site-header__account:focus-visible { outline: 3px solid #00a6ff; outline-offset: 2px; }
+.site-header__account svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }

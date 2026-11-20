@@ -10,7 +10,7 @@ afterEach(cleanup);
 describe('account dialog', () => {
   it('validates confirmation and registers using Supabase', async () => {
     auth.signUp.mockResolvedValue({ error: null });
-    render(<AuthDialog onClose={() => {}} />);
+    render(<AuthDialog onClose={() => {}} onSignIn={() => {}} />);
     fireEvent.click(screen.getByRole('button', { name: 'Đăng ký', pressed: false }));
     fireEvent.change(screen.getByLabelText('Họ và tên'), { target: { value: 'An Nguyen' } });
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'an@example.com' } });
@@ -24,15 +24,28 @@ describe('account dialog', () => {
     expect(auth.signUp).toHaveBeenCalledWith({ email: 'an@example.com', password: 'password123', options: { data: { full_name: 'An Nguyen' } } });
   });
 
-  it('signs in and closes the dialog', async () => {
+  it('continues to the learning area after signing in', async () => {
     auth.signInWithPassword.mockResolvedValue({ error: null });
     const close = vi.fn();
-    render(<AuthDialog onClose={close} />);
+    const signIn = vi.fn();
+    render(<AuthDialog onClose={close} onSignIn={signIn} />);
     fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'an@example.com' } });
     fireEvent.change(screen.getByLabelText('Mật khẩu'), { target: { value: 'password123' } });
     fireEvent.submit(screen.getByLabelText('Mật khẩu').closest('form')!);
-    await vi.waitFor(() => expect(close).toHaveBeenCalledOnce());
+    await vi.waitFor(() => expect(signIn).toHaveBeenCalledOnce());
+    expect(close).not.toHaveBeenCalled();
     expect(auth.signInWithPassword).toHaveBeenCalledWith({ email: 'an@example.com', password: 'password123' });
+  });
+
+  it('keeps the dialog open when sign-in fails', async () => {
+    auth.signInWithPassword.mockResolvedValue({ error: new Error('invalid credentials') });
+    const signIn = vi.fn();
+    render(<AuthDialog onClose={() => {}} onSignIn={signIn} />);
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'an@example.com' } });
+    fireEvent.change(screen.getByLabelText('M\u1eadt kh\u1ea9u'), { target: { value: 'wrongpassword' } });
+    fireEvent.submit(screen.getByLabelText('M\u1eadt kh\u1ea9u').closest('form')!);
+    expect(await screen.findByRole('status')).toBeTruthy();
+    expect(signIn).not.toHaveBeenCalled();
   });
 
   it('closes with Escape and returns focus', () => {
@@ -40,7 +53,7 @@ describe('account dialog', () => {
     document.body.appendChild(trigger);
     trigger.focus();
     const close = vi.fn();
-    const view = render(<AuthDialog onClose={close} />);
+    const view = render(<AuthDialog onClose={close} onSignIn={() => {}} />);
     fireEvent.keyDown(document, { key: 'Escape' });
     expect(close).toHaveBeenCalledOnce();
     view.unmount();

@@ -23,10 +23,16 @@ export function SiteHeader() {
     return () => subscription.unsubscribe();
   }, []);
 
-  const accountAction = () => {
-    if (session) void supabase?.auth.signOut();
-    else setAuthOpen(true);
-  };
+  const accountControl = (mobile = false) => session ? (
+    <>
+      <a className="site-header__account" href="./dashboard/" aria-label="Tài khoản – vào Góc học tập" title="Vào Góc học tập">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1" /></svg>
+      </a>
+      <button type="button" className="site-header__auth" onClick={() => void supabase?.auth.signOut()}>Đăng xuất</button>
+    </>
+  ) : (
+    <button type="button" className="site-header__auth" onClick={() => { setMenuOpen(false); setAuthOpen(true); }}>{mobile ? 'Đăng nhập / Đăng ký' : 'Đăng nhập'}</button>
+  );
 
   useEffect(() => {
     const updateScroll = () => setScrolled(window.scrollY > 8);
@@ -77,7 +83,7 @@ export function SiteHeader() {
             ))}
           </ul>
         </nav>
-        <div className="site-header__cta"><button type="button" className="site-header__auth" onClick={accountAction}>{session ? 'Đăng xuất' : 'Đăng nhập'}</button><EnrollButton /></div>
+        <div className="site-header__cta">{accountControl()}<EnrollButton /></div>
         <button ref={buttonRef} className="site-header__hamburger" type="button" aria-label="Mở menu" aria-expanded={menuOpen} aria-controls="mobile-menu" onClick={() => setMenuOpen(open => !open)}>
           <span className="site-header__hamburger-bar" />
           <span className="site-header__hamburger-bar" />
@@ -90,9 +96,9 @@ export function SiteHeader() {
             <li key={link.id}><a href={`#${link.id}`} onClick={() => setMenuOpen(false)}>{link.label}</a></li>
           ))}
         </ul>
-        <div className="site-header__drawer-cta"><button type="button" className="site-header__auth" onClick={() => { setMenuOpen(false); accountAction(); }}>{session ? 'Đăng xuất' : 'Đăng nhập / Đăng ký'}</button><EnrollButton /></div>
+        <div className="site-header__drawer-cta">{accountControl(true)}<EnrollButton /></div>
       </div>
-      {authOpen && <AuthDialog onClose={() => setAuthOpen(false)} />}
+      {authOpen && <AuthDialog onClose={() => setAuthOpen(false)} onSignIn={() => window.location.assign(new URL('./dashboard/', document.baseURI).href)} />}
     </header>
   );
 }
