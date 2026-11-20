@@ -86,6 +86,40 @@ File SQL có `BEGIN`/`COMMIT` nên cũng có thể chạy nguyên file trong SQL
 
 `scripts/check-database.mjs` kiểm tra RLS, phân biệt quyền owner/guardian/tài khoản khác/khách, khởi tạo profile, tạo người học nguyên tử, nội dung chưa xuất bản, khóa ngoại phiên bản hoạt động, điểm không hợp lệ, trùng từ, trùng lượt nộp bài và trùng thưởng. Fixture sử dụng tài khoản tạm và luôn rollback, không gửi email.
 
-Đây là schema nền tảng. Chưa chuyển nội dung TypeScript vào database, chưa thay các thao tác localStorage ở frontend, chưa triển khai endpoint chấm điểm/cộng thưởng/tư vấn hay bucket Storage. Nội dung phải được seed với ID/slug ổn định; phiên bản hoạt động đã có kết quả phải được giữ lại, phiên bản nội dung mới tạo hàng `activities` mới. Không lưu đáp án chấm điểm riêng tư trong `activities.settings` vì nội dung xuất bản có thể đọc từ client.
+Chưa thay các thao tác localStorage ở frontend, chưa triển khai endpoint chấm điểm/cộng thưởng/tư vấn hay bucket Storage. Phiên bản hoạt động đã có kết quả phải được giữ lại, phiên bản nội dung mới tạo hàng `activities` mới. Không lưu đáp án chấm điểm riêng tư trong `activities.settings` vì nội dung xuất bản có thể đọc từ client.
+
+## Seed nội dung cũ
+
+Migration `20261120160000_legacy_content_seed.sql` lấy nội dung từ các tệp `src/dashboard/data/`: Toán, tiếng Anh, từ vựng Động vật/Trái cây/Màu sắc, tiêu đề và hướng dẫn sáu nhiệm vụ Sao Thủy, định nghĩa huy hiệu. Migration cũng bổ sung `vocabulary_items.example_sentence` để giữ câu ví dụ hiện có.
+
+| Bảng | Số bản ghi seed | Được xuất bản ban đầu |
+| --- | ---: | ---: |
+| `subjects` | 2 | 2 |
+| `units` | 8 | 5 |
+| `lessons` | 6 | 5 |
+| `activities` | 16 | 16 |
+| `vocabulary_items` | 30 | 30 |
+| `badge_definitions` | 12 | 12 |
+
+Ba chặng So sánh các số, Phép trừ và Các hình khối được lưu dưới dạng nháp, cùng bài giới thiệu Hình học, vì hiện chưa có luồng bài tập riêng hoàn chỉnh. Không dùng trạng thái demo `completed/current/locked` làm dữ liệu hoàn thành thực tế. Những huy hiệu có ngưỡng vượt số nội dung hiện tại vẫn giữ điều kiện gốc, không tự trao cho tài khoản nào.
+
+Slug kế thừa ID cũ: môn `math`/`english`, chặng Toán `numbers`/`compare`/`addition`/`subtraction`/`shapes`, chủ đề tiếng Anh `animals`/`fruit`/`colors`, hoạt động tiếng Anh `learn`/`practice`/`quiz`, nhiệm vụ Toán `mission-1` đến `mission-6`. Một từ như `orange` thuộc hai chủ đề có ID database khác nhau; không dùng riêng slug từ làm định danh toàn cục.
+
+Mọi INSERT dùng `ON CONFLICT ... DO NOTHING`: chạy lại không tạo trùng và giữ nội dung đã sửa trên database. Bản seed không chứa tên học viên demo, số sao, kết quả, tiến độ, huy hiệu đã nhận, thông tin tư vấn hoặc mục tiêu cá nhân. Runner kiểm tra số bản ghi của các bảng cá nhân trước/sau seed. Không tạo sẵn người học cho tài khoản đang có.
+
+Đường dẫn hình ảnh được lưu theo thư mục gốc ứng dụng (`dashboard/...`); các tệp tiếp tục được host cùng website, chưa chuyển sang Storage. Logic sinh câu hỏi Toán và chấm bài vẫn nằm trong mã nguồn. `activities.settings` chỉ chứa định danh cũ, route, hướng dẫn và số câu; không nhập đáp án vào bảng nội dung công khai.
+
+```powershell
+npm run db:seed:check
+npm run db:preview
+npm run db:migrate
+npm run db:verify
+```
+
+`db:seed:check` so sánh snapshot SQL với nguồn TypeScript và kiểm tra các tệp ảnh tham chiếu tồn tại. Có thể chạy `node scripts/generate-content-seed.mjs` để tạo snapshot lần đầu; script từ chối ghi đè migration đã có nếu nội dung nguồn thay đổi. Muốn cập nhật catalog sau này phải tạo migration mới.
+
+Kiểm tra database còn xác minh đủ từ/câu ví dụ, sáu nhiệm vụ, quyền đọc nội dung công khai và thử chạy lại toàn bộ 74 INSERT trong savepoint: không tăng số bản ghi hoặc ghi đè nội dung sửa thử. Toàn bộ dữ liệu thử được rollback.
+
+Seed chuẩn bị dữ liệu trên Supabase; giao diện hiện vẫn dùng nguồn TypeScript và localStorage. Việc chuyển giao diện sang đọc catalog và đồng bộ tiến độ là bước tích hợp riêng.
 
 Tài liệu tham chiếu: [kết nối Postgres](https://supabase.com/docs/guides/database/connecting-to-postgres), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [database functions](https://supabase.com/docs/guides/database/functions).

@@ -9,7 +9,8 @@
     "db:check": "node scripts/db-pooler.mjs check",
     "db:preview": "node scripts/db-pooler.mjs dry-run",
     "db:migrate": "node scripts/db-pooler.mjs apply",
-    "db:verify": "node scripts/db-pooler.mjs verify"
+    "db:verify": "node scripts/db-pooler.mjs verify",
+    "db:seed:check": "node scripts/generate-content-seed.mjs --check"
   },
   "license": "ISC",
   "type": "module",

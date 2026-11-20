@@ -5,6 +5,7 @@ import { X509Certificate } from 'node:crypto';
 import { loadEnv } from 'vite';
 import pg from 'pg';
 import { applicationTables, verifyDatabase } from './check-database.mjs';
+import { verifyContentSeed } from './check-content-seed.mjs';
 
 const mode = process.argv[2] || 'check';
 if (!['check', 'dry-run', 'apply', 'verify'].includes(mode)) throw new Error('Use check, dry-run, apply or verify');
@@ -70,12 +71,24 @@ try {
         if (name.endsWith('_initial_learning_schema.sql') && overlap.length) throw new Error('Existing application tables found without migration history; reconcile before applying');
         // The SQL file also runs standalone; this runner owns the outer transaction.
         const body = sql.replace(/^BEGIN;\s*$/m, '').replace(/^COMMIT;\s*$/m, '');
+        const catalogTables = ['subjects', 'units', 'lessons', 'activities', 'vocabulary_items', 'badge_definitions'];
+        const personalCounts = {};
+        if (name.endsWith('_legacy_content_seed.sql')) {
+          for (const table of applicationTables.filter(table => !catalogTables.includes(table))) {
+            personalCounts[table] = (await client.query(`SELECT count(*)::int AS n FROM public.${table}`)).rows[0].n;
+          }
+        }
         await client.query(body);
+        for (const [table, count] of Object.entries(personalCounts)) {
+          const after = (await client.query(`SELECT count(*)::int AS n FROM public.${table}`)).rows[0].n;
+          if (after !== count) throw new Error(`Catalog seed unexpectedly changed ${table}`);
+        }
         await client.query('INSERT INTO private.schema_migrations(version,checksum) VALUES ($1,$2)', [name, checksum]);
         console.log(mode === 'dry-run' ? 'Previewed:' : 'Prepared:', name);
       }
     }
     await verifyDatabase(client);
+    await verifyContentSeed(client);
     await client.query(mode === 'apply' ? 'COMMIT' : 'ROLLBACK');
     console.log(mode === 'apply' ? 'Committed schema and migration history. Verification fixtures were rolled back.' : 'Rolled back; no changes or test fixtures persisted.');
   }
