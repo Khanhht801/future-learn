@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { badges as data, claimRemoteBadge } from "../lib/remote";
 import { useDialog } from "../components/Dialog";
@@ -46,7 +47,7 @@ function BadgeCard({
       onClick={() => open(badge)}
     >
       <span className="badge-card__top">
-        <img
+        <WebsiteImage
           className="badge-card__art"
           src={imageURL(badge)}
           alt=""
@@ -121,7 +122,7 @@ function RewardStage({
             );
           })}
       </div>
-      <img
+      <WebsiteImage
         className="reward-art"
         data-dialog-image
         src={badge ? imageURL(badge) : undefined}

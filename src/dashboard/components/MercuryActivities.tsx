@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { Fragment, useRef, useState } from "react";
 import { DraggableChoice } from "./DraggableChoice";
 import {
@@ -40,7 +41,7 @@ export function ColoringActivity({
               if (!checked) toggle(index);
             }}
           >
-            <img
+            <WebsiteImage
               src={shape.image}
               alt=""
               width="96"
@@ -90,7 +91,7 @@ export function GroupActivity({
           >
             <span className="group-pictures">
               {Array.from({ length: count }, (_, n) => (
-                <img
+                <WebsiteImage
                   key={n}
                   src={groupObjects[index].image}
                   alt=""
@@ -284,7 +285,7 @@ export function MercuryHint({
       <div className="hint-stars" aria-hidden="true">
         {type === 0
           ? Array.from({ length: 5 }, (_, i) => (
-              <img
+              <WebsiteImage
                 key={i}
                 className={`hint-shape${i < 3 ? " is-colored" : ""}`}
                 src={shape.image}
@@ -295,7 +296,7 @@ export function MercuryHint({
             ))
           : type === 1
             ? groupObjects.map((object) => (
-                <img
+                <WebsiteImage
                   key={object.name}
                   src={object.image}
                   alt=""

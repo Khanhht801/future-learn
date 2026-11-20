@@ -66,7 +66,13 @@ async function handleImage(file: File) {
 Hàm tự xác thực tài khoản, kiểm tra loại/dung lượng, tạo tên UUID trong thư mục
 tài khoản, upload không ghi đè và trả `{ bucket, path, publicUrl }`. Không lưu URL
 hoặc sửa dữ liệu bài học tự động vì mỗi loại nội dung cần quyền ghi riêng.
-Chưa có màn hình chọn ảnh và chưa chuyển tài nguyên hiện tại của web lên Storage.
+Chưa có màn hình chọn ảnh. Các ảnh hiện tại của web được hiển thị từ URL Storage
+thông qua bộ chuyển đường dẫn `src/website-images.ts` và các component
+`WebsiteImage`/`WebsiteSvgImage`. Bộ chuyển dùng manifest đã xác minh, hỗ trợ
+đường dẫn tương đối, đường dẫn ảnh từ catalog và triển khai trong thư mục con.
+Ảnh SVG dùng bản PNG đã tải lên. Ảnh nền CSS và favicon dùng URL công khai trực tiếp.
+Các chuỗi đường dẫn cũ trong dữ liệu vẫn dùng để tra manifest; trình duyệt nhận URL
+Storage khi hiển thị ảnh. Không cần sửa migration seed hoặc dữ liệu catalog.
 
 Kiểm tra thủ công khi nối vào giao diện: đăng nhập, chọn ảnh PNG/JPG dưới 5 MB,
 xác nhận trả về URL mở được khi chưa đăng nhập; dùng tài khoản khác kiểm tra

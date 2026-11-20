@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { DashboardLayout } from "../components/DashboardLayout";
 import { useMercury } from "./Mercury";
 
@@ -5,7 +6,7 @@ type Props = { m: ReturnType<typeof useMercury> };
 function MercuryHero({ m }: Props) {
   return (
     <section className="mercury-hero" aria-labelledby="planet-title">
-      <img
+      <WebsiteImage
         className="mercury-hero__art"
         src="./assets/mercury-banner.webp?v=2"
         width="1536"
@@ -106,7 +107,7 @@ function LearningSupport({ m }: Props) {
       <section className={m.hintClass}>
         <h2>{"💡 Gợi ý cho bé"}</h2>
         {m.hint}
-        <img
+        <WebsiteImage
           id="group-hint-robot"
           className="group-hint-robot"
           src="./assets/chibi-robot.webp"

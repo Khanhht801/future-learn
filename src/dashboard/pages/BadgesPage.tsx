@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { DashboardLayout } from "../components/DashboardLayout";
 import { useBadges } from "./Badges";
 
@@ -5,7 +6,7 @@ type Props = { m: ReturnType<typeof useBadges> };
 function BadgeHero({ m }: Props) {
   return (
     <section className="badge-hero" aria-labelledby="badge-hero-title">
-      <img
+      <WebsiteImage
         className="badge-hero__art"
         src="./assets/hero.webp"
         width="2172"
@@ -120,7 +121,7 @@ function BadgeSummary({ m }: Props) {
           <strong data-goal-count="">{m.goalText}</strong>
         </div>
         <div className="earned-total">
-          <img src="./assets/diligent.webp" width="40" height="40" alt="" />
+          <WebsiteImage src="./assets/diligent.webp" width="40" height="40" alt="" />
           <div>
             <h3>{"Huy hiệu đã mở khóa"}</h3>
             <p>
@@ -167,7 +168,7 @@ function NextBadge({ m }: Props) {
         {"Huy hiệu gần đạt"}
       </h3>
       <div className="next-badge__body">
-        <img
+        <WebsiteImage
           data-next-image=""
           width="100"
           height="100"
@@ -206,7 +207,7 @@ export function BadgesPage() {
         <div className="dashboard-main__inner">
           <header className="page-heading">
             <span className="badge-heading-art">
-              <img src="./assets/diligent.webp" width="64" height="64" alt="" />
+              <WebsiteImage src="./assets/diligent.webp" width="64" height="64" alt="" />
             </span>
             <div>
               <h1>{"Bộ sưu tập huy hiệu"}</h1>
@@ -273,7 +274,7 @@ export function BadgesPage() {
                 data-badge-empty=""
                 hidden={!m.empty}
               >
-                <img
+                <WebsiteImage
                   src="./assets/diligent.webp"
                   width="88"
                   height="88"

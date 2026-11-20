@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../WebsiteImage';
 ﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
 
 import { supabase } from '../../supabase';
@@ -72,7 +73,7 @@ export function AuthDialog({ onClose, onSignIn }: { onClose: () => void; onSignI
       <div className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title" ref={dialogRef}>
         <button className="auth-close" type="button" onClick={onClose} aria-label="Đóng">×</button>
         <div className="auth-intro">
-          <img src="./logo.png" alt="FutureLearn" className="auth-logo" />
+          <WebsiteImage src="./logo.png" alt="FutureLearn" className="auth-logo" />
           <h2 id="auth-title">{mode === 'login' ? 'Chào mừng bạn trở lại!' : 'Bắt đầu hành trình học tập'}</h2>
           <p>{mode === 'login' ? 'Đăng nhập để tiếp tục khám phá cùng FutureLearn.' : 'Tạo tài khoản để cùng FutureLearn khám phá điều mới mỗi ngày.'}</p>
         </div>

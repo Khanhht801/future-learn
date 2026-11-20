@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { useEffect, useState } from "react";
 import { math as data, submitQuickChallenge } from "../lib/remote";
 import { Dialog } from "../components/Dialog";
@@ -32,7 +33,7 @@ function MathStages({ open }: { open: (id: string) => void }) {
             }
           >
             <span className="path-stage__planet" aria-hidden="true">
-              <img
+              <WebsiteImage
                 src={stage.image}
                 alt=""
                 width="96"

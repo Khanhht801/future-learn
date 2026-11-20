@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../WebsiteImage';
 import { useEffect, useRef, useState } from 'react';
 import { navigationLinks } from '../../data/landing';
 import { useActiveSection } from '../../hooks/useActiveSection';
@@ -108,7 +109,7 @@ export function SiteHeader() {
     <header ref={headerRef} className={`site-header${scrolled ? ' is-scrolled' : ''}`} id="site-header">
       <div className="container-xl site-header__inner">
         <a href="./" className="site-header__logo" aria-label="FutureLearn — Trang chủ">
-          <img src="./logo.png" alt="FutureLearn — Nâng tầm tri thức Việt" className="site-header__logo-img" width={160} height={44} />
+          <WebsiteImage src="./logo.png" alt="FutureLearn — Nâng tầm tri thức Việt" className="site-header__logo-img" width={160} height={44} />
         </a>
         <nav className="site-header__nav" aria-label="Điều hướng chính">
           <ul className="site-header__menu" role="menubar">

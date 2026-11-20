@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import {
   useEffect,
   useMemo,
@@ -349,7 +350,7 @@ export function useVocabulary() {
         aria-label={`${item.en}, ${item.vi}, ${progress.learned.includes(item.id) ? "đã học" : "chưa học"}`}
         onClick={() => selectWord(i)}
       >
-        <img
+        <WebsiteImage
           src={item.image}
           alt=""
           width="120"
@@ -400,7 +401,7 @@ export function useVocabulary() {
         disabled={answered}
         onClick={() => choose(item.id)}
       >
-        {mode === "practice" ? <img src={item.image} alt={item.vi} /> : item.vi}
+        {mode === "practice" ? <WebsiteImage src={item.image} alt={item.vi} /> : item.vi}
       </button>
     )),
     answerDialog: (

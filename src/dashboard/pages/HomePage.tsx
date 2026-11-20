@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { DashboardLayout } from "../components/DashboardLayout";
 import { useHome } from "./Home";
 
@@ -5,7 +6,7 @@ type Props = { m: ReturnType<typeof useHome> };
 function WelcomeBanner({ m }: Props) {
   return (
     <section className="welcome-banner" aria-labelledby="welcome-title">
-      <img
+      <WebsiteImage
         className="welcome-banner__art"
         src="./assets/learning-adventure.webp"
         width="2172"
@@ -37,7 +38,7 @@ function SubjectCards({ m }: Props) {
     <section className="subject-grid" aria-label="Thế giới học tập">
       <a className="subject-card subject-card--math" href="./math/">
         <div className="subject-card__media">
-          <img
+          <WebsiteImage
             src="./math/assets/math-space-hero.webp"
             width="2172"
             height="724"
@@ -68,7 +69,7 @@ function SubjectCards({ m }: Props) {
       </a>
       <a className="subject-card subject-card--english" href="./english/">
         <div className="subject-card__media">
-          <img
+          <WebsiteImage
             src="./english/assets/english-island-v2.webp"
             width="2172"
             height="724"
@@ -248,7 +249,7 @@ function DailyTasks({ m }: Props) {
         </article>
         <article className="task-card task-card--badges">
           <div className="task-art task-art--badges" aria-hidden="true">
-            <img
+            <WebsiteImage
               src="./badges/assets/diligent.webp"
               width="110"
               height="110"

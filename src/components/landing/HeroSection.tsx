@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../WebsiteImage';
 import { useEffect, useState } from 'react';
 import { usePageVisibility } from '../../hooks/usePageVisibility';
 
@@ -31,16 +32,16 @@ export function HeroSection() {
             </a>
           </div>
           <div className="hero__artwork" role="img" aria-label="Học sinh tự tin trong trang phục tốt nghiệp">
-            <img src="./public-home/images/heros/caube1.png" alt="" className="hero__character hero__character--student" width={941} height={1672} loading="eager" decoding="async" />
-            <img src="./public-home/images/heros/robot.png" alt="" className="hero__character hero__character--robot" width={612} height={408} loading="eager" decoding="async" />
+            <WebsiteImage src="./public-home/images/heros/caube1.png" alt="" className="hero__character hero__character--student" width={941} height={1672} loading="eager" decoding="async" />
+            <WebsiteImage src="./public-home/images/heros/robot.png" alt="" className="hero__character hero__character--robot" width={612} height={408} loading="eager" decoding="async" />
           </div>
         </div>
       </div>
       <div className={`hero__slide hero__slide--brand${activeSlide === 1 ? ' is-active' : ''}`} data-hero-slide aria-hidden={activeSlide !== 1} inert={activeSlide !== 1}>
         <div className="hero__inner hero__inner--brand">
           <div className="hero__brand-artwork" role="img" aria-label="FutureLearn cùng giáo viên và học sinh tốt nghiệp">
-            <img src="./public-home/images/heros/logo2remove.png" alt="" className="hero__brand-logo" width={2172} height={724} loading="eager" decoding="sync" />
-            <img src="./public-home/images/heros/hvremove.png" alt="" className="hero__brand-people" width={1122} height={1402} loading="eager" decoding="sync" />
+            <WebsiteImage src="./public-home/images/heros/logo2remove.png" alt="" className="hero__brand-logo" width={2172} height={724} loading="eager" decoding="sync" />
+            <WebsiteImage src="./public-home/images/heros/hvremove.png" alt="" className="hero__brand-people" width={1122} height={1402} loading="eager" decoding="sync" />
           </div>
           <div className="hero__brand-content">
             <h2 className="hero__brand-title">Nâng tầm tri thức Việt</h2>

@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../WebsiteImage';
 import { audiences } from '../../data/landing';
 import { useSectionMotion } from '../../hooks/useSectionMotion';
 
@@ -10,7 +11,7 @@ export function AudiencesSection() {
         <h2 id="audiences-title" {...motion.props('audiences__title', 'rise', 0)}>FutureLearn dành cho ai?</h2>
         <div className="audiences__layout">
           <figure {...motion.props('audiences__visual', 'wipe', 1)}>
-            <img className="audiences__image" src="./public-home/images/audiences/futurelang-for-everyone.webp" alt="Các nhóm học sinh và sinh viên trong môi trường học tập" width={960} height={578} loading="lazy" decoding="async" />
+            <WebsiteImage className="audiences__image" src="./public-home/images/audiences/futurelang-for-everyone.webp" alt="Các nhóm học sinh và sinh viên trong môi trường học tập" width={960} height={578} loading="lazy" decoding="async" />
           </figure>
           <div className="audience-accordion" aria-label="Các nhóm người học của FutureLearn">
             {audiences.map((audience, index) => (

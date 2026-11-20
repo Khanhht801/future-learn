@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { useEffect, useState, type CSSProperties } from "react";
 import { english as data, readRemoteProgress as readProgress } from "../lib/remote";
 import { type TopicId } from "../lib/progress";
@@ -30,7 +31,7 @@ function TopicCard({ topic }: { topic: Topic }) {
         onClick={() => openTopic(topic)}
       >
         <div className="topic-card__media">
-          <img
+          <WebsiteImage
             className="topic-card__image"
             src={topic.image}
             alt=""
@@ -133,7 +134,7 @@ export function useEnglish() {
               className="topic-dialog__topic"
               onClick={() => openTopic(topic)}
             >
-              <img src={topic.image} alt="" width="720" height="480" />
+              <WebsiteImage src={topic.image} alt="" width="720" height="480" />
               <span>
                 {topic.title} · {topic.total} từ
               </span>

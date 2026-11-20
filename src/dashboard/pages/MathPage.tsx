@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { DashboardLayout } from "../components/DashboardLayout";
 import { useMath } from "./Math";
 
@@ -5,7 +6,7 @@ type Props = { m: ReturnType<typeof useMath> };
 function MathHero({ m }: Props) {
   return (
     <section className="math-hero" aria-labelledby="math-hero-title">
-      <img
+      <WebsiteImage
         className="math-hero__art"
         src="./assets/math-space-hero.webp"
         width="2172"
@@ -103,7 +104,7 @@ function ContinueMath({ m }: Props) {
       data-math-continue=""
       hidden={!m.currentStage}
     >
-      <img
+      <WebsiteImage
         className="math-continue__image"
         src="./assets/math-space-hero.webp"
         width="112"
@@ -187,7 +188,7 @@ export function MathPage() {
         <div className="dashboard-main__inner">
           <header className="page-heading math-heading">
             <div className="math-heading__mark" aria-hidden="true">
-              <img
+              <WebsiteImage
                 src="../shared/assets/math-planet.svg"
                 width="48"
                 height="48"

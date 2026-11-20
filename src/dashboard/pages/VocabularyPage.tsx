@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { DashboardLayout } from "../components/DashboardLayout";
 import { useVocabulary } from "./Vocabulary";
 
@@ -96,7 +97,7 @@ function VocabularyFlashcard({ m }: Props) {
       </button>
       <div data-learning="" hidden={m.mode !== "learn" || m.completion}>
         <div className="word-content" aria-live="polite" aria-atomic="true">
-          <img
+          <WebsiteImage
             className="animal-illustration"
             data-animal-image=""
             width="360"

@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { useState } from "react";
 import { parents as data } from "../lib/remote";
 import { Dialog } from "../components/Dialog";
@@ -44,7 +45,7 @@ function SubjectRow({ subject }: { subject: Subject }) {
         className={`subject-progress__art subject-progress__art--${subject.id}`}
       >
         {subject.id === "math" ? (
-          <img
+          <WebsiteImage
             src="../shared/assets/math-planet.svg"
             alt=""
             width="50"

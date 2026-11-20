@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../WebsiteImage';
 import { useSectionMotion } from '../../hooks/useSectionMotion';
 import { ConsultationForm } from './ConsultationForm';
 
@@ -20,7 +21,7 @@ export function ConsultationSection() {
           <ConsultationForm motionProps={motion.props} />
         </div>
         <figure {...motion.props('consultation__visual', 'from-right', 6)}>
-          <img src="https://www.futurelang.edu.vn/public-home/images/unsplash_1rBg5YSi00c.png" alt="Ưu đãi học phí và lớp học cùng giáo viên bản ngữ tại FutureLearn" width={469} height={488} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
+          <WebsiteImage src="https://www.futurelang.edu.vn/public-home/images/unsplash_1rBg5YSi00c.png" alt="Ưu đãi học phí và lớp học cùng giáo viên bản ngữ tại FutureLearn" width={469} height={488} loading="lazy" decoding="async" referrerPolicy="no-referrer" />
         </figure>
       </div>
     </section>

@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { DashboardLayout } from "../components/DashboardLayout";
 import { useEnglish } from "./English";
 
@@ -5,7 +6,7 @@ type Props = { m: ReturnType<typeof useEnglish> };
 function EnglishHero({ m }: Props) {
   return (
     <section className="journey-banner" aria-labelledby="journey-title">
-      <img
+      <WebsiteImage
         className="journey-banner__art"
         src="./assets/english-island-v2.webp"
         width="2172"
@@ -43,7 +44,7 @@ function ContinueEnglish({ m }: Props) {
       aria-labelledby="continue-journey-title"
       data-continue-card=""
     >
-      <img
+      <WebsiteImage
         className="continue-journey__image"
         src={m.topic.image}
         alt=""

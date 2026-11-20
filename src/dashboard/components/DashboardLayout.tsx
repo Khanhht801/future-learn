@@ -1,3 +1,4 @@
+import { WebsiteImage, WebsiteSvgImage } from '../../components/WebsiteImage';
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { dashboardLink, type Area } from "../lib/navigation";
@@ -33,7 +34,7 @@ const navigation: {
 function NavIcon({ id }: { id: Area }) {
   if (id === "math")
     return (
-      <img
+      <WebsiteImage
         src={dashboardLink("shared/assets/math-planet.svg")}
         width="32"
         height="32"
@@ -170,7 +171,7 @@ function Sidebar({
         aria-label="Tiếp tục hành trình học hôm nay"
       >
         {area === "badges" ? (
-          <img
+          <WebsiteImage
             src={dashboardLink("badges/assets/trophy.webp")}
             width="512"
             height="640"
@@ -185,7 +186,7 @@ function Sidebar({
             role="img"
             aria-label="Cú xanh đội mũ tốt nghiệp cùng hai bé khám phá cuốn sách, chữ cái và các con số"
           >
-            <image
+            <WebsiteSvgImage
               href={dashboardLink("shared/assets/learning-companions.png")}
               width="1122"
               height="1402"
@@ -329,7 +330,7 @@ export function DashboardLayout({
             href={dashboardLink("../index.html")}
             aria-label="FutureLearn – Trang chủ"
           >
-            <img
+            <WebsiteImage
               src={dashboardLink("../logo.png")}
               alt="FutureLearn"
               width="820"

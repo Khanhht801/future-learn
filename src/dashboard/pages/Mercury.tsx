@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../../components/WebsiteImage';
 import { useEffect, useRef, useState } from "react";
 import {
   coloringShapes,
@@ -41,7 +42,7 @@ function MissionNavigation({
             <span className="mission-number">{index + 1}</span>
             <span className="mission-icon" aria-hidden="true">
               {index === 0 ? (
-                <img
+                <WebsiteImage
                   src="./assets/chibi-star.webp"
                   alt=""
                   width="36"

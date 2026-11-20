@@ -1,3 +1,4 @@
+import { WebsiteImage } from '../WebsiteImage';
 import { useSectionMotion } from '../../hooks/useSectionMotion';
 
 export function AboutSection() {
@@ -44,15 +45,15 @@ export function AboutSection() {
         </div>
         <div className="about-story__gallery" aria-label="Không gian học tập tại FutureLearn">
           <figure {...motion.props('about-story__photo about-story__photo--main', 'wipe', 2)}>
-            <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85" alt="Giáo viên hướng dẫn học viên trong một lớp học hiện đại" width={1400} height={934} loading="lazy" decoding="async" />
+            <WebsiteImage src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=1400&q=85" alt="Giáo viên hướng dẫn học viên trong một lớp học hiện đại" width={1400} height={934} loading="lazy" decoding="async" />
             <figcaption>Học qua tương tác và thực hành trong lớp</figcaption>
           </figure>
           <figure {...motion.props('about-story__photo', 'wipe', 3)}>
-            <img src="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=900&q=85" alt="Nhóm học viên cùng trao đổi và học tập tại bàn dài" width={900} height={600} loading="lazy" decoding="async" />
+            <WebsiteImage src="https://images.unsplash.com/photo-1762512346988-045f4d5ad2b3?auto=format&fit=crop&w=900&q=85" alt="Nhóm học viên cùng trao đổi và học tập tại bàn dài" width={900} height={600} loading="lazy" decoding="async" />
             <figcaption>Cùng nhau tiến bộ mỗi ngày</figcaption>
           </figure>
           <figure {...motion.props('about-story__photo', 'wipe', 4)}>
-            <img src="https://images.unsplash.com/photo-1758270705696-ec9caffc73dd?auto=format&fit=crop&w=900&q=85" alt="Giáo viên trò chuyện và giải đáp câu hỏi cho nhóm học viên" width={900} height={600} loading="lazy" decoding="async" />
+            <WebsiteImage src="https://images.unsplash.com/photo-1758270705696-ec9caffc73dd?auto=format&fit=crop&w=900&q=85" alt="Giáo viên trò chuyện và giải đáp câu hỏi cho nhóm học viên" width={900} height={600} loading="lazy" decoding="async" />
             <figcaption>Khuyến khích sự tự tin trong giao tiếp</figcaption>
           </figure>
         </div>

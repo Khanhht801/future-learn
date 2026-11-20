@@ -1,3 +1,4 @@
+import { WebsiteImage, WebsiteSvgImage } from '../../components/WebsiteImage';
 import { DashboardLayout } from "../components/DashboardLayout";
 import { useParents } from "./Parents";
 
@@ -13,11 +14,11 @@ function ParentOverview({ m }: Props) {
             role="img"
             aria-label={`Minh họa người học ${m.name}`}
           >
-            <image
+            <WebsiteSvgImage
               href="../shared/assets/learning-companions.png"
               width="1122"
               height="1402"
-            ></image>
+            ></WebsiteSvgImage>
           </svg>
           <div>
             <h2 data-learner-name="">{m.name}</h2>
@@ -39,11 +40,11 @@ function ParentOverview({ m }: Props) {
           viewBox="50 280 1030 920"
           aria-hidden="true"
         >
-          <image
+          <WebsiteSvgImage
             href="../shared/assets/learning-companions.png"
             width="1122"
             height="1402"
-          ></image>
+          ></WebsiteSvgImage>
         </svg>
       </article>
       <article className="stat-card parent-panel">
@@ -255,7 +256,7 @@ function ParentTips({ m }: Props) {
         </h2>
       </header>
       <div className="parent-tip">
-        <img
+        <WebsiteImage
           src="../badges/assets/vocabulary.webp"
           width="96"
           height="96"
