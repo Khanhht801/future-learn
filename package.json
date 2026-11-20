@@ -5,7 +5,11 @@
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
-    "test": "vitest run"
+    "test": "vitest run",
+    "db:check": "node scripts/db-pooler.mjs check",
+    "db:preview": "node scripts/db-pooler.mjs dry-run",
+    "db:migrate": "node scripts/db-pooler.mjs apply",
+    "db:verify": "node scripts/db-pooler.mjs verify"
   },
   "license": "ISC",
   "type": "module",
@@ -19,6 +23,7 @@
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "jsdom": "^31.0.1",
+    "pg": "^8.23.1",
     "typescript": "^7.0.2",
     "vite": "^8.3.8",
     "vitest": "^5.1.1"
