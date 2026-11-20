@@ -14,14 +14,6 @@ export const navigationLinks = [
     "label": "Chương trình"
   },
   {
-    "id": "teachers",
-    "label": "Giáo viên"
-  },
-  {
-    "id": "consultation",
-    "label": "Đăng ký"
-  },
-  {
     "id": "testimonials",
     "label": "Đánh giá"
   },

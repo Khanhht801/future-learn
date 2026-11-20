@@ -92,6 +92,9 @@ describe('landing page interactions', () => {
   it('shows readable account labels on desktop and in the mobile menu', () => {
     render(<SiteHeader />);
     expect(screen.getByRole('button', { name: 'Đăng nhập' })).toBeTruthy();
+    const header = document.getElementById('site-header')!;
+    expect(header.querySelector('a[href="#teachers"]')).toBeNull();
+    expect(header.querySelector('a[href="#consultation"]')).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Mở menu' }));
     const mobileLogin = screen.getByRole('button', { name: 'Đăng nhập / Đăng ký' });
     fireEvent.click(mobileLogin);
