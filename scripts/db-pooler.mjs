@@ -6,6 +6,7 @@ import { loadEnv } from 'vite';
 import pg from 'pg';
 import { applicationTables, verifyDatabase } from './check-database.mjs';
 import { verifyContentSeed } from './check-content-seed.mjs';
+import { verifyStorage } from './check-storage.mjs';
 
 const mode = process.argv[2] || 'check';
 if (!['check', 'dry-run', 'apply', 'verify'].includes(mode)) throw new Error('Use check, dry-run, apply or verify');
@@ -89,6 +90,7 @@ try {
     }
     await verifyDatabase(client);
     await verifyContentSeed(client);
+    await verifyStorage(client);
     await client.query(mode === 'apply' ? 'COMMIT' : 'ROLLBACK');
     console.log(mode === 'apply' ? 'Committed schema and migration history. Verification fixtures were rolled back.' : 'Rolled back; no changes or test fixtures persisted.');
   }

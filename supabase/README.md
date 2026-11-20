@@ -1,5 +1,8 @@
 # Cơ sở dữ liệu FutureLearn
 
+Bucket ảnh công khai `futurelearn`, policy và hàm upload dùng chung được mô tả tại
+[Lưu ảnh website](STORAGE.md). Migration mới cấu hình giới hạn ảnh và quyền theo tài khoản.
+
 Migration khởi tạo gồm **16 bảng ứng dụng**: 14 bảng cốt lõi, yêu cầu tư vấn và mục tiêu học tập. Không tạo `learning_sessions`, không nhập tiến độ minh họa hoặc dữ liệu localStorage. Các bảng thuộc `auth` và `storage` do Supabase quản lý.
 
 ## Các bảng
@@ -86,7 +89,7 @@ File SQL có `BEGIN`/`COMMIT` nên cũng có thể chạy nguyên file trong SQL
 
 `scripts/check-database.mjs` kiểm tra RLS, phân biệt quyền owner/guardian/tài khoản khác/khách, khởi tạo profile, tạo người học nguyên tử, nội dung chưa xuất bản, khóa ngoại phiên bản hoạt động, điểm không hợp lệ, trùng từ, trùng lượt nộp bài và trùng thưởng. Fixture sử dụng tài khoản tạm và luôn rollback, không gửi email.
 
-Chưa thay các thao tác localStorage ở frontend, chưa triển khai endpoint chấm điểm/cộng thưởng/tư vấn hay bucket Storage. Phiên bản hoạt động đã có kết quả phải được giữ lại, phiên bản nội dung mới tạo hàng `activities` mới. Không lưu đáp án chấm điểm riêng tư trong `activities.settings` vì nội dung xuất bản có thể đọc từ client.
+Chưa thay các thao tác localStorage ở frontend, chưa triển khai endpoint chấm điểm/cộng thưởng/tư vấn. Bucket Storage `futurelearn` có policy ảnh theo tài khoản và hàm upload dùng chung; xem [STORAGE.md](STORAGE.md). Phiên bản hoạt động đã có kết quả phải được giữ lại, phiên bản nội dung mới tạo hàng `activities` mới. Không lưu đáp án chấm điểm riêng tư trong `activities.settings` vì nội dung xuất bản có thể đọc từ client.
 
 ## Seed nội dung cũ
 
