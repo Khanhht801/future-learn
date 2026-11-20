@@ -34,7 +34,6 @@ export function SiteHeader() {
     <div className="site-header__account-wrap">
       <button type="button" className="site-header__account" aria-label="Mở tài khoản" aria-expanded={accountOpen === (mobile ? 'mobile' : 'desktop')} onClick={() => { setSignOutError(false); setAccountOpen(open => open === (mobile ? 'mobile' : 'desktop') ? null : (mobile ? 'mobile' : 'desktop')); }}>
         <span className="site-header__account-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4.5 21v-1a7.5 7.5 0 0 1 15 0v1" /></svg></span>
-        <span className="site-header__account-name">{accountName}</span>
       </button>
       {accountOpen === (mobile ? 'mobile' : 'desktop') && (
         <div className="account-menu" aria-label="Tài khoản">

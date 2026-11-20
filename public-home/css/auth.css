@@ -23,9 +23,8 @@
 @media (max-width: 575px) { .auth-dialog { padding: 1.75rem 1.25rem; } .auth-intro h2 { font-size: 1.4rem; } .site-header__drawer-cta { flex-wrap: wrap; } }
 
 .site-header__account-wrap { position: relative; min-width: 0; }
-.site-header__account { display: inline-flex; align-items: center; gap: .5rem; min-width: 0; padding: 0; border: 0; background: transparent; color: var(--primary-blue-1); font-family: var(--font-display); font-weight: 700; text-align: left; cursor: pointer; }
-.site-header__account-icon { display: grid; flex: 0 0 42px; place-items: center; width: 42px; height: 42px; border-radius: 50%; background: #edf8ff; }
-.site-header__account-name { overflow-wrap: anywhere; }
+.site-header__account { display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--primary-blue-1); cursor: pointer; }
+.site-header__account-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: #edf8ff; }
 .site-header__account:hover { color: var(--primary-blue-2); }
 .site-header__account:hover .site-header__account-icon { background: #d9f1ff; }
 .site-header__account:focus-visible { outline: 3px solid #00a6ff; outline-offset: 2px; }
