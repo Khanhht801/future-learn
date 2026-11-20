@@ -1,4 +1,8 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
+import { configureTopicWords } from './progress';
+import { words as animals } from '../data/animals';
+import { words as fruit } from '../data/fruit';
+import { words as colors } from '../data/colors';
 import {
   normalizeProgress,
   readProgress,
@@ -8,6 +12,7 @@ import {
 import { mercuryKey, readMercuryScores } from "./mercury-progress";
 
 beforeEach(() => {
+  configureTopicWords({ animals, fruit, colors });
   localStorage.clear();
   vi.restoreAllMocks();
 });

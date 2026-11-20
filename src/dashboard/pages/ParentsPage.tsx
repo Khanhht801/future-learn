@@ -11,7 +11,7 @@ function ParentOverview({ m }: Props) {
             className="learner-avatar"
             viewBox="150 610 365 400"
             role="img"
-            aria-label="Ảnh đại diện minh họa của An"
+            aria-label={`Minh họa người học ${m.name}`}
           >
             <image
               href="../shared/assets/learning-companions.png"
@@ -28,7 +28,7 @@ function ParentOverview({ m }: Props) {
           <svg className="parent-icon" aria-hidden="true">
             <use href="#icon-chart"></use>
           </svg>
-          {"Đang tiến bộ"}
+          {m.goal.completed ? 'Đang học' : 'Sẵn sàng học'}
         </span>
         <div className="learner-card__message">
           <p data-week-message="">{m.message}</p>
@@ -265,7 +265,7 @@ function ParentTips({ m }: Props) {
         <div className="parent-tip__bubble">
           <p>
             {
-              "An đang tiến bộ qua từng chặng Toán và đã bắt đầu làm quen với phép cộng. Với tiếng Anh, con đã khám phá từ vựng về Động vật và Trái cây."
+              `${m.name} đã hoàn thành ${m.goal.completed} hoạt động trong tuần. Ba mẹ có thể xem tiến độ từng môn và lịch sử bài làm để đồng hành cùng con.`
             }
           </p>
           <p>
@@ -355,7 +355,7 @@ export function ParentsPage() {
           </div>
           <p className="preview-note">
             {
-              "Dữ liệu minh họa · Báo cáo tuần 19/10 – 25/10/2026. Chưa kết nối tài khoản học viên."
+              "Báo cáo được tổng hợp từ dữ liệu học tập đã lưu."
             }
           </p>
         </div>

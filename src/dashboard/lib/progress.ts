@@ -1,9 +1,9 @@
-import { words as animals } from "../data/animals";
-import { words as fruit } from "../data/fruit";
-import { words as colors } from "../data/colors";
-export const topicWords = { animals, fruit, colors };
-export type TopicId = keyof typeof topicWords;
-export type Word = (typeof animals)[number];
+export type TopicId = 'animals' | 'fruit' | 'colors';
+export type Word = { id: string; en: string; vi: string; image: string; example: string };
+export const topicWords: Record<TopicId, Word[]> = { animals: [], fruit: [], colors: [] };
+export function configureTopicWords(words: typeof topicWords) {
+  Object.assign(topicWords, words);
+}
 export type ExerciseMode = "practice" | "quiz";
 export type LessonProgress = {
   learned: string[];

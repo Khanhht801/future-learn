@@ -6,7 +6,6 @@ import {
   groupQuestions,
   sequenceQuestions,
   sortingSets,
-  titles,
 } from "../data/mercury";
 import {
   ColoringActivity,
@@ -15,7 +14,7 @@ import {
   MercuryHint,
   SortingActivity,
 } from "../components/MercuryActivities";
-import { mercuryKey, readMercuryScores } from "../lib/mercury-progress";
+import { remoteMercuryScores as readMercuryScores, saveMercuryProgress, missionTitles as titles } from "../lib/remote";
 
 function MissionNavigation({
   scores,
@@ -85,7 +84,7 @@ export function useMercury() {
     [slotValue, setSlotValue] = useState<string | number | null>(null);
   const [feedback, setFeedback] = useState(""),
     [storageNote, setStorageNote] = useState(
-      "Tiến độ được lưu trên trình duyệt này.",
+      "Tiến độ được đồng bộ với tài khoản của bạn.",
     );
   const checkButton = useRef<HTMLButtonElement>(null),
     heading = useRef<HTMLHeadingElement>(null);
@@ -120,13 +119,7 @@ export function useMercury() {
     setScores(next);
     setChecked(true);
     setWrong(false);
-    try {
-      localStorage.setItem(mercuryKey, JSON.stringify(next));
-    } catch {
-      setStorageNote(
-        "Trình duyệt chưa lưu được tiến độ. Bé vẫn có thể tiếp tục học trong lượt này.",
-      );
-    }
+    void saveMercuryProgress(next).then(() => setStorageNote('Đã lưu tiến độ.')).catch(error => setStorageNote(error.message));
     setFeedback(
       question === 9
         ? mission === 5

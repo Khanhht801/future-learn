@@ -131,7 +131,7 @@ function ContinueMath({ m }: Props) {
         type="button"
         data-open-lesson="addition"
         data-continue-lesson=""
-        onClick={() => m.openLesson("addition")}
+        onClick={() => m.openLesson(m.currentStage?.id || 'numbers')}
       >
         {"Học tiếp "}
         <svg viewBox="0 0 24 24" aria-hidden="true">

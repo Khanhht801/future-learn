@@ -1,6 +1,6 @@
 import { useEffect, useState, type CSSProperties } from "react";
-import { data } from "../data/english";
-import { readProgress, type TopicId } from "../lib/progress";
+import { english as data, readRemoteProgress as readProgress } from "../lib/remote";
+import { type TopicId } from "../lib/progress";
 import { remember } from "../lib/navigation";
 import { Dialog } from "../components/Dialog";
 type Topic = (typeof data.topics)[number];

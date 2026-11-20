@@ -6,6 +6,7 @@ import { loadEnv } from 'vite';
 import pg from 'pg';
 import { applicationTables, verifyDatabase } from './check-database.mjs';
 import { verifyContentSeed } from './check-content-seed.mjs';
+import { verifyLearningApi } from './check-learning-api.mjs';
 import { verifyStorage } from './check-storage.mjs';
 
 const mode = process.argv[2] || 'check';
@@ -90,6 +91,7 @@ try {
     }
     await verifyDatabase(client);
     await verifyContentSeed(client);
+    await verifyLearningApi(client);
     await verifyStorage(client);
     await client.query(mode === 'apply' ? 'COMMIT' : 'ROLLBACK');
     console.log(mode === 'apply' ? 'Committed schema and migration history. Verification fixtures were rolled back.' : 'Rolled back; no changes or test fixtures persisted.');

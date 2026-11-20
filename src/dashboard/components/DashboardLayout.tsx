@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { dashboardLink, type Area } from "../lib/navigation";
+import { account, syncStatus } from '../lib/remote';
 
 const navigation: {
   id: Area;
@@ -202,7 +203,7 @@ function Sidebar({
 export function DashboardLayout({
   area,
   children,
-  stars = 120,
+  stars = account.stars,
   onProfile,
   journey,
 }: {
@@ -222,6 +223,15 @@ export function DashboardLayout({
     return matchMedia("(max-width: 1023.98px)").matches;
   });
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [liveStars, setLiveStars] = useState(account.stars);
+  const [saving, setSaving] = useState(false);
+  useEffect(() => {
+    const update = () => setLiveStars(account.stars);
+    const sync = () => setSaving(Boolean(syncStatus().pending || syncStatus().failed));
+    window.addEventListener('learning-updated', update);
+    window.addEventListener('learning-sync', sync);
+    return () => { window.removeEventListener('learning-updated', update); window.removeEventListener('learning-sync', sync); };
+  }, []);
   const menu = useRef<HTMLButtonElement>(null);
   const drawer = useRef<HTMLElement>(null);
   const close = useRef<HTMLButtonElement>(null);
@@ -328,15 +338,18 @@ export function DashboardLayout({
           </a>
         </div>
         <div className="app-header__account">
+          {account.choices.length > 1 && <select disabled={saving} className="learner-select" aria-label="Người học" value={account.learnerId} onChange={event => window.dispatchEvent(new CustomEvent('select-learner', { detail: event.target.value }))}>
+            {account.choices.map(learner => <option key={learner.id} value={learner.id}>{learner.display_name}</option>)}
+          </select>}
           <div
             className="reward-chip"
-            aria-label={`${stars} sao minh họa`}
+            aria-label={`${liveStars} sao`}
             data-reward-chip
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
               <path d="m12 3 2.7 5.5 6.1.9-4.4 4.3 1 6.1-5.4-2.9-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" />
             </svg>
-            <span data-reward-count>{stars}</span>
+            <span data-reward-count>{liveStars}</span>
           </div>
           <button
             className="profile-button"
@@ -349,7 +362,7 @@ export function DashboardLayout({
             }
           >
             <span className="profile-button__avatar" aria-hidden="true">
-              AN
+              {account.initials}
             </span>
             <svg
               className="profile-button__chevron"

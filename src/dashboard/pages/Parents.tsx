@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { data } from "../data/parents";
+import { parents as data } from "../lib/remote";
 import { Dialog } from "../components/Dialog";
 type Subject = (typeof data.subjects)[number];
 function Icon({ id }: { id: string }) {
@@ -233,7 +233,7 @@ export function useParents() {
         ) : panel === "activities" ? (
           <div>
             <p className="report-note">
-              Các hoạt động minh họa từ 17/10 đến 22/10/2026.
+              Lịch sử các bài làm đã được lưu của người học.
             </p>
             <ol className="activity-list">
               <ActivityItems all />
@@ -245,8 +245,7 @@ export function useParents() {
               {data.learner.name} · {data.learner.grade}
             </p>
             <p className="report-note">
-              Bạn đang xem hồ sơ minh họa. Báo cáo sẽ được đồng bộ khi tài khoản
-              học viên được kết nối.
+              Báo cáo được tổng hợp từ tiến độ và kết quả học tập đã lưu.
             </p>
           </div>
         )}

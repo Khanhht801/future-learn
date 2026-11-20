@@ -295,7 +295,7 @@ export function BadgesPage() {
           </div>
           <p className="preview-note">
             {
-              "Bộ sưu tập minh họa. Huy hiệu đã nhận được lưu trên trình duyệt này; chưa kết nối tài khoản học viên."
+              "Huy hiệu được kiểm tra điều kiện và lưu trong tài khoản của bạn."
             }
           </p>
         </div>

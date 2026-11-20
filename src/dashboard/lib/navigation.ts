@@ -7,10 +7,7 @@ export const dashboardURL = new URL(
 );
 export const dashboardLink = (path = "") => new URL(path, dashboardURL).href;
 export function remember(subject: "math" | "english", id: string) {
-  try {
-    localStorage.setItem("futurelearn-resume-subject", subject);
-    localStorage.setItem("futurelearn-resume-item", id);
-  } catch {
-    /* Storage is optional. */
-  }
+  // Resume state is persisted with each activity in Supabase, not shared
+  // across accounts through browser storage. Kept for existing navigation callers.
+  void subject; void id;
 }

@@ -9,7 +9,7 @@ import type { Session } from '@supabase/supabase-js';
 
 export function SiteHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
-  const [authOpen, setAuthOpen] = useState(false);
+  const [authOpen, setAuthOpen] = useState(() => new URLSearchParams(window.location.search).get('login') === '1');
   const [accountOpen, setAccountOpen] = useState<'desktop' | 'mobile' | null>(null);
   const [signOutError, setSignOutError] = useState(false);
   const [scrolled, setScrolled] = useState(false);

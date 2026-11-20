@@ -9,6 +9,7 @@ export const applicationTables = [
 ];
 
 export async function verifyDatabase(client) {
+  const rpcOnly = (await client.query("SELECT to_regprocedure('public.ensure_default_learner()') IS NOT NULL AS active")).rows[0].active;
   const tables = await client.query(`SELECT c.relname, c.relrowsecurity
     FROM pg_class c JOIN pg_namespace n ON n.oid = c.relnamespace
     WHERE n.nspname = 'public' AND c.relkind = 'r' AND c.relname = ANY($1::text[])`, [applicationTables]);
@@ -50,10 +51,14 @@ export async function verifyDatabase(client) {
     await role('authenticated', owner);
     const learner = (await client.query("SELECT public.create_learner('Database test', 3::smallint, 'Asia/Bangkok') AS id")).rows[0].id;
     assert.equal((await client.query('SELECT role FROM public.learner_memberships WHERE learner_id=$1', [learner])).rows[0].role, 'owner');
+    if (rpcOnly) await role('service_role');
     await client.query('INSERT INTO public.activity_progress(learner_id,activity_id) VALUES ($1,$2)', [learner, activity]);
     await client.query('INSERT INTO public.vocabulary_progress(learner_id,vocabulary_item_id) VALUES ($1,$2)', [learner, word]);
+    if (rpcOnly) await role('authenticated', owner);
     await client.query("INSERT INTO public.learning_goals(learner_id,metric,cadence,target) VALUES ($1,'words_learned','daily',5)", [learner]);
+    if (rpcOnly) await role('service_role');
     await rejects('INSERT INTO public.vocabulary_progress(learner_id,vocabulary_item_id) VALUES ($1,$2)', [learner, word], '23505');
+    if (rpcOnly) await role('authenticated', owner);
     await rejects("UPDATE public.profiles SET timezone='Invalid/Timezone' WHERE id=$1", [owner], '23514');
     await rejects('UPDATE public.activity_progress SET learner_id=$1 WHERE learner_id=$2', [stranger, learner], '42501');
     await rejects("INSERT INTO public.reward_events(learner_id,amount,reason,source_key) VALUES ($1,20,'Forged','forged')", [learner], '42501');
@@ -73,7 +78,8 @@ export async function verifyDatabase(client) {
     await client.query("INSERT INTO public.learner_memberships(learner_id,profile_id,role) VALUES ($1,$2,'guardian')", [learner, guardian]);
     await role('authenticated', guardian);
     assert.equal((await client.query('SELECT * FROM public.activity_progress WHERE learner_id=$1', [learner])).rowCount, 1);
-    assert.equal((await client.query("UPDATE public.activity_progress SET resume_state='{}' WHERE learner_id=$1", [learner])).rowCount, 0, 'Guardian cannot submit learning progress');
+    if (rpcOnly) await rejects("UPDATE public.activity_progress SET resume_state='{}' WHERE learner_id=$1", [learner], '42501');
+    else assert.equal((await client.query("UPDATE public.activity_progress SET resume_state='{}' WHERE learner_id=$1", [learner])).rowCount, 0, 'Guardian cannot submit learning progress');
     assert.equal((await client.query('UPDATE public.learning_goals SET target=7 WHERE learner_id=$1', [learner])).rowCount, 1, 'Guardian can manage goals');
 
     await role('service_role');

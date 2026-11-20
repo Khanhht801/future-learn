@@ -21,7 +21,7 @@ function LessonSteps({ m }: Props) {
       <button
         type="button"
         data-mode="practice"
-        disabled={m.count < 10}
+        disabled={m.count < m.total}
         className={m.mode === "practice" ? "is-active" : undefined}
         aria-current={m.mode === "practice" ? "step" : undefined}
         onClick={() => m.setMode("practice")}
@@ -34,7 +34,7 @@ function LessonSteps({ m }: Props) {
           className="lock-icon"
           data-lock=""
           aria-label="Chưa mở khóa"
-          style={{ display: m.count === 10 ? "none" : undefined }}
+          style={{ display: m.count === m.total ? "none" : undefined }}
         >
           <use href="#icon-lock"></use>
         </svg>
@@ -42,7 +42,7 @@ function LessonSteps({ m }: Props) {
       <button
         type="button"
         data-mode="quiz"
-        disabled={m.count < 10}
+        disabled={m.count < m.total}
         className={m.mode === "quiz" ? "is-active" : undefined}
         aria-current={m.mode === "quiz" ? "step" : undefined}
         onClick={() => m.setMode("quiz")}
@@ -55,7 +55,7 @@ function LessonSteps({ m }: Props) {
           className="lock-icon"
           data-lock=""
           aria-label="Chưa mở khóa"
-          style={{ display: m.count === 10 ? "none" : undefined }}
+          style={{ display: m.count === m.total ? "none" : undefined }}
         >
           <use href="#icon-lock"></use>
         </svg>
@@ -179,7 +179,7 @@ function VocabularyFlashcard({ m }: Props) {
         <h2 id="completion-title" tabIndex={-1} ref={m.completionTitle}>
           {"Chúc mừng bé!"}
         </h2>
-        <p>{`Bé đã khám phá đủ 10 từ về ${m.topic.noun}.`}</p>
+        <p>{`Bé đã khám phá đủ ${m.total} từ về ${m.topic.noun}.`}</p>
         <p className="completion-reward">{"+20 sao cho bài học này"}</p>
         <p className="completion-description">{m.topic.description}</p>
         <div className="completion-actions">
@@ -197,7 +197,7 @@ function VocabularyFlashcard({ m }: Props) {
             data-completion-review=""
             onClick={m.review}
           >
-            {"Ôn lại 10 từ"}
+            {`Ôn lại ${m.total} từ`}
           </button>
         </div>
       </div>
@@ -361,11 +361,11 @@ function TopicSummary({ m }: Props) {
         role="progressbar"
         aria-label="Tiến độ học từ"
         aria-valuemin={0}
-        aria-valuemax={10}
+        aria-valuemax={m.total}
         aria-valuenow={m.count}
         style={m.ringStyle}
       >
-        <strong data-ring-count="">{m.count}/10</strong>
+        <strong data-ring-count="">{m.count}/{m.total}</strong>
       </div>
       <p className="summary-note" data-summary="">
         {`Đã học ${m.count} từ`}
@@ -391,7 +391,7 @@ function NextActivities({ m }: Props) {
         type="button"
         className="activity-link"
         data-activity-mode="practice"
-        disabled={m.count < 10}
+        disabled={m.count < m.total}
         onClick={() => m.setMode("practice")}
       >
         <svg className="activity-icon activity-icon--game" aria-hidden="true">
@@ -402,7 +402,7 @@ function NextActivities({ m }: Props) {
           className="lock-icon"
           data-lock=""
           aria-label="Chưa mở khóa"
-          style={{ display: m.count === 10 ? "none" : undefined }}
+          style={{ display: m.count === m.total ? "none" : undefined }}
         >
           <use href="#icon-lock"></use>
         </svg>
@@ -414,7 +414,7 @@ function NextActivities({ m }: Props) {
         type="button"
         className="activity-link"
         data-activity-mode="practice"
-        disabled={m.count < 10}
+        disabled={m.count < m.total}
         onClick={() => m.setMode("practice")}
       >
         <svg className="activity-icon activity-icon--listen" aria-hidden="true">
@@ -425,7 +425,7 @@ function NextActivities({ m }: Props) {
           className="lock-icon"
           data-lock=""
           aria-label="Chưa mở khóa"
-          style={{ display: m.count === 10 ? "none" : undefined }}
+          style={{ display: m.count === m.total ? "none" : undefined }}
         >
           <use href="#icon-lock"></use>
         </svg>
@@ -437,7 +437,7 @@ function NextActivities({ m }: Props) {
         type="button"
         className="activity-link"
         data-activity-mode="quiz"
-        disabled={m.count < 10}
+        disabled={m.count < m.total}
         onClick={() => m.setMode("quiz")}
       >
         <svg className="activity-icon activity-icon--cup" aria-hidden="true">
@@ -448,7 +448,7 @@ function NextActivities({ m }: Props) {
           className="lock-icon"
           data-lock=""
           aria-label="Chưa mở khóa"
-          style={{ display: m.count === 10 ? "none" : undefined }}
+          style={{ display: m.count === m.total ? "none" : undefined }}
         >
           <use href="#icon-lock"></use>
         </svg>
@@ -460,14 +460,14 @@ function NextActivities({ m }: Props) {
         type="button"
         className="button button--primary practice-button"
         data-start-practice=""
-        disabled={m.count < 10}
+        disabled={m.count < m.total}
         onClick={() => m.setMode("practice")}
       >
         <svg
           className="lock-icon"
           data-lock=""
           aria-label="Chưa mở khóa"
-          style={{ display: m.count === 10 ? "none" : undefined }}
+          style={{ display: m.count === m.total ? "none" : undefined }}
         >
           <use href="#icon-lock"></use>
         </svg>
@@ -511,7 +511,7 @@ function WordLibrary({ m }: Props) {
 export function VocabularyPage() {
   const m = useVocabulary();
   return (
-    <DashboardLayout area="english" stars={0}>
+    <DashboardLayout area="english" >
       <svg
         className="icon-definitions"
         aria-hidden="true"

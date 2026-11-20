@@ -123,6 +123,25 @@ npm run db:verify
 
 Kiểm tra database còn xác minh đủ từ/câu ví dụ, sáu nhiệm vụ, quyền đọc nội dung công khai và thử chạy lại toàn bộ 74 INSERT trong savepoint: không tăng số bản ghi hoặc ghi đè nội dung sửa thử. Toàn bộ dữ liệu thử được rollback.
 
-Seed chuẩn bị dữ liệu trên Supabase; giao diện hiện vẫn dùng nguồn TypeScript và localStorage. Việc chuyển giao diện sang đọc catalog và đồng bộ tiến độ là bước tích hợp riêng.
+Dashboard lấy nội dung, hồ sơ và dữ liệu học từ Supabase qua `src/dashboard/lib/remote.ts`. Không dùng fixture/localStorage làm nguồn dự phòng khi mất kết nối. Các tệp nội dung cũ chỉ còn phục vụ snapshot seed, kiểm thử và logic sinh câu hỏi Toán.
+
+## Tích hợp dashboard
+
+Migration `20261120180000_learning_api.sql` bổ sung các RPC được xác thực:
+
+- `ensure_default_learner`: tạo hồ sơ người học đầu tiên khi tài khoản chưa có liên kết; khóa theo tài khoản để tránh tạo trùng khi mở nhiều tab.
+- `save_vocabulary_learning`: lưu từ đã học và vị trí tiếp tục, cộng 20 sao một lần khi hoàn thành toàn bộ từ trong bài.
+- `submit_vocabulary_attempt`: nhận lựa chọn đầu tiên cho từng từ, kiểm tra đầy đủ câu trả lời và tính điểm trên database; `request_id` bảo đảm gửi lại không tạo trùng lượt.
+- `save_mission_progress`: lưu tiến độ sáu nhiệm vụ Sao Thủy theo trình tự, không làm giảm tiến độ đã có từ tab/thiết bị khác. Đây là tiến độ học do client báo, không phải điểm kiểm tra đã xác minh.
+- `submit_addition_attempt`: tính kết quả thử thách phép cộng từ cấu hình hoạt động trên database.
+- `claim_learning_badge`: kiểm tra điều kiện trên database trước khi nhận huy hiệu. Thành tích yêu cầu bài tập đã chấm không lấy từ trạng thái hoàn thành client tự khai báo.
+
+Các RPC dùng `SECURITY DEFINER` với `search_path` rỗng, kiểm tra quyền theo membership, nội dung xuất bản và đầu vào. Client không còn INSERT/UPDATE trực tiếp `activity_progress`/`vocabulary_progress`; quyền đọc RLS giữ nguyên. Điểm, sao và huy hiệu vẫn chỉ được ghi từ máy chủ.
+
+Lớp tải chung chặn render trang học cho tới khi tải xong dữ liệu, chuyển khách về hộp thoại đăng nhập, hiển thị lỗi có nút thử lại và không nhập tiến độ demo vào tài khoản mới. Thông báo lưu lỗi có nút thử lưu lại; rời trang khi còn dữ liệu chưa lưu sẽ được trình duyệt cảnh báo. Hồ sơ người học được chọn lưu trong `sessionStorage` theo ID tài khoản, chỉ là tùy chọn giao diện; dữ liệu học vẫn được lấy và phân quyền qua Supabase. Thu gọn sidebar tiếp tục là tùy chọn cục bộ.
+
+Trang chủ, Toán, tiếng Anh, từ vựng, huy hiệu và báo cáo phụ huynh dùng cùng dữ liệu người học. Lịch sử, sao, chuỗi ngày học và báo cáo tính từ các bản ghi thật theo múi giờ của người học; khi chưa học, số liệu bắt đầu từ 0. Mục tiêu mặc định là gợi ý giao diện khi chưa có thiết lập cá nhân, không tạo kết quả giả. Nội dung giới thiệu marketing và các minh họa bố cục vẫn nằm cùng website; form tư vấn chưa có endpoint tiếp nhận.
+
+`scripts/check-learning-api.mjs` kiểm tra các RPC bằng fixture rollback trên database. `scripts/check-remote-dashboard.cjs` đọc catalog công khai thật, giả lập Auth và API riêng của người học để kiểm tra chín route, tải lại tiến độ, lỗi mạng/thử lại và chuyển hướng khi chưa đăng nhập; không ghi tài khoản thực. Chạy với `BASE_URL`, `PLAYWRIGHT_MODULE` và trình duyệt Edge hoặc `BROWSER_CHANNEL` tương ứng.
 
 Tài liệu tham chiếu: [kết nối Postgres](https://supabase.com/docs/guides/database/connecting-to-postgres), [RLS](https://supabase.com/docs/guides/database/postgres/row-level-security), [database functions](https://supabase.com/docs/guides/database/functions).

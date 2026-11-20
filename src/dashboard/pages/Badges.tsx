@@ -1,9 +1,8 @@
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { data } from "../data/badges";
+import { badges as data, claimRemoteBadge } from "../lib/remote";
 import { useDialog } from "../components/Dialog";
 type Badge = (typeof data.badges)[number];
 type Filter = "featured" | "all" | "earned" | "progress" | "locked";
-const key = "futurelearn-demo-badges-v1";
 const labels = {
   earned: "Đã đạt",
   ready: "Sẵn sàng nhận",
@@ -12,19 +11,6 @@ const labels = {
 };
 function readClaims() {
   const claimed = new Set<string>();
-  try {
-    const saved: unknown = JSON.parse(localStorage.getItem(key) || "[]");
-    if (Array.isArray(saved))
-      for (const id of saved)
-        if (
-          data.badges.some(
-            (badge) => badge.id === id && badge.value >= badge.target,
-          )
-        )
-          claimed.add(id);
-  } catch {
-    /* Corrupt or blocked storage is optional. */
-  }
   for (const badge of data.badges)
     if (badge.claimed && badge.value >= badge.target) claimed.add(badge.id);
   return claimed;
@@ -38,7 +24,7 @@ function state(badge: Badge, claimed: Set<string>) {
         ? "progress"
         : "locked";
 }
-const imageURL = (badge: Badge) => `./assets/${badge.image}.webp`;
+const imageURL = (badge: Badge) => badge.image;
 const countText = (badge: Badge) =>
   `${Math.min(badge.value, badge.target)}/${badge.target} ${badge.unit}`;
 function BadgeCard({
@@ -271,8 +257,8 @@ function BadgeDialog({
       </div>
       <p className="badge-dialog__note" data-dialog-note>
         {storageAvailable
-          ? "Huy hiệu minh họa · Lưu trên trình duyệt này"
-          : "Trình duyệt đang chặn lưu trữ. Huy hiệu chỉ được giữ trong lần xem này."}
+          ? "Huy hiệu được lưu trong tài khoản của bạn."
+          : "Chưa lưu được huy hiệu. Vui lòng thử lại."}
       </p>
     </dialog>
   );
@@ -284,11 +270,9 @@ export function useBadges() {
   const [storageAvailable, setStorageAvailable] = useState(true);
   const [announcement, setAnnouncement] = useState("");
   useEffect(() => {
-    const refresh = (event: StorageEvent) => {
-      if (event.key === key || event.key === null) setClaimed(readClaims());
-    };
-    window.addEventListener("storage", refresh);
-    return () => window.removeEventListener("storage", refresh);
+    const refresh = () => setClaimed(readClaims());
+    window.addEventListener("learning-updated", refresh);
+    return () => window.removeEventListener("learning-updated", refresh);
   }, []);
   const visible = data.badges.filter((badge) =>
     filter === "featured"
@@ -315,13 +299,16 @@ export function useBadges() {
           block: "start",
         });
   };
-  const claim = () => {
+  const claim = async () => {
     if (!badge || state(badge, claimed) !== "ready") return;
     const next = new Set(claimed).add(badge.id);
     try {
-      localStorage.setItem(key, JSON.stringify([...next]));
+      await claimRemoteBadge(badge.id);
+      setStorageAvailable(true);
     } catch {
       setStorageAvailable(false);
+      setAnnouncement('Chưa nhận được huy hiệu. Vui lòng kiểm tra kết nối và thử lại.');
+      return;
     }
     setClaimed(next);
     setAnnouncement(

@@ -1,32 +1,11 @@
 import { useEffect, useState } from "react";
-import { data as home } from "../data/home";
-import { data as math } from "../data/math";
-import { data as english } from "../data/english";
+import { home, math, english, resume as remoteResume } from "../lib/remote";
 import { Dialog } from "../components/Dialog";
 
 const destinations: Record<string, string> = {
-  math: `./math/?lesson=${math.currentStageId}`,
-  english: `./english/?topic=${english.resumeTopicId}`,
-  badges: "./badges/",
+  math: "./math/mercury/", english: "./english/", badges: "./badges/",
 };
-function resumeDestination() {
-  let subject = home.resumeSubject,
-    id: string | null = null;
-  try {
-    subject = localStorage.getItem("futurelearn-resume-subject") || subject;
-    id = localStorage.getItem("futurelearn-resume-item");
-  } catch {
-    /* Use demo defaults. */
-  }
-  if (subject !== "math" && subject !== "english") subject = home.resumeSubject;
-  const entries = subject === "english" ? english.topics : math.lessons;
-  return {
-    href: entries.some((entry) => entry.id === id)
-      ? `./${subject}/?${subject === "english" ? "topic" : "lesson"}=${encodeURIComponent(id!)}`
-      : destinations[subject],
-    label: `Tiếp tục học ${subject === "english" ? "Đảo tiếng Anh" : "Hành tinh Toán"}`,
-  };
-}
+function resumeDestination() { return remoteResume; }
 function TaskList({ overview = false }: { overview?: boolean }) {
   return (
     <>
@@ -174,8 +153,7 @@ export function useHome() {
           </ul>
         ) : (
           <p>
-            Bạn đang xem hồ sơ minh họa của {home.learner.name}. Tài khoản học
-            viên sẽ được kết nối khi chức năng đăng nhập sẵn sàng.
+            Hồ sơ học tập của {home.learner.name}. Tiến độ được đồng bộ với tài khoản của bạn.
           </p>
         )}
       </Dialog>

@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { data } from "../data/math";
+import { math as data, submitQuickChallenge } from "../lib/remote";
 import { Dialog } from "../components/Dialog";
 import { remember } from "../lib/navigation";
 type Lesson = (typeof data.lessons)[number];
@@ -33,7 +33,7 @@ function MathStages({ open }: { open: (id: string) => void }) {
           >
             <span className="path-stage__planet" aria-hidden="true">
               <img
-                src={`./assets/planet-${stage.planet}.svg`}
+                src={stage.image}
                 alt=""
                 width="96"
                 height="96"
@@ -100,6 +100,7 @@ export function useMath() {
   const [wrong, setWrong] = useState<number | null>(null);
   const [correct, setCorrect] = useState(false);
   const openLesson = (id: string) => {
+    if (id === 'numbers') { location.assign('./mercury/'); return; }
     const item = data.lessons.find((item) => item.id === id);
     if (item) {
       remember("math", id);
@@ -128,8 +129,10 @@ export function useMath() {
       <button
         key={answer}
         type="button"
+        disabled={correct}
         className={`answer-button${answer === wrong ? " is-wrong" : answer === challenge.answer && correct ? " is-correct" : ""}`}
         onClick={() => {
+          void submitQuickChallenge(answer, crypto.randomUUID()).catch(() => {});
           if (answer === challenge.answer) {
             setCorrect(true);
             setWrong(null);

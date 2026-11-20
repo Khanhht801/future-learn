@@ -11,13 +11,12 @@ import { useFullscreen } from "../hooks/useFullscreen";
 import { useDragScroll } from "../hooks/useDragScroll";
 import {
   progressKey,
-  readProgress,
-  saveProgress,
   topicWords,
   type ExerciseMode,
   type LessonProgress,
   type TopicId,
 } from "../lib/progress";
+import { readRemoteProgress as readProgress, saveRemoteProgress, submitVocabulary, remoteTopicLabel } from "../lib/remote";
 import { remember } from "../lib/navigation";
 type Mode = "learn" | ExerciseMode;
 const topics = {
@@ -105,6 +104,7 @@ export function useVocabulary() {
     routeTopic === "fruit" || routeTopic === "colors" ? routeTopic : "animals";
   const words = topicWords[topic];
   const [progress, setProgress] = useState(() => readProgress(topic));
+  const submission = useRef({ id: crypto.randomUUID(), answers: [] as { word: string; choice: string }[] });
   const [index, setIndex] = useState(() =>
     Math.max(
       0,
@@ -140,19 +140,14 @@ export function useVocabulary() {
     target = words[Math.min(questionIndex, words.length - 1)];
   const choices = useMemo(() => {
     if (questionIndex >= words.length) return [];
-    return [
-      words[questionIndex],
-      words[(questionIndex + 1) % 10],
-      words[(questionIndex + 3) % 10],
-      words[(questionIndex + 6) % 10],
-    ].sort(() => Math.random() - 0.5);
+    return [words[questionIndex], ...words.filter(w => w.id !== words[questionIndex].id).sort(() => Math.random() - .5).slice(0, 3)].sort(() => Math.random() - .5);
   }, [words, questionIndex, session]);
   const persist = (next: LessonProgress) => {
     setProgress(next);
-    if (!saveProgress(topic, next))
-      setNotice(
-        "Không thể lưu trên trình duyệt này. Tiến độ chỉ được giữ trong lần học hiện tại.",
-      );
+    void saveRemoteProgress(topic, next).then(() => {
+      setProgress(previous => ({ ...previous, rewarded: readProgress(topic).rewarded }));
+      setNotice('Đã lưu tiến độ.');
+    }).catch(error => setNotice(error.message));
   };
   const resetQuestion = () => {
     setAnswered(false);
@@ -168,6 +163,7 @@ export function useVocabulary() {
     setCompletion(false);
     resetQuestion();
     if (next !== "learn") {
+      submission.current = { id: crypto.randomUUID(), answers: [] };
       setQuestionIndex(0);
       setScore(0);
       setSession((value) => value + 1);
@@ -192,7 +188,7 @@ export function useVocabulary() {
       rewarded: learned.length === words.length || progress.rewarded,
     };
     if (learned.length === words.length && !progress.rewarded)
-      setNotice("Tuyệt vời! Bạn đã học đủ 10 từ và nhận 20 sao cho bài này.");
+      setNotice("Tuyệt vời! Bạn đã học đủ từ của chủ đề này. Đang lưu kết quả…");
     if (count < words.length && learned.length === words.length) {
       persist({ ...next, current: word.id });
       setCompletion(true);
@@ -217,18 +213,16 @@ export function useVocabulary() {
     resetQuestion();
     const next = questionIndex + 1;
     setQuestionIndex(next);
-    if (next === words.length)
-      persist({
-        ...progress,
-        results: {
-          ...progress.results,
-          [mode]: { score, completedAt: new Date().toISOString() },
-        },
-      });
+    if (next === words.length) {
+      void submitVocabulary(topic, mode, submission.current.answers, submission.current.id)
+        .then(() => { setProgress(readProgress(topic)); setNotice('Đã lưu kết quả bài làm.'); })
+        .catch(error => setNotice(error.message));
+    }
   };
   const choose = (id: string) => {
     if (answered || answerFeedback || result) return;
     const correct = id === target.id;
+    if (!attempted) submission.current.answers.push({ word: target.id, choice: id });
     setChoiceId(id);
     if (mode === "practice") {
       speech.stop();
@@ -300,22 +294,23 @@ export function useVocabulary() {
         ? "Chúc mừng bé!"
         : "Cùng cố gắng nhé!"
     : mode === "practice"
-      ? `Nghe và chọn hình · ${questionIndex + 1}/10`
-      : `Chọn nghĩa của “${target.en}” · ${questionIndex + 1}/10`;
+      ? `Nghe và chọn hình · ${questionIndex + 1}/${words.length}`
+      : `Chọn nghĩa của “${target.en}” · ${questionIndex + 1}/${words.length}`;
   const feedback = result
     ? mode === "practice"
-      ? "Bé đã luyện tập 10 từ mới!"
+      ? `Bé đã luyện tập ${words.length} từ mới!`
       : `Bé đã đạt ${score} điểm!`
     : mode === "quiz" && answered
       ? `${choiceId === target.id ? "Đúng rồi! " : "Đáp án đúng: "}${target.en} – ${target.vi}`
       : "";
   const exampleParts = word.example.split(word.id);
   return {
-    topic: topics[topic],
+    topic: { ...topics[topic], label: remoteTopicLabel(topic), title: remoteTopicLabel(topic) },
     word,
     index,
     mode,
     count,
+    total: words.length,
     progress,
     setMode,
     completion,
@@ -344,7 +339,7 @@ export function useVocabulary() {
         {exampleParts.slice(1).join(word.id)}
       </>
     ),
-    ringStyle: { "--percent": `${count * 10}%` } as CSSProperties,
+    ringStyle: { "--percent": `${count / words.length * 100}%` } as CSSProperties,
     tiles: words.map((item, i) => (
       <button
         key={item.id}
