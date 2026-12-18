@@ -1,6 +1,7 @@
 import { teachers } from '../../data/landing';
 import { useSectionMotion } from '../../hooks/useSectionMotion';
 import { useTeacherCarousel } from '../../hooks/useTeacherCarousel';
+import { publicHref } from '../../lib/public-routes';
 import { TeacherCard } from './TeacherCard';
 
 export function TeachersSection() {
@@ -26,6 +27,12 @@ export function TeachersSection() {
           <button className="teachers__arrow teachers__arrow--next" type="button" data-teachers-next aria-label="Xem giáo viên tiếp theo" hidden={!carousel.hasOverflow} onClick={carousel.next}>
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6" /></svg>
           </button>
+        </div>
+        <div className="pub-section-more">
+          <a href={publicHref('teachers/')} className="pub-link-pill">
+            Xem toàn bộ đội ngũ giáo viên
+            <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+          </a>
         </div>
       </div>
     </section>

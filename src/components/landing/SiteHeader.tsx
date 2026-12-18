@@ -1,6 +1,7 @@
 import { WebsiteImage } from '../WebsiteImage';
 import { useEffect, useRef, useState } from 'react';
-import { navigationLinks } from '../../data/landing';
+import { publicNavItems } from '../../data/public-pages';
+import { publicAsset, publicHref, type PublicPageId } from '../../lib/public-routes';
 import { useActiveSection } from '../../hooks/useActiveSection';
 import { useMediaQuery } from '../../hooks/useMediaQuery';
 import { EnrollButton } from './EnrollButton';
@@ -8,7 +9,13 @@ import { AuthDialog } from './AuthDialog';
 import { supabase } from '../../supabase';
 import type { Session } from '@supabase/supabase-js';
 
-export function SiteHeader() {
+function mapHomeSectionToNav(section: string): PublicPageId {
+  if (section === 'training-programs') return 'programs';
+  if (section === 'about' || section === 'testimonials' || section === 'contact') return section;
+  return 'home';
+}
+
+export function SiteHeader({ currentPage = 'home' }: { currentPage?: PublicPageId }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const [authOpen, setAuthOpen] = useState(() => new URLSearchParams(window.location.search).get('login') === '1');
   const [accountOpen, setAccountOpen] = useState<'desktop' | 'mobile' | null>(null);
@@ -19,6 +26,7 @@ export function SiteHeader() {
   const buttonRef = useRef<HTMLButtonElement>(null);
   const desktop = useMediaQuery('(min-width: 1200px)');
   const activeSection = useActiveSection();
+  const activeNavId: PublicPageId = currentPage === 'home' ? mapHomeSectionToNav(activeSection) : currentPage;
   const fullName = session?.user.user_metadata?.full_name;
   const accountName = (typeof fullName === 'string' && fullName.trim()) || session?.user.email || 'Tài khoản';
 
@@ -39,7 +47,7 @@ export function SiteHeader() {
       {accountOpen === (mobile ? 'mobile' : 'desktop') && (
         <div className="account-menu" aria-label="Tài khoản">
           <div className="account-menu__identity"><strong>{accountName}</strong>{session.user.email && <span>{session.user.email}</span>}</div>
-          <a href="./dashboard/">Góc học tập</a>
+          <a href={publicHref('dashboard/')}>Góc học tập</a>
           <button type="button" onClick={async () => {
             try {
               const result = await supabase!.auth.signOut();
@@ -108,16 +116,26 @@ export function SiteHeader() {
   return (
     <header ref={headerRef} className={`site-header${scrolled ? ' is-scrolled' : ''}`} id="site-header">
       <div className="container-xl site-header__inner">
-        <a href="./" className="site-header__logo" aria-label="FutureLearn — Trang chủ">
-          <WebsiteImage src="./logo.png" alt="FutureLearn — Nâng tầm tri thức Việt" className="site-header__logo-img" width={160} height={44} />
+        <a href={publicHref('')} className="site-header__logo" aria-label="FutureLearn — Trang chủ">
+          <WebsiteImage src={publicAsset('logo.png')} alt="FutureLearn — Nâng tầm tri thức Việt" className="site-header__logo-img" width={160} height={44} />
         </a>
         <nav className="site-header__nav" aria-label="Điều hướng chính">
           <ul className="site-header__menu" role="menubar">
-            {navigationLinks.map(link => (
-              <li key={link.id} role="none" className={`site-header__item${activeSection === link.id ? ' is-active' : ''}`}>
-                <a role="menuitem" href={`#${link.id}`} className="site-header__link">{link.label}</a>
-              </li>
-            ))}
+            {publicNavItems.map(link => {
+              const isActive = activeNavId === link.id;
+              return (
+                <li key={link.id} role="none" className={`site-header__item${isActive ? ' is-active' : ''}`}>
+                  <a
+                    role="menuitem"
+                    href={publicHref(link.path)}
+                    aria-current={currentPage === link.id ? 'page' : undefined}
+                    className="site-header__link"
+                  >
+                    {link.label}
+                  </a>
+                </li>
+              );
+            })}
           </ul>
         </nav>
         <div className="site-header__cta">{accountControl()}<EnrollButton /></div>
@@ -129,13 +147,26 @@ export function SiteHeader() {
       </div>
       <div className="site-header__drawer" id="mobile-menu" hidden={!menuOpen}>
         <ul className="site-header__drawer-list">
-          {navigationLinks.map(link => (
-            <li key={link.id}><a href={`#${link.id}`} onClick={() => setMenuOpen(false)}>{link.label}</a></li>
+          {publicNavItems.map(link => (
+            <li key={link.id}>
+              <a
+                href={publicHref(link.path)}
+                aria-current={currentPage === link.id ? 'page' : undefined}
+                onClick={() => setMenuOpen(false)}
+              >
+                {link.label}
+              </a>
+            </li>
           ))}
         </ul>
         <div className="site-header__drawer-cta">{accountControl(true)}<EnrollButton /></div>
       </div>
-      {authOpen && <AuthDialog onClose={() => setAuthOpen(false)} onSignIn={() => window.location.assign(new URL('./dashboard/', document.baseURI).href)} />}
+      {authOpen && (
+        <AuthDialog
+          onClose={() => setAuthOpen(false)}
+          onSignIn={() => window.location.assign(new URL(publicHref('dashboard/'), document.baseURI).href)}
+        />
+      )}
     </header>
   );
 }

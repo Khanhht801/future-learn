@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from 'react';
 import type { useSectionMotion } from '../../hooks/useSectionMotion';
+import { trainingPrograms } from '../../data/landing';
 
 const inputFields = [
   { id: 'consultation-name', name: 'full_name', type: 'text', autoComplete: 'name', label: 'Họ và tên', error: 'Vui lòng nhập họ và tên.' },
@@ -20,10 +21,14 @@ const errorMessages: Record<string, string> = Object.fromEntries([
 ]);
 
 type MotionProps = ReturnType<typeof useSectionMotion>['props'];
-type FormControl = HTMLInputElement | HTMLSelectElement;
+type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 function isFormControl(target: EventTarget): target is FormControl {
-  return target instanceof HTMLInputElement || target instanceof HTMLSelectElement;
+  return (
+    target instanceof HTMLInputElement ||
+    target instanceof HTMLSelectElement ||
+    target instanceof HTMLTextAreaElement
+  );
 }
 
 function consultationEndpoint() {
@@ -31,13 +36,30 @@ function consultationEndpoint() {
   return `${base}/api/consultations`;
 }
 
-export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) {
+export function ConsultationForm({
+  motionProps,
+  extended = false,
+  defaultProgram = '',
+  submitLabel = 'Đăng ký ngay!',
+  surface = 'orange',
+}: {
+  motionProps?: MotionProps;
+  extended?: boolean;
+  defaultProgram?: string;
+  submitLabel?: string;
+  surface?: 'orange' | 'light';
+}) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState('');
+  const [statusKind, setStatusKind] = useState<'idle' | 'success' | 'error'>('idle');
   const [pending, setPending] = useState(false);
+
+  const wrapProps = (className: string, variant: 'rise' | 'pop', order: number) =>
+    motionProps ? motionProps(className, variant, order) : { className };
 
   function validateField(field: FormControl) {
     const id = field.id;
+    if (!errorMessages[id]) return;
     const message = field.checkValidity() ? '' : errorMessages[id];
     setErrors(previous => ({ ...previous, [id]: message }));
   }
@@ -54,26 +76,33 @@ export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) 
     if (pending) return;
 
     const form = event.currentTarget;
-    const fields = Array.from(form.elements).filter(isFormControl);
+    const fields = Array.from(form.elements).filter(isFormControl).filter(f => Boolean(errorMessages[f.id]));
     const nextErrors = Object.fromEntries(fields.map(field => [field.id, field.checkValidity() ? '' : errorMessages[field.id]]));
     setErrors(nextErrors);
     const firstInvalid = fields.find(field => nextErrors[field.id]);
     if (firstInvalid) {
+      setStatusKind('error');
       setStatus('Vui lòng kiểm tra lại các thông tin còn thiếu.');
       firstInvalid.focus();
       return;
     }
 
     const formData = new FormData(form);
+    const rawClass = String(formData.get('consultation_class') ?? '').trim();
+    const selectedProgram = String(formData.get('program') ?? defaultProgram).trim();
+    const note = String(formData.get('note') ?? '').trim();
+    const combinedClass = [rawClass, selectedProgram, note].filter(Boolean).join(' · ').slice(0, 100);
+
     const payload = {
       full_name: String(formData.get('full_name') ?? '').trim(),
       phone_number: String(formData.get('phone_number') ?? '').replace(/\D/g, ''),
-      consultation_class: String(formData.get('consultation_class') ?? '').trim(),
+      consultation_class: combinedClass,
       channel: String(formData.get('channel') ?? '').trim(),
     };
 
     setPending(true);
     setStatus('');
+    setStatusKind('idle');
     try {
       const response = await fetch(consultationEndpoint(), {
         method: 'POST',
@@ -90,13 +119,16 @@ export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) 
           }
           if (Object.keys(mapped).length) setErrors(previous => ({ ...previous, ...mapped }));
         }
+        setStatusKind('error');
         setStatus(result.message || 'Không thể gửi yêu cầu tư vấn lúc này. Vui lòng thử lại sau.');
         return;
       }
       form.reset();
       setErrors({});
+      setStatusKind('success');
       setStatus(result.message || 'Cảm ơn bố mẹ! Yêu cầu tư vấn đã được ghi nhận, FutureLearn sẽ liên hệ sớm nhất.');
     } catch {
+      setStatusKind('error');
       setStatus('Không thể kết nối hệ thống tiếp nhận tư vấn. Vui lòng thử lại sau.');
     } finally {
       setPending(false);
@@ -104,9 +136,16 @@ export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) 
   }
 
   return (
-    <form className="consultation-form" data-consultation-form noValidate onSubmit={handleSubmit} onChange={handleInput} onBlur={event => { if (isFormControl(event.target)) validateField(event.target); }}>
+    <form
+      className={`consultation-form${surface === 'light' ? ' consultation-form--light' : ''}`}
+      data-consultation-form
+      noValidate
+      onSubmit={handleSubmit}
+      onChange={handleInput}
+      onBlur={event => { if (isFormControl(event.target)) validateField(event.target); }}
+    >
       {inputFields.map((field, index) => (
-        <div key={field.id} {...motionProps('consultation-form__field', 'rise', index + 1)}>
+        <div key={field.id} {...wrapProps('consultation-form__field', 'rise', index + 1)}>
           <label className="visually-hidden" htmlFor={field.id}>{field.label}</label>
           <input
             id={field.id} name={field.name} type={field.type} autoComplete={field.autoComplete}
@@ -117,7 +156,21 @@ export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) 
           <span id={`${field.id}-error`} className="consultation-form__error" data-error-for={field.id}>{errors[field.id]}</span>
         </div>
       ))}
-      <div {...motionProps('consultation-form__field consultation-form__field--select', 'rise', 4)}>
+
+      {extended && (
+        <div {...wrapProps('consultation-form__field consultation-form__field--select', 'rise', 4)}>
+          <label className="visually-hidden" htmlFor="consultation-program">Chương trình quan tâm</label>
+          <select id="consultation-program" name="program" defaultValue={defaultProgram}>
+            <option value="">Chương trình quan tâm (không bắt buộc)</option>
+            {trainingPrograms.map(program => (
+              <option key={program.id} value={program.title}>{program.title}</option>
+            ))}
+          </select>
+          <i className="fa-solid fa-angle-down" aria-hidden="true" />
+        </div>
+      )}
+
+      <div {...wrapProps('consultation-form__field consultation-form__field--select', 'rise', extended ? 5 : 4)}>
         <label className="visually-hidden" htmlFor="consultation-channel">Bố mẹ biết đến FutureLearn qua đâu?</label>
         <select id="consultation-channel" name="channel" required defaultValue="" aria-describedby="consultation-channel-error" aria-invalid={errors['consultation-channel'] === undefined ? undefined : Boolean(errors['consultation-channel'])}>
           <option value="" disabled>Bố mẹ biết đến FutureLearn qua đâu?</option>
@@ -129,10 +182,38 @@ export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) 
         <i className="fa-solid fa-angle-down" aria-hidden="true" />
         <span id="consultation-channel-error" className="consultation-form__error" data-error-for="consultation-channel">{errors['consultation-channel']}</span>
       </div>
-      <button {...motionProps('consultation-form__submit', 'pop', 5)} type="submit" disabled={pending}>
-        {pending ? 'Đang gửi...' : 'Đăng ký ngay!'}
+
+      {extended && (
+        <div {...wrapProps('consultation-form__field', 'rise', 6)}>
+          <label className="visually-hidden" htmlFor="consultation-note">Nhu cầu tư vấn</label>
+          <textarea
+            id="consultation-note"
+            name="note"
+            rows={3}
+            maxLength={200}
+            placeholder="Nhu cầu tư vấn cụ thể (ví dụ: luyện phát âm, ôn thi lớp 10, IELTS...)"
+          />
+        </div>
+      )}
+
+      <button {...wrapProps('consultation-form__submit', 'pop', extended ? 7 : 5)} type="submit" disabled={pending}>
+        {pending ? 'Đang gửi...' : submitLabel}
       </button>
-      <p className="consultation-form__status" data-consultation-status aria-live="polite">{status}</p>
+
+      {extended && (
+        <p className="consultation-form__privacy">
+          <i className="fa-solid fa-shield-halved" aria-hidden="true" />
+          Thông tin cá nhân của bố mẹ chỉ dùng để tư vấn lộ trình học tập tại FutureLearn và được bảo mật.
+        </p>
+      )}
+
+      <p
+        className={`consultation-form__status${statusKind !== 'idle' ? ` is-${statusKind}` : ''}`}
+        data-consultation-status
+        aria-live="polite"
+      >
+        {status}
+      </p>
     </form>
   );
 }

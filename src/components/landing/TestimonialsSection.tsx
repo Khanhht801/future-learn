@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { testimonials } from '../../data/landing';
 import { useSectionMotion } from '../../hooks/useSectionMotion';
+import { publicHref } from '../../lib/public-routes';
 import { TestimonialCard } from './TestimonialCard';
 
 export function TestimonialsSection() {
@@ -57,6 +58,12 @@ export function TestimonialsSection() {
             </ul>
           ))}
         </div>
+      </div>
+      <div className="container-xl pub-section-more">
+        <a href={publicHref('testimonials/')} className="pub-link-pill">
+          Xem tất cả đánh giá học viên
+          <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+        </a>
       </div>
     </section>
   );

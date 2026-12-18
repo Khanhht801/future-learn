@@ -1,5 +1,6 @@
 import { trainingPrograms } from '../../data/landing';
 import { useSectionMotion } from '../../hooks/useSectionMotion';
+import { publicHref } from '../../lib/public-routes';
 import { TrainingProgramCard } from './TrainingProgramCard';
 
 export function TrainingProgramsSection() {
@@ -21,6 +22,12 @@ export function TrainingProgramsSection() {
             </li>
           ))}
         </ul>
+        <div className="pub-section-more">
+          <a href={publicHref('programs/')} className="pub-link-pill">
+            Xem tất cả chương trình
+            <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+          </a>
+        </div>
       </div>
     </section>
   );

@@ -1,7 +1,8 @@
 import { WebsiteImage } from '../WebsiteImage';
 import { useSectionMotion } from '../../hooks/useSectionMotion';
+import { publicHref } from '../../lib/public-routes';
 
-export function AboutSection() {
+export function AboutSection({ showMoreLink = false }: { showMoreLink?: boolean }) {
   const motion = useSectionMotion();
 
   return (
@@ -34,6 +35,14 @@ export function AboutSection() {
                 viên.
               </p>
             </div>
+            {showMoreLink && (
+              <div className="pub-section-more pub-section-more--left">
+                <a href={publicHref('about/')} className="pub-link-pill">
+                  Tìm hiểu thêm về FutureLearn
+                  <i className="fa-solid fa-arrow-right" aria-hidden="true" />
+                </a>
+              </div>
+            )}
           </div>
           <aside {...motion.props('about-story__milestone', 'pop', 1)} aria-label="Mốc thành lập FutureLearn">
             <span className="about-story__milestone-year">2015</span>

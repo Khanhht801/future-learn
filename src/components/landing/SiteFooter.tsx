@@ -1,3 +1,6 @@
+import { contactInfo, publicNavItems } from '../../data/public-pages';
+import { publicHref } from '../../lib/public-routes';
+
 export function SiteFooter() {
   return (
     <footer id="contact" className="site-footer" aria-labelledby="footer-title">
@@ -9,7 +12,7 @@ export function SiteFooter() {
       </div>
       <div className="container-xl site-footer__inner">
         <div className="site-footer__intro">
-          <a href="#home" className="site-footer__brand" aria-label="FutureLearn — về đầu trang">
+          <a href={publicHref('')} className="site-footer__brand" aria-label="FutureLearn — Trang chủ">
             Future<span>Learn</span>
           </a>
           <h2 id="footer-title" className="site-footer__title">
@@ -19,35 +22,40 @@ export function SiteFooter() {
             Bạn cần tư vấn lộ trình học hoặc muốn tìm hiểu thêm? Đội ngũ của
             chúng tôi luôn sẵn sàng lắng nghe.
           </p>
+          <nav className="site-footer__links" aria-label="Điều hướng nhanh">
+            {publicNavItems.map(item => (
+              <a key={item.id} href={publicHref(item.path)}>{item.label}</a>
+            ))}
+          </nav>
         </div>
         <div className="site-footer__contact-block">
           <h3 className="site-footer__contact-title">Thông tin liên hệ</h3>
           <address className="site-footer__contact">
-            <a className="site-footer__contact-item" href="tel:19001234">
+            <a className="site-footer__contact-item" href={contactInfo.hotlineHref}>
               <span className="site-footer__icon" aria-hidden="true">
                 <i className="fa-solid fa-phone" />
               </span>
               <span>
                 <small>Điện thoại</small>
-                <strong>1900 1234</strong>
+                <strong>{contactInfo.hotlineDisplay}</strong>
               </span>
             </a>
-            <a className="site-footer__contact-item" href="mailto:hello@futurelearn.vn">
+            <a className="site-footer__contact-item" href={contactInfo.emailHref}>
               <span className="site-footer__icon" aria-hidden="true">
                 <i className="fa-solid fa-envelope" />
               </span>
               <span>
                 <small>Email</small>
-                <strong>hello@futurelearn.vn</strong>
+                <strong>{contactInfo.email}</strong>
               </span>
             </a>
-            <a className="site-footer__contact-item" href="https://maps.google.com/?q=Ha+Noi+Vietnam" target="_blank" rel="noopener noreferrer">
+            <a className="site-footer__contact-item" href={contactInfo.mapUrl} target="_blank" rel="noopener noreferrer">
               <span className="site-footer__icon" aria-hidden="true">
                 <i className="fa-solid fa-location-dot" />
               </span>
               <span>
                 <small>Văn phòng</small>
-                <strong>123 Đường Tương Lai, Lạng Sơn</strong>
+                <strong>{contactInfo.address}</strong>
               </span>
             </a>
           </address>
@@ -56,13 +64,13 @@ export function SiteFooter() {
       <div className="container-xl site-footer__bottom">
         <p>© 2026 FutureLearn. Học hôm nay, tự tin ngày mai.</p>
         <nav className="site-footer__socials" aria-label="Mạng xã hội">
-          <a href="#" aria-label="Facebook">
+          <a href={publicHref('contact/')} aria-label="Facebook">
             <i className="fa-brands fa-facebook-f" aria-hidden="true" />
           </a>
-          <a href="#" aria-label="YouTube">
+          <a href={publicHref('testimonials/')} aria-label="YouTube">
             <i className="fa-brands fa-youtube" aria-hidden="true" />
           </a>
-          <a href="#" aria-label="TikTok">
+          <a href={publicHref('contact/')} aria-label="TikTok">
             <i className="fa-brands fa-tiktok" aria-hidden="true" />
           </a>
         </nav>

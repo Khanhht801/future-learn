@@ -16,7 +16,7 @@ export function LandingPage() {
       <SiteHeader />
       <main>
         <HeroSection />
-        <AboutSection />
+        <AboutSection showMoreLink />
         <StatisticsSection />
         <WhyChooseSection />
         <AudiencesSection />

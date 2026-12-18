@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { WebsiteImage } from '../WebsiteImage';
+import { publicAsset, publicHref } from '../../lib/public-routes';
 import { supabase } from '../../supabase';
 
 type Mode = 'login' | 'register' | 'forgot';
@@ -62,7 +63,7 @@ export function AuthDialog({ onClose, onSignIn }: { onClose: () => void; onSignI
             : 'Nếu email tồn tại trong hệ thống, FutureLearn đã gửi liên kết đặt lại mật khẩu. Vui lòng kiểm tra hộp thư của bạn.',
         );
       } else if (mode === 'register') {
-        const emailRedirectTo = new URL('./dashboard/', window.location.href).href;
+        const emailRedirectTo = new URL(publicHref('dashboard/'), window.location.href).href;
         const { error } = await supabase.auth.signUp({
           email,
           password,
@@ -103,7 +104,7 @@ export function AuthDialog({ onClose, onSignIn }: { onClose: () => void; onSignI
       <div className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title" ref={dialogRef}>
         <button className="auth-close" type="button" onClick={onClose} aria-label="Đóng">×</button>
         <div className="auth-intro">
-          <WebsiteImage src="./logo.png" alt="FutureLearn" className="auth-logo" />
+          <WebsiteImage src={publicAsset('logo.png')} alt="FutureLearn" className="auth-logo" />
           <h2 id="auth-title">{heading}</h2>
           <p>{subtitle}</p>
         </div>
