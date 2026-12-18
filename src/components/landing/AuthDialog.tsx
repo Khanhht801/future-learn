@@ -62,7 +62,15 @@ export function AuthDialog({ onClose, onSignIn }: { onClose: () => void; onSignI
             : 'Nếu email tồn tại trong hệ thống, FutureLearn đã gửi liên kết đặt lại mật khẩu. Vui lòng kiểm tra hộp thư của bạn.',
         );
       } else if (mode === 'register') {
-        const { error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: String(data.get('name') ?? '').trim() } } });
+        const emailRedirectTo = new URL('./dashboard/', window.location.href).href;
+        const { error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: {
+            emailRedirectTo,
+            data: { full_name: String(data.get('name') ?? '').trim() },
+          },
+        });
         setMessage(error ? 'Không thể đăng ký. Vui lòng kiểm tra thông tin và thử lại.' : 'Hãy kiểm tra hộp thư email để xác nhận đăng ký tài khoản.');
       } else {
         const { error } = await supabase.auth.signInWithPassword({ email, password });
