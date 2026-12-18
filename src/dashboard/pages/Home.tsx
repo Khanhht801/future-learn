@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { home, math, english, resume as remoteResume } from "../lib/remote";
 import { Dialog } from "../components/Dialog";
+import { ProfileAccountDialog } from "../components/ProfileAccountDialog";
 
 const destinations: Record<string, string> = {
   math: "./math/mercury/", english: "./english/", badges: "./badges/",
@@ -138,25 +139,25 @@ export function useHome() {
     showProfile: () => setPanel("profile"),
     showTasks: () => setPanel("tasks"),
     dialog: (
-      <Dialog
-        open={panel !== null}
-        onClose={() => setPanel(null)}
-        title={panel === "tasks" ? "Tất cả nhiệm vụ hôm nay" : "Hồ sơ học viên"}
-        id="home-dialog-title"
-        className="home-dialog"
-        dataAttribute="data-home-dialog"
-        backLabel="Quay lại Góc học tập"
-      >
-        {panel === "tasks" ? (
+      <>
+        <Dialog
+          open={panel === "tasks"}
+          onClose={() => setPanel(null)}
+          title="Tất cả nhiệm vụ hôm nay"
+          id="home-dialog-title"
+          className="home-dialog"
+          dataAttribute="data-home-dialog"
+          backLabel="Quay lại Góc học tập"
+        >
           <ul className="home-dialog__tasks">
             <TaskList overview />
           </ul>
-        ) : (
-          <p>
-            Hồ sơ học tập của {home.learner.name}. Tiến độ được đồng bộ với tài khoản của bạn.
-          </p>
-        )}
-      </Dialog>
+        </Dialog>
+        <ProfileAccountDialog
+          open={panel === "profile"}
+          onClose={() => setPanel(null)}
+        />
+      </>
     ),
   };
 }

@@ -15,6 +15,9 @@
 .auth-form label { display: grid; gap: .35rem; color: #323232; font-weight: 600; }
 .auth-form input { width: 100%; min-height: 46px; padding: .7rem .9rem; border: 1px solid #cbdde8; border-radius: 12px; color: #323232; background: white; font-weight: 400; }
 .auth-form input:focus { border-color: #007dd3; outline: 2px solid #b4e6ff; }
+.auth-forgot { display: flex; justify-content: flex-end; margin-top: -.35rem; }
+.auth-forgot button { padding: .2rem 0; border: 0; background: none; color: #007dd3; font-size: .92rem; font-weight: 600; cursor: pointer; }
+.auth-forgot button:hover { color: var(--primary-blue-2); text-decoration: underline; }
 .auth-submit { min-height: 48px; border: 0; border-radius: 999px; color: white; background: linear-gradient(135deg, #ff9a28, #ff8a00); font: 700 1rem var(--font-display); cursor: pointer; }
 .auth-message { margin: 0; padding: .75rem; border-radius: 10px; background: #fff9eb; color: #724400; }
 .auth-switch { margin: 1.2rem 0 0; text-align: center; color: #525252; }

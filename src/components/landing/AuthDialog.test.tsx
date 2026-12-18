@@ -2,7 +2,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { AuthDialog } from './AuthDialog';
 
-const auth = vi.hoisted(() => ({ signUp: vi.fn(), signInWithPassword: vi.fn() }));
+const auth = vi.hoisted(() => ({ signUp: vi.fn(), signInWithPassword: vi.fn(), resetPasswordForEmail: vi.fn() }));
 vi.mock('../../supabase', () => ({ supabase: { auth } }));
 
 afterEach(cleanup);
@@ -46,6 +46,22 @@ describe('account dialog', () => {
     fireEvent.submit(screen.getByLabelText('M\u1eadt kh\u1ea9u').closest('form')!);
     expect(await screen.findByRole('status')).toBeTruthy();
     expect(signIn).not.toHaveBeenCalled();
+  });
+
+  it('sends a password reset email from the forgot password view', async () => {
+    auth.resetPasswordForEmail.mockResolvedValue({ error: null });
+    render(<AuthDialog onClose={() => {}} onSignIn={() => {}} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Quên mật khẩu?' }));
+    expect(screen.getByRole('heading', { name: 'Đặt lại mật khẩu' })).toBeTruthy();
+    fireEvent.change(screen.getByLabelText('Email'), { target: { value: 'parent@example.com' } });
+    fireEvent.submit(screen.getByRole('button', { name: 'Gửi liên kết đặt lại mật khẩu' }).closest('form')!);
+    expect((await screen.findByRole('status')).textContent).toContain('liên kết đặt lại mật khẩu');
+    expect(auth.resetPasswordForEmail).toHaveBeenCalledWith(
+      'parent@example.com',
+      expect.objectContaining({ redirectTo: expect.any(String) }),
+    );
+    fireEvent.click(screen.getByRole('button', { name: 'Quay lại đăng nhập' }));
+    expect(screen.getByRole('heading', { name: 'Chào mừng bạn trở lại!' })).toBeTruthy();
   });
 
   it('closes with Escape and returns focus', () => {

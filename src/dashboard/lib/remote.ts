@@ -13,7 +13,18 @@ export let english: typeof English;
 export type RemoteBadge = { id: string; name: string; description: string; image: string; target: number; value: number; unit: string; featured: boolean; href: string; claimed: boolean };
 export let badges: { isDemo: boolean; stars: number; learner: typeof Home.learner; dailyGoal: { completed: number; total: number }; badges: RemoteBadge[] };
 export let parents: typeof Parents;
-export let account: { name: string; initials: string; stars: number; learnerId: string; role: string; choices: Row[] };
+export let account: {
+  name: string;
+  initials: string;
+  stars: number;
+  learnerId: string;
+  role: string;
+  choices: Row[];
+  grade: number | null;
+  timezone: string;
+  email: string;
+  profileName: string;
+};
 export let resume = { href: dashboardLink('math/mercury/'), label: 'Tiếp tục học' };
 export let missionTitles: string[] = [];
 let catalog: Record<string, Row[]> = {};
@@ -108,7 +119,15 @@ function calculate() {
   const stars = personal.reward_events.reduce((sum, r) => sum + r.amount, 0);
   const name = currentLearner.display_name;
   const initials = name.trim().split(/\s+/).slice(-2).map((p: string) => p[0]).join('').toUpperCase();
-  account = { ...account, name, initials, stars, learnerId: currentLearner.id };
+  account = {
+    ...account,
+    name,
+    initials,
+    stars,
+    learnerId: currentLearner.id,
+    grade: currentLearner.grade ?? null,
+    timezone: currentLearner.timezone || 'Asia/Bangkok',
+  };
   const englishSubject = catalog.subjects.find(s => s.slug === 'english');
   const mathSubject = catalog.subjects.find(s => s.slug === 'math');
   const englishUnits = sort(catalog.units.filter(u => u.subject_id === englishSubject?.id));
@@ -193,7 +212,25 @@ async function loadSnapshot(selected?: string) {
   if (!currentLearner) throw new Error('Không tìm thấy hồ sơ người học.');
   try { sessionStorage.setItem(`futurelearn:selected-learner:${session.user.id}`, currentLearner.id); } catch { /* Optional UI preference. */ }
   const membership = (await rows('learner_memberships')).find(m => m.learner_id === currentLearner.id);
-  account = { name: '', initials: '', stars: 0, learnerId: currentLearner.id, choices, role: membership?.role || 'guardian' };
+  let profileName = String(session.user.user_metadata?.full_name || '').trim();
+  try {
+    const { data: profileRow } = await api().from('profiles').select('full_name').eq('id', session.user.id).maybeSingle();
+    if (profileRow?.full_name) profileName = String(profileRow.full_name).trim();
+  } catch {
+    /* Fall back to auth user metadata when profile query is unavailable. */
+  }
+  account = {
+    name: '',
+    initials: '',
+    stars: 0,
+    learnerId: currentLearner.id,
+    choices,
+    role: membership?.role || 'guardian',
+    grade: currentLearner.grade ?? null,
+    timezone: currentLearner.timezone || 'Asia/Bangkok',
+    email: session.user.email || '',
+    profileName,
+  };
   const contentTables = ['subjects', 'units', 'lessons', 'activities', 'vocabulary_items', 'badge_definitions'];
   const personalTables = ['activity_progress', 'exercise_attempts', 'vocabulary_progress', 'reward_events', 'learner_badges', 'learning_goals'];
   const result = await Promise.all([...contentTables.map(async t => [t, await rows(t)] as const), ...personalTables.map(async t => [t, await rows(t, currentLearner.id)] as const)]);
@@ -282,3 +319,111 @@ export function submitQuickChallenge(answer: number, requestId: string) {
   });
 }
 export function remoteTopicLabel(topic: string) { return english.topics.find(t => t.id === topic)?.title || topic; }
+
+function normalizeGrade(grade: number | string | null | undefined): number | null {
+  if (grade === null || grade === undefined || grade === '') return null;
+  const parsed = Number(grade);
+  if (!Number.isInteger(parsed) || parsed < 1 || parsed > 12) {
+    throw new Error('Lớp học cần nằm trong khoảng từ 1 đến 12.');
+  }
+  return parsed;
+}
+
+export async function createLearnerProfile({
+  displayName,
+  grade,
+  timezone = Intl.DateTimeFormat().resolvedOptions().timeZone || 'Asia/Bangkok',
+}: {
+  displayName: string;
+  grade?: number | string | null;
+  timezone?: string;
+}): Promise<string> {
+  const cleanName = displayName.trim();
+  if (!cleanName || cleanName.length > 100) {
+    throw new Error('Vui lòng nhập tên người học (tối đa 100 ký tự).');
+  }
+  const cleanGrade = normalizeGrade(grade);
+  const { data, error } = await api().rpc('create_learner', {
+    display_name: cleanName,
+    grade: cleanGrade,
+    timezone,
+  });
+  if (error || !data) {
+    throw new Error('Không thể tạo hồ sơ người học. Vui lòng thử lại.');
+  }
+  const newId = String(data);
+  try {
+    if (currentUserId) sessionStorage.setItem(`futurelearn:selected-learner:${currentUserId}`, newId);
+  } catch { /* Optional UI preference. */ }
+  window.dispatchEvent(new CustomEvent('select-learner', { detail: newId }));
+  return newId;
+}
+
+export async function updateLearnerProfile({
+  learnerId = account.learnerId,
+  displayName,
+  grade,
+}: {
+  learnerId?: string;
+  displayName: string;
+  grade?: number | string | null;
+}): Promise<void> {
+  const cleanName = displayName.trim();
+  if (!cleanName || cleanName.length > 100) {
+    throw new Error('Vui lòng nhập tên người học (tối đa 100 ký tự).');
+  }
+  const cleanGrade = normalizeGrade(grade);
+  const { error } = await api()
+    .from('learners')
+    .update({ display_name: cleanName, grade: cleanGrade })
+    .eq('id', learnerId);
+  if (error) {
+    throw new Error('Không thể cập nhật hồ sơ người học. Vui lòng thử lại.');
+  }
+  if (currentLearner && currentLearner.id === learnerId) {
+    currentLearner = { ...currentLearner, display_name: cleanName, grade: cleanGrade };
+  }
+  account = {
+    ...account,
+    choices: account.choices.map(item =>
+      item.id === learnerId ? { ...item, display_name: cleanName, grade: cleanGrade } : item,
+    ),
+  };
+  calculate();
+  window.dispatchEvent(new Event('learning-updated'));
+  window.dispatchEvent(new CustomEvent('select-learner', { detail: learnerId }));
+}
+
+export async function updateAccountName(fullName: string): Promise<void> {
+  const cleanName = fullName.trim();
+  if (!cleanName || cleanName.length > 150) {
+    throw new Error('Vui lòng nhập họ và tên tài khoản (tối đa 150 ký tự).');
+  }
+  const { data: { session } } = await api().auth.getSession();
+  if (!session) throw new LoginRequired();
+  const { error: profileError } = await api()
+    .from('profiles')
+    .update({ full_name: cleanName })
+    .eq('id', session.user.id);
+  if (profileError) {
+    throw new Error('Không thể cập nhật tên tài khoản. Vui lòng thử lại.');
+  }
+  await api().auth.updateUser({ data: { full_name: cleanName } }).catch(() => {});
+  account = { ...account, profileName: cleanName };
+  window.dispatchEvent(new Event('learning-updated'));
+}
+
+export async function updateAccountPassword(newPassword: string): Promise<void> {
+  if (newPassword.length < 8) {
+    throw new Error('Mật khẩu mới cần có ít nhất 8 ký tự.');
+  }
+  const { error } = await api().auth.updateUser({ password: newPassword });
+  if (error) {
+    throw new Error('Không thể đổi mật khẩu lúc này. Vui lòng thử lại sau.');
+  }
+}
+
+export async function signOutAccount(): Promise<void> {
+  await api().auth.signOut();
+  location.assign(dashboardLink('../'));
+}

@@ -3,6 +3,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { createPortal } from "react-dom";
 import { dashboardLink, type Area } from "../lib/navigation";
 import { account, syncStatus } from '../lib/remote';
+import { ProfileAccountDialog } from "./ProfileAccountDialog";
 
 const navigation: {
   id: Area;
@@ -224,6 +225,7 @@ export function DashboardLayout({
     return matchMedia("(max-width: 1023.98px)").matches;
   });
   const [drawerOpen, setDrawerOpen] = useState(false);
+  const [profileOpen, setProfileOpen] = useState(false);
   const [liveStars, setLiveStars] = useState(account.stars);
   const [saving, setSaving] = useState(false);
   useEffect(() => {
@@ -359,7 +361,7 @@ export function DashboardLayout({
             aria-label="Mở tài khoản học viên"
             onClick={
               onProfile ||
-              (() => location.assign(dashboardLink("?panel=profile")))
+              (() => setProfileOpen(true))
             }
           >
             <span className="profile-button__avatar" aria-hidden="true">
@@ -385,6 +387,12 @@ export function DashboardLayout({
       <nav className="bottom-nav" aria-label="Điều hướng nhanh trên di động">
         <Navigation area={area} bottom />
       </nav>
+      {!onProfile && (
+        <ProfileAccountDialog
+          open={profileOpen}
+          onClose={() => setProfileOpen(false)}
+        />
+      )}
       {createPortal(
         <>
           <div

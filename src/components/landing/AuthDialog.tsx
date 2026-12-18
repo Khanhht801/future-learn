@@ -1,9 +1,8 @@
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { WebsiteImage } from '../WebsiteImage';
-﻿import { useEffect, useRef, useState, type FormEvent } from 'react';
-
 import { supabase } from '../../supabase';
 
-type Mode = 'login' | 'register';
+type Mode = 'login' | 'register' | 'forgot';
 
 export function AuthDialog({ onClose, onSignIn }: { onClose: () => void; onSignIn: () => void }) {
   const [mode, setMode] = useState<Mode>('login');
@@ -35,6 +34,7 @@ export function AuthDialog({ onClose, onSignIn }: { onClose: () => void; onSignI
   }, [onClose]);
 
   function switchMode(next: Mode) { setMode(next); setMessage(''); }
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
@@ -53,7 +53,15 @@ export function AuthDialog({ onClose, onSignIn }: { onClose: () => void; onSignI
     setPending(true);
     setMessage('');
     try {
-      if (mode === 'register') {
+      if (mode === 'forgot') {
+        const redirectTo = `${window.location.origin}${window.location.pathname}`;
+        const { error } = await supabase.auth.resetPasswordForEmail(email, { redirectTo });
+        setMessage(
+          error
+            ? 'Không thể gửi yêu cầu đặt lại mật khẩu lúc này. Vui lòng thử lại sau.'
+            : 'Nếu email tồn tại trong hệ thống, FutureLearn đã gửi liên kết đặt lại mật khẩu. Vui lòng kiểm tra hộp thư của bạn.',
+        );
+      } else if (mode === 'register') {
         const { error } = await supabase.auth.signUp({ email, password, options: { data: { full_name: String(data.get('name') ?? '').trim() } } });
         setMessage(error ? 'Không thể đăng ký. Vui lòng kiểm tra thông tin và thử lại.' : 'Hãy kiểm tra hộp thư email để xác nhận đăng ký tài khoản.');
       } else {
@@ -68,28 +76,67 @@ export function AuthDialog({ onClose, onSignIn }: { onClose: () => void; onSignI
     }
   }
 
+  const heading =
+    mode === 'login'
+      ? 'Chào mừng bạn trở lại!'
+      : mode === 'register'
+        ? 'Bắt đầu hành trình học tập'
+        : 'Đặt lại mật khẩu';
+
+  const subtitle =
+    mode === 'login'
+      ? 'Đăng nhập để tiếp tục khám phá cùng FutureLearn.'
+      : mode === 'register'
+        ? 'Tạo tài khoản để cùng FutureLearn khám phá điều mới mỗi ngày.'
+        : 'Nhập email tài khoản để nhận liên kết đặt lại mật khẩu.';
+
   return (
     <div className="auth-overlay" onMouseDown={event => { if (event.target === event.currentTarget) onClose(); }}>
       <div className="auth-dialog" role="dialog" aria-modal="true" aria-labelledby="auth-title" ref={dialogRef}>
         <button className="auth-close" type="button" onClick={onClose} aria-label="Đóng">×</button>
         <div className="auth-intro">
           <WebsiteImage src="./logo.png" alt="FutureLearn" className="auth-logo" />
-          <h2 id="auth-title">{mode === 'login' ? 'Chào mừng bạn trở lại!' : 'Bắt đầu hành trình học tập'}</h2>
-          <p>{mode === 'login' ? 'Đăng nhập để tiếp tục khám phá cùng FutureLearn.' : 'Tạo tài khoản để cùng FutureLearn khám phá điều mới mỗi ngày.'}</p>
+          <h2 id="auth-title">{heading}</h2>
+          <p>{subtitle}</p>
         </div>
-        <div className="auth-tabs" aria-label="Chọn hình thức tài khoản">
-          <button type="button" className={mode === 'login' ? 'is-active' : ''} aria-pressed={mode === 'login'} onClick={() => switchMode('login')}>Đăng nhập</button>
-          <button type="button" className={mode === 'register' ? 'is-active' : ''} aria-pressed={mode === 'register'} onClick={() => switchMode('register')}>Đăng ký</button>
-        </div>
+        {mode !== 'forgot' && (
+          <div className="auth-tabs" aria-label="Chọn hình thức tài khoản">
+            <button type="button" className={mode === 'login' ? 'is-active' : ''} aria-pressed={mode === 'login'} onClick={() => switchMode('login')}>Đăng nhập</button>
+            <button type="button" className={mode === 'register' ? 'is-active' : ''} aria-pressed={mode === 'register'} onClick={() => switchMode('register')}>Đăng ký</button>
+          </div>
+        )}
         <form className="auth-form" onSubmit={submit} key={mode}>
           {mode === 'register' && <label>Họ và tên<input name="name" autoComplete="name" required placeholder="Nhập họ và tên" /></label>}
           <label>Email<input name="email" type="email" autoComplete="email" required placeholder="Nhập email của bạn" /></label>
-          <label>Mật khẩu<input name="password" type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={mode === 'register' ? 8 : undefined} placeholder={mode === 'register' ? 'Ít nhất 8 ký tự' : 'Nhập mật khẩu'} /></label>
+          {mode !== 'forgot' && (
+            <label>Mật khẩu<input name="password" type="password" autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={mode === 'register' ? 8 : undefined} placeholder={mode === 'register' ? 'Ít nhất 8 ký tự' : 'Nhập mật khẩu'} /></label>
+          )}
+          {mode === 'login' && (
+            <div className="auth-forgot">
+              <button type="button" onClick={() => switchMode('forgot')}>Quên mật khẩu?</button>
+            </div>
+          )}
           {mode === 'register' && <label>Xác nhận mật khẩu<input name="confirmPassword" type="password" autoComplete="new-password" required minLength={8} placeholder="Nhập lại mật khẩu" /></label>}
           {message && <p className="auth-message" role="status">{message}</p>}
-          <button className="auth-submit" type="submit" disabled={pending}>{pending ? 'Đang xử lý...' : mode === 'login' ? 'Đăng nhập' : 'Tạo tài khoản'}</button>
+          <button className="auth-submit" type="submit" disabled={pending}>
+            {pending
+              ? 'Đang xử lý...'
+              : mode === 'login'
+                ? 'Đăng nhập'
+                : mode === 'register'
+                  ? 'Tạo tài khoản'
+                  : 'Gửi liên kết đặt lại mật khẩu'}
+          </button>
         </form>
-        <p className="auth-switch">{mode === 'login' ? 'Chưa có tài khoản?' : 'Đã có tài khoản?'} <button type="button" onClick={() => switchMode(mode === 'login' ? 'register' : 'login')}>{mode === 'login' ? 'Đăng ký' : 'Đăng nhập'}</button></p>
+        <p className="auth-switch">
+          {mode === 'forgot' ? (
+            <>Nhớ lại mật khẩu rồi? <button type="button" onClick={() => switchMode('login')}>Quay lại đăng nhập</button></>
+          ) : mode === 'login' ? (
+            <>Chưa có tài khoản? <button type="button" onClick={() => switchMode('register')}>Đăng ký</button></>
+          ) : (
+            <>Đã có tài khoản? <button type="button" onClick={() => switchMode('login')}>Đăng nhập</button></>
+          )}
+        </p>
       </div>
     </div>
   );
