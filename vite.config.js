@@ -5,6 +5,14 @@ import { dashboardLoading } from './build/dashboard-loading.js';
 export default defineConfig({
   base: './',
   publicDir: false,
+  server: {
+    proxy: {
+      '/api': {
+        target: 'http://127.0.0.1:3001',
+        changeOrigin: true,
+      },
+    },
+  },
   build: {
     rollupOptions: {
       input: ['index.html', ...readdirSync('dashboard', { recursive: true })

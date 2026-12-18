@@ -1,0 +1,188 @@
+// @vitest-environment node
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import type { AddressInfo } from 'node:net';
+import { createApiServer } from './app.mjs';
+import { createRateLimiter } from './rate-limit.mjs';
+import { validateConsultationPayload } from './validation.mjs';
+
+let activeServer: ReturnType<typeof createApiServer> | null = null;
+
+async function startTestServer(overrides: {
+  db?: Record<string, unknown>;
+  limiter?: ReturnType<typeof createRateLimiter>;
+} = {}) {
+  const db = {
+    checkHealth: vi.fn(async () => ({
+      connected: true,
+      database: 'postgres',
+      serverTime: '2026-12-18T14:00:00.000Z',
+      publicTables: 16,
+    })),
+    getCatalogSummary: vi.fn(async () => ({
+      subjects: 2,
+      units: 8,
+      lessons: 6,
+      activities: 16,
+      vocabulary_items: 30,
+      badge_definitions: 12,
+    })),
+    insertConsultation: vi.fn(async payload => ({
+      id: '11111111-2222-4333-8444-555555555555',
+      status: 'new',
+      created_at: '2026-12-18T14:00:00.000Z',
+      ...payload,
+    })),
+    ...overrides.db,
+  };
+
+  const server = createApiServer({
+    db,
+    consultationLimiter: overrides.limiter || createRateLimiter({ windowMs: 60_000, max: 3 }),
+  });
+  activeServer = server;
+
+  await new Promise<void>(resolve => server.listen(0, '127.0.0.1', () => resolve()));
+  const { port } = server.address() as AddressInfo;
+  return { baseUrl: `http://127.0.0.1:${port}`, db };
+}
+
+afterEach(async () => {
+  if (activeServer) {
+    await new Promise<void>(resolve => activeServer!.close(() => resolve()));
+    activeServer = null;
+  }
+});
+
+describe('validateConsultationPayload', () => {
+  it('accepts valid payload and strips non-digits from phone number', () => {
+    const result = validateConsultationPayload({
+      full_name: '  Nguyễn An  ',
+      phone_number: '0912-345-678',
+      consultation_class: ' Lớp 5 ',
+      channel: 'school',
+    });
+    expect(result.valid).toBe(true);
+    expect(result.data).toEqual({
+      profile_id: null,
+      full_name: 'Nguyễn An',
+      phone_number: '0912345678',
+      consultation_class: 'Lớp 5',
+      channel: 'school',
+    });
+  });
+
+  it('rejects invalid phone, missing fields, and unknown channel', () => {
+    const result = validateConsultationPayload({
+      full_name: '',
+      phone_number: '12345',
+      consultation_class: '',
+      channel: 'unknown',
+    });
+    expect(result.valid).toBe(false);
+    expect(result.errors).toMatchObject({
+      full_name: expect.any(String),
+      phone_number: expect.any(String),
+      consultation_class: expect.any(String),
+      channel: expect.any(String),
+    });
+  });
+});
+
+describe('Node.js API server', () => {
+  it('returns database health status on GET /api/health', async () => {
+    const { baseUrl, db } = await startTestServer();
+    const res = await fetch(`${baseUrl}/api/health`);
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body).toMatchObject({
+      ok: true,
+      service: 'futurelearn-api',
+      database: { connected: true, publicTables: 16 },
+    });
+    expect(db.checkHealth).toHaveBeenCalledTimes(1);
+  });
+
+  it('returns catalog counts on GET /api/catalog/summary', async () => {
+    const { baseUrl } = await startTestServer();
+    const res = await fetch(`${baseUrl}/api/catalog/summary`);
+    expect(res.status).toBe(200);
+    const body = await res.json();
+    expect(body).toEqual({
+      ok: true,
+      catalog: {
+        subjects: 2,
+        units: 8,
+        lessons: 6,
+        activities: 16,
+        vocabulary_items: 30,
+        badge_definitions: 12,
+      },
+    });
+  });
+
+  it('inserts valid consultation request and enforces rate limits', async () => {
+    const { baseUrl, db } = await startTestServer({
+      limiter: createRateLimiter({ windowMs: 60_000, max: 2 }),
+    });
+    const payload = {
+      full_name: 'Nguyễn Minh An',
+      phone_number: '0912345678',
+      consultation_class: 'Lớp 3',
+      channel: 'school',
+    };
+
+    const first = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    expect(first.status).toBe(201);
+    const created = await first.json();
+    expect(created.ok).toBe(true);
+    expect(created.id).toBe('11111111-2222-4333-8444-555555555555');
+    expect(db.insertConsultation).toHaveBeenCalledWith({ profile_id: null, ...payload });
+
+    const second = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    expect(second.status).toBe(201);
+
+    const third = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+    expect(third.status).toBe(429);
+    expect(third.headers.get('retry-after')).toBeTruthy();
+  });
+
+  it('returns 400 for invalid consultation data or malformed JSON', async () => {
+    const { baseUrl, db } = await startTestServer();
+
+    const invalidData = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ full_name: '', phone_number: '123', consultation_class: '', channel: 'invalid' }),
+    });
+    expect(invalidData.status).toBe(400);
+    const invalidBody = await invalidData.json();
+    expect(invalidBody.ok).toBe(false);
+    expect(invalidBody.errors.phone_number).toBeTruthy();
+
+    const badJson = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{invalid-json',
+    });
+    expect(badJson.status).toBe(400);
+    expect(db.insertConsultation).not.toHaveBeenCalled();
+  });
+
+  it('returns 404 for unknown routes', async () => {
+    const { baseUrl } = await startTestServer();
+    const res = await fetch(`${baseUrl}/api/unknown`);
+    expect(res.status).toBe(404);
+  });
+});

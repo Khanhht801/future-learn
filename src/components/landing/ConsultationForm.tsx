@@ -7,6 +7,13 @@ const inputFields = [
   { id: 'consultation-class', name: 'consultation_class', type: 'text', autoComplete: 'off', label: 'Lớp cần tư vấn', error: 'Vui lòng nhập lớp cần tư vấn.' },
 ];
 
+const fieldIdByName: Record<string, string> = {
+  full_name: 'consultation-name',
+  phone_number: 'consultation-phone',
+  consultation_class: 'consultation-class',
+  channel: 'consultation-channel',
+};
+
 const errorMessages: Record<string, string> = Object.fromEntries([
   ...inputFields.map(field => [field.id, field.error]),
   ['consultation-channel', 'Vui lòng chọn nơi bố mẹ biết đến FutureLearn.'],
@@ -19,9 +26,15 @@ function isFormControl(target: EventTarget): target is FormControl {
   return target instanceof HTMLInputElement || target instanceof HTMLSelectElement;
 }
 
+function consultationEndpoint() {
+  const base = (import.meta.env.VITE_API_BASE_URL || '').replace(/\/+$/, '');
+  return `${base}/api/consultations`;
+}
+
 export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) {
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [status, setStatus] = useState('');
+  const [pending, setPending] = useState(false);
 
   function validateField(field: FormControl) {
     const id = field.id;
@@ -36,9 +49,12 @@ export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) 
     if (errors[field.id]) validateField(field);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
-    const fields = Array.from(event.currentTarget.elements).filter(isFormControl);
+    if (pending) return;
+
+    const form = event.currentTarget;
+    const fields = Array.from(form.elements).filter(isFormControl);
     const nextErrors = Object.fromEntries(fields.map(field => [field.id, field.checkValidity() ? '' : errorMessages[field.id]]));
     setErrors(nextErrors);
     const firstInvalid = fields.find(field => nextErrors[field.id]);
@@ -47,7 +63,44 @@ export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) 
       firstInvalid.focus();
       return;
     }
-    setStatus('Biểu mẫu đã hợp lệ và sẵn sàng kết nối hệ thống tiếp nhận tư vấn.');
+
+    const formData = new FormData(form);
+    const payload = {
+      full_name: String(formData.get('full_name') ?? '').trim(),
+      phone_number: String(formData.get('phone_number') ?? '').replace(/\D/g, ''),
+      consultation_class: String(formData.get('consultation_class') ?? '').trim(),
+      channel: String(formData.get('channel') ?? '').trim(),
+    };
+
+    setPending(true);
+    setStatus('');
+    try {
+      const response = await fetch(consultationEndpoint(), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        if (result.errors && typeof result.errors === 'object') {
+          const mapped: Record<string, string> = {};
+          for (const [name, message] of Object.entries(result.errors)) {
+            const id = fieldIdByName[name];
+            if (id && typeof message === 'string') mapped[id] = message;
+          }
+          if (Object.keys(mapped).length) setErrors(previous => ({ ...previous, ...mapped }));
+        }
+        setStatus(result.message || 'Không thể gửi yêu cầu tư vấn lúc này. Vui lòng thử lại sau.');
+        return;
+      }
+      form.reset();
+      setErrors({});
+      setStatus(result.message || 'Cảm ơn bố mẹ! Yêu cầu tư vấn đã được ghi nhận, FutureLearn sẽ liên hệ sớm nhất.');
+    } catch {
+      setStatus('Không thể kết nối hệ thống tiếp nhận tư vấn. Vui lòng thử lại sau.');
+    } finally {
+      setPending(false);
+    }
   }
 
   return (
@@ -76,7 +129,9 @@ export function ConsultationForm({ motionProps }: { motionProps: MotionProps }) 
         <i className="fa-solid fa-angle-down" aria-hidden="true" />
         <span id="consultation-channel-error" className="consultation-form__error" data-error-for="consultation-channel">{errors['consultation-channel']}</span>
       </div>
-      <button {...motionProps('consultation-form__submit', 'pop', 5)} type="submit">Đăng ký ngay!</button>
+      <button {...motionProps('consultation-form__submit', 'pop', 5)} type="submit" disabled={pending}>
+        {pending ? 'Đang gửi...' : 'Đăng ký ngay!'}
+      </button>
       <p className="consultation-form__status" data-consultation-status aria-live="polite">{status}</p>
     </form>
   );

@@ -148,7 +148,16 @@ describe('landing page interactions', () => {
     expect(vi.getTimerCount()).toBe(0);
   });
 
-  it('validates all required fields, cleans the phone number and accepts a valid form', () => {
+  it('validates all required fields, cleans the phone number and submits to the consultation API', async () => {
+    const fetchMock = vi.fn().mockResolvedValue({
+      ok: true,
+      json: async () => ({
+        ok: true,
+        id: 'req-1',
+        message: 'Cảm ơn bố mẹ! Yêu cầu tư vấn đã được ghi nhận, FutureLearn sẽ liên hệ sớm nhất.',
+      }),
+    });
+    vi.stubGlobal('fetch', fetchMock);
     render(<ConsultationSection />);
     fireEvent.click(screen.getByRole('button', { name: 'Đăng ký ngay!' }));
     const name = screen.getByLabelText('Họ và tên');
@@ -162,8 +171,22 @@ describe('landing page interactions', () => {
     fireEvent.input(name, { target: { value: 'Nguyễn An' } });
     fireEvent.input(screen.getByLabelText('Lớp cần tư vấn'), { target: { value: 'Lớp 10' } });
     fireEvent.change(screen.getByLabelText('Bố mẹ biết đến FutureLearn qua đâu?'), { target: { value: 'school' } });
-    fireEvent.click(screen.getByRole('button', { name: 'Đăng ký ngay!' }));
-    expect(screen.getByText('Biểu mẫu đã hợp lệ và sẵn sàng kết nối hệ thống tiếp nhận tư vấn.')).toBeTruthy();
+    await act(async () => {
+      fireEvent.click(screen.getByRole('button', { name: 'Đăng ký ngay!' }));
+    });
+    expect(fetchMock).toHaveBeenCalledWith(
+      '/api/consultations',
+      expect.objectContaining({
+        method: 'POST',
+        body: JSON.stringify({
+          full_name: 'Nguyễn An',
+          phone_number: '0123456789',
+          consultation_class: 'Lớp 10',
+          channel: 'school',
+        }),
+      }),
+    );
+    expect(screen.getByText('Cảm ơn bố mẹ! Yêu cầu tư vấn đã được ghi nhận, FutureLearn sẽ liên hệ sớm nhất.')).toBeTruthy();
     expect(document.querySelectorAll('[aria-invalid="true"]').length).toBe(0);
   });
 
