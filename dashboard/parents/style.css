@@ -13,10 +13,10 @@
 .learner-card__profile p { margin: 6px 0 0; color: var(--color-muted); font-size: 14px; }
 .learner-status { position: absolute; top: 22px; right: 18px; display: inline-flex; align-items: center; gap: 7px; align-self: flex-start; padding: 5px 10px; border-radius: 10px; color: var(--color-green); background: var(--color-success-soft); font-size: 14px; font-weight: 500; }
 .learner-status .parent-icon { width: 18px; height: 18px; }
-.learner-card__message { position: relative; z-index: 1; width: 82%; margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: var(--color-primary-soft); }
+.learner-card__message { position: relative; z-index: 1; width: calc(100% - 114px); margin-top: 16px; padding: 12px 14px; border-radius: 14px; background: var(--color-primary-soft); }
 .learner-card__message p { margin: 0; font-size: 15px; line-height: 1.55; }
 .learner-card__message p + p { margin-top: 3px; }
-.learner-card__art { position: absolute; right: -6px; bottom: 5px; width: 115px; height: 112px; }
+.learner-card__art { position: absolute; right: 4px; bottom: 8px; width: 102px; height: 100px; object-fit: contain; pointer-events: none; }
 .stat-card { display: grid; grid-template-rows: 58px auto minmax(28px, auto) 32px; align-content: center; justify-items: center; gap: 6px; padding: 18px 12px; text-align: center; }
 .stat-icon { display: grid; width: 58px; height: 58px; border-radius: 50%; place-items: center; }
 .stat-icon .parent-icon { width: 29px; height: 29px; }
@@ -151,9 +151,10 @@
   .stat-icon { width: 48px; height: 48px; }
   .stat-icon .parent-icon { width: 26px; height: 26px; }
   .parent-columns { gap: 16px; margin-top: 16px; }
-  .panel-heading { margin-bottom: 15px; }
-  .panel-heading h2 { gap: 8px; font-size: 20px; }
+  .panel-heading { margin-bottom: 15px; flex-wrap: nowrap; align-items: center; gap: 8px; }
+  .panel-heading h2 { gap: 8px; font-size: 18px; }
   .panel-heading h2 > .parent-icon { width: 22px; height: 22px; }
+  .panel-heading > .parent-link { white-space: nowrap; }
   .subject-progress { grid-template-columns: 48px minmax(0, 1fr) auto; gap: 10px; }
   .subject-progress__art { width: 48px; height: 62px; border-radius: 15px; }
   .subject-progress__art img { width: 40px; height: 40px; }

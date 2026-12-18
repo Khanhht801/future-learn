@@ -58,7 +58,7 @@
 }
 
 .math-hero__content {
-  width: min(100%, 390px);
+  width: min(100%, 420px);
   padding: 26px 28px;
   border: 1px solid rgb(255 255 255 / 85%);
   border-radius: 24px;
@@ -252,6 +252,8 @@ button.path-stage {
 
 .lesson-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
   min-height: 184px;
   overflow: hidden;
   padding: 22px 150px 22px 24px;
@@ -259,6 +261,47 @@ button.path-stage {
   border-radius: 22px;
   background: var(--color-surface);
   box-shadow: 0 4px 16px rgb(64 52 26 / 4%);
+  transition:
+    transform 180ms ease,
+    box-shadow 180ms ease,
+    border-color 180ms ease;
+}
+
+.lesson-card:hover {
+  transform: translateY(-2px);
+  border-color: rgb(36 71 198 / 28%);
+  box-shadow: 0 10px 24px rgb(31 58 112 / 9%);
+}
+
+.lesson-card__open {
+  margin-top: auto;
+}
+
+@media (min-width: 1180px) {
+  .lesson-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .lesson-card {
+    min-height: 264px;
+    padding: 20px;
+  }
+
+  .lesson-card p {
+    padding-right: 0;
+    margin-bottom: 72px;
+  }
+
+  .lesson-card__visual {
+    right: 10px;
+    bottom: 8px;
+    width: 116px;
+    height: 92px;
+    transform: scale(0.7);
+    transform-origin: right bottom;
+    pointer-events: none;
+  }
 }
 
 .lesson-card h2 {

@@ -668,9 +668,24 @@ html.sidebar-is-collapsed .subject-nav__item.is-current {
     object-fit: contain;
   }
 
-  .sidebar,
-  .reward-chip {
+  .sidebar {
     display: none;
+  }
+
+  .reward-chip {
+    min-height: 36px;
+    padding: 0 10px;
+    gap: 5px;
+    font-size: 0.9rem;
+  }
+
+  .reward-chip svg {
+    width: 18px;
+    height: 18px;
+  }
+
+  .app-header__account {
+    gap: 8px;
   }
 
   .profile-button__chevron {
@@ -785,6 +800,17 @@ html.sidebar-is-collapsed .subject-nav__item.is-current {
   .bottom-nav__item.is-current {
     color: var(--color-primary);
     background: var(--color-primary-soft);
+  }
+}
+
+@media (max-width: 374.98px) {
+  .brand {
+    width: 122px;
+  }
+
+  .reward-chip {
+    padding: 0 8px;
+    font-size: 0.85rem;
   }
 }
 

@@ -15,7 +15,7 @@
 }
 
 .stats-strip__title {
-    max-width: 52rem;
+    max-width: 64rem;
     margin: 0 auto 2rem;
     font-family: var(--font-display);
     font-size: clamp(1.65rem, 4.5vw, 2.5rem);

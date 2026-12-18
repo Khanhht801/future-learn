@@ -128,10 +128,11 @@ button:disabled { cursor: not-allowed; }
   .lesson-icon { width: 22px; height: 22px; }
 }
 @media (max-width: 600px) {
-  .lesson-steps { gap: 7px; margin-block: 14px; }
-  .lesson-steps button { font-size: 14px; }
+  .lesson-steps { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-block: 14px; overflow-x: visible; }
+  .lesson-steps button { min-height: 44px; padding: 8px 6px; gap: 4px; font-size: 13px; white-space: normal; text-align: center; line-height: 1.25; }
+  .lesson-steps button .lesson-icon { display: none; }
   .lesson-steps button>span { flex-basis: auto; }
-  .lesson-steps .lock-icon { width: 15px; height: 15px; }
+  .lesson-steps .lock-icon { width: 14px; height: 14px; }
   .flashcard { padding: 10px 12px 14px; }
   .animal-illustration { height: 220px; }
   .word-title { gap: 12px; }

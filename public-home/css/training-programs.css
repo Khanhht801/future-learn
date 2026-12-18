@@ -9,7 +9,7 @@
 }
 
 .training-programs__header {
-    max-width: 48rem;
+    max-width: 64rem;
     margin-inline: auto;
     text-align: center;
 }
@@ -25,7 +25,7 @@
 }
 
 .training-programs__intro {
-    max-width: 42rem;
+    max-width: 60rem;
     margin: 1rem auto 0;
     font-size: 1rem;
     line-height: 1.65;
@@ -51,6 +51,16 @@
     border: 1px solid var(--secondary-cyan);
     border-radius: var(--radius-card);
     background-color: var(--white);
+    transition:
+        transform 0.22s var(--ease-out),
+        box-shadow 0.22s var(--ease-out),
+        border-color 0.22s var(--ease-out);
+}
+
+.training-program-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--primary-blue-1);
+    box-shadow: var(--shadow-soft);
 }
 
 .training-program-card__media {
