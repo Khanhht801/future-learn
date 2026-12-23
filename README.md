@@ -13,7 +13,7 @@ Chạy `npm run build` để kiểm tra TypeScript và tạo bản production tr
 
 State và sự kiện giao diện nằm ở component tương ứng; `src/hooks/` chứa logic dùng chung cho carousel, hiệu ứng xuất hiện, điều hướng theo vị trí cuộn, media query và trạng thái hiển thị của trang. Các hook dọn timer và observer khi component unmount; nhóm đánh giá lặp được render bằng React. CSS và tài nguyên hiện có được giữ trong `public-home/`.
 
-Biểu mẫu tư vấn hiện chỉ kiểm tra thông tin trên trình duyệt và chưa kết nối hệ thống tiếp nhận.
+Biểu mẫu tư vấn gửi tới API Express trong `server/`, kiểm tra dữ liệu và lưu vào PostgreSQL. Chạy `npm run server:dev` trong terminal thứ hai khi phát triển; Vite chuyển tiếp `/api` tới cổng 3001. Xem [hướng dẫn server](server/README.md) để cấu hình môi trường và triển khai.
 
 Stylesheet cục bộ dùng URL không có `?v=`: Vite dùng tham số này cho cache dependency và có thể lưu nhầm bản JavaScript của CSS khi tải lại trong dev. Vite tự đặt tên có hash cho CSS production. Kiểm tra hồi quy cache bằng `DEV_SERVER=1 BASE_URL=http://localhost:5173 node scripts/check-stylesheets.cjs` (cần Playwright; trên PowerShell đặt các biến môi trường bằng `$env:`). Script giữ HTTP cache thật, nạp trước cả bản JS và các URL phiên bản cũ rồi kiểm tra trang chủ cùng 9 trang dashboard sau reload.
 

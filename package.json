@@ -6,6 +6,8 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "server": "node server/index.mjs",
+    "server:dev": "node --watch server/index.mjs",
+    "test:server": "vitest run server/app.test.ts",
     "test": "vitest run",
     "screenshots": "node scripts/screenshot-pages.mjs",
     "storage:preview": "node scripts/upload-website-images.mjs preview",
@@ -22,6 +24,7 @@
   "type": "module",
   "dependencies": {
     "@supabase/supabase-js": "^2.119.2",
+    "express": "^5.3.0",
     "pg": "^8.23.1",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"

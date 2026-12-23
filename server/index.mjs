@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Entry point for the FutureLearn Node.js API server.
+ * Entry point for the FutureLearn Express API server.
  *
  * Starts the HTTP API connected to the project's PostgreSQL database via pg.Pool.
  * Default address: http://127.0.0.1:3001 (override with API_HOST / API_PORT).
@@ -18,10 +18,12 @@ const env = loadServerEnv();
 const host = env.API_HOST || '127.0.0.1';
 const port = Number(env.API_PORT || 3001);
 const corsOrigin = env.API_CORS_ORIGIN || '';
+const trustProxy = env.API_TRUST_PROXY?.trim() || false;
 
 const pool = await createDatabasePool(env);
 const server = createApiServer({
   corsOrigin,
+  trustProxy,
   db: {
     checkHealth: () => checkDatabaseHealth(pool),
     getCatalogSummary: () => getCatalogSummary(pool),
@@ -30,7 +32,7 @@ const server = createApiServer({
 });
 
 server.listen(port, host, () => {
-  console.log(`FutureLearn Node.js API listening at http://${host}:${port}`);
+  console.log(`FutureLearn Express API listening at http://${host}:${port}`);
   console.log('Endpoints: GET /api/health, GET /api/catalog/summary, POST /api/consultations');
 });
 

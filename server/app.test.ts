@@ -10,6 +10,8 @@ let activeServer: ReturnType<typeof createApiServer> | null = null;
 async function startTestServer(overrides: {
   db?: Record<string, unknown>;
   limiter?: ReturnType<typeof createRateLimiter>;
+  corsOrigin?: string;
+  trustProxy?: string | boolean;
 } = {}) {
   const db = {
     checkHealth: vi.fn(async () => ({
@@ -37,6 +39,8 @@ async function startTestServer(overrides: {
 
   const server = createApiServer({
     db,
+    corsOrigin: overrides.corsOrigin,
+    trustProxy: overrides.trustProxy,
     consultationLimiter: overrides.limiter || createRateLimiter({ windowMs: 60_000, max: 3 }),
   });
   activeServer = server;
@@ -184,5 +188,86 @@ describe('Node.js API server', () => {
     const { baseUrl } = await startTestServer();
     const res = await fetch(`${baseUrl}/api/unknown`);
     expect(res.status).toBe(404);
+  });
+
+  it('rejects oversized JSON before writing to the database', async () => {
+    const { baseUrl, db } = await startTestServer();
+    const res = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ full_name: 'a'.repeat(17 * 1024) }),
+    });
+    expect(res.status).toBe(413);
+    expect(await res.json()).toEqual({ ok: false, message: 'Dữ liệu gửi lên quá lớn.' });
+    expect(db.insertConsultation).not.toHaveBeenCalled();
+  });
+
+  it('requires JSON content type for consultation intake', async () => {
+    const { baseUrl, db } = await startTestServer();
+    const res = await fetch(`${baseUrl}/api/consultations`, { method: 'POST', body: '{}' });
+    expect(res.status).toBe(415);
+    expect((await res.json()).ok).toBe(false);
+    expect(db.insertConsultation).not.toHaveBeenCalled();
+  });
+
+  it('preserves CORS preflight and response headers', async () => {
+    const corsOrigin = 'https://learn.example';
+    const { baseUrl } = await startTestServer({ corsOrigin });
+    const preflight = await fetch(`${baseUrl}/api/consultations`, { method: 'OPTIONS' });
+    expect(preflight.status).toBe(204);
+    expect(preflight.headers.get('access-control-allow-origin')).toBe(corsOrigin);
+    expect(preflight.headers.get('access-control-allow-methods')).toContain('POST');
+    expect(preflight.headers.get('access-control-allow-headers')).toBe('Content-Type');
+    const response = await fetch(`${baseUrl}/api/health/`);
+    expect(response.status).toBe(200);
+    expect(response.headers.get('access-control-allow-origin')).toBe(corsOrigin);
+    expect(response.headers.get('cache-control')).toBe('no-store');
+    expect(response.headers.get('x-content-type-options')).toBe('nosniff');
+    expect(response.headers.get('x-powered-by')).toBeNull();
+    expect(response.headers.get('etag')).toBeNull();
+  });
+
+  it('returns a JSON error when an async database operation rejects', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { baseUrl } = await startTestServer({
+      db: { checkHealth: vi.fn().mockRejectedValue(new Error('private database detail')) },
+    });
+    const res = await fetch(`${baseUrl}/api/health`);
+    expect(res.status).toBe(500);
+    expect(await res.json()).toEqual({
+      ok: false,
+      message: 'Hệ thống đang tạm gián đoạn. Vui lòng thử lại sau ít phút.',
+    });
+  });
+
+  it('does not trust forwarded IP headers by default', async () => {
+    const { baseUrl } = await startTestServer({
+      limiter: createRateLimiter({ windowMs: 60_000, max: 1 }),
+    });
+    for (const [ip, expectedStatus] of [['192.0.2.1', 400], ['192.0.2.2', 429]] as const) {
+      const res = await fetch(`${baseUrl}/api/consultations`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
+        body: '{}',
+      });
+      expect(res.status).toBe(expectedStatus);
+      await res.json();
+    }
+  });
+
+  it('uses forwarded client IPs behind an explicitly trusted proxy', async () => {
+    const { baseUrl } = await startTestServer({
+      trustProxy: 'loopback',
+      limiter: createRateLimiter({ windowMs: 60_000, max: 1 }),
+    });
+    for (const ip of ['192.0.2.1', '192.0.2.2']) {
+      const res = await fetch(`${baseUrl}/api/consultations`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'X-Forwarded-For': ip },
+        body: '{}',
+      });
+      expect(res.status).toBe(400);
+      await res.json();
+    }
   });
 });
