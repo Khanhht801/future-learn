@@ -86,6 +86,7 @@ afterEach(() => {
   cleanup();
   vi.useRealTimers();
   vi.unstubAllGlobals();
+  vi.unstubAllEnvs();
 });
 
 describe('landing page interactions', () => {
@@ -188,6 +189,41 @@ describe('landing page interactions', () => {
     );
     expect(screen.getByText('Cảm ơn bố mẹ! Yêu cầu tư vấn đã được ghi nhận, FutureLearn sẽ liên hệ sớm nhất.')).toBeTruthy();
     expect(document.querySelectorAll('[aria-invalid="true"]').length).toBe(0);
+  });
+
+  it.each(['rejected', 'unexpected-response'])(
+    'keeps form input and shows an error when the API returns %s', async scenario => {
+      const message = 'Không thể gửi yêu cầu tư vấn lúc này. Vui lòng thử lại sau.';
+      vi.stubGlobal('fetch', vi.fn().mockResolvedValue({
+        ok: scenario !== 'rejected',
+        json: scenario === 'rejected'
+          ? async () => ({ ok: false, message })
+          : async () => { throw new Error('HTML returned instead of API JSON'); },
+      }));
+      render(<ConsultationSection />);
+      const name = screen.getByLabelText('Họ và tên') as HTMLInputElement;
+      fireEvent.input(name, { target: { value: 'TEST - Ho so gia lap' } });
+      fireEvent.input(screen.getByLabelText('Số điện thoại'), { target: { value: '0000000000' } });
+      fireEvent.input(screen.getByLabelText('Lớp cần tư vấn'), { target: { value: 'TEST - Lop 3' } });
+      fireEvent.change(screen.getByLabelText('Bố mẹ biết đến FutureLearn qua đâu?'), { target: { value: 'other' } });
+      await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Đăng ký ngay!' })); });
+      expect(screen.getByText(message)).toBeTruthy();
+      expect(name.value).toBe('TEST - Ho so gia lap');
+      expect(screen.queryByText(/Yêu cầu tư vấn đã được ghi nhận/)).toBeNull();
+    },
+  );
+
+  it('sends form data to the configured API base URL', async () => {
+    vi.stubEnv('VITE_API_BASE_URL', 'http://127.0.0.1:3001/');
+    const fetchMock = vi.fn().mockResolvedValue({ ok: true, json: async () => ({ ok: true }) });
+    vi.stubGlobal('fetch', fetchMock);
+    render(<ConsultationSection />);
+    fireEvent.input(screen.getByLabelText('Họ và tên'), { target: { value: 'TEST - Client' } });
+    fireEvent.input(screen.getByLabelText('Số điện thoại'), { target: { value: '0000000000' } });
+    fireEvent.input(screen.getByLabelText('Lớp cần tư vấn'), { target: { value: 'TEST - Lop 3' } });
+    fireEvent.change(screen.getByLabelText('Bố mẹ biết đến FutureLearn qua đâu?'), { target: { value: 'other' } });
+    await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Đăng ký ngay!' })); });
+    expect(fetchMock).toHaveBeenCalledWith('http://127.0.0.1:3001/api/consultations', expect.objectContaining({ method: 'POST' }));
   });
 
   it('scrolls teacher cards, wraps at the ends and pauses autoplay outside the viewport', () => {

@@ -109,9 +109,9 @@ export function ConsultationForm({
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
-      const result = await response.json().catch(() => ({}));
-      if (!response.ok) {
-        if (result.errors && typeof result.errors === 'object') {
+      const result = await response.json().catch(() => null);
+      if (!response.ok || result?.ok !== true) {
+        if (result?.errors && typeof result.errors === 'object') {
           const mapped: Record<string, string> = {};
           for (const [name, message] of Object.entries(result.errors)) {
             const id = fieldIdByName[name];
@@ -120,7 +120,7 @@ export function ConsultationForm({
           if (Object.keys(mapped).length) setErrors(previous => ({ ...previous, ...mapped }));
         }
         setStatusKind('error');
-        setStatus(result.message || 'Không thể gửi yêu cầu tư vấn lúc này. Vui lòng thử lại sau.');
+        setStatus(result?.message || 'Không thể gửi yêu cầu tư vấn lúc này. Vui lòng thử lại sau.');
         return;
       }
       form.reset();

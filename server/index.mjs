@@ -8,6 +8,7 @@
 import { createApiServer } from './app.mjs';
 import { createConsultationsRepository } from './modules/consultations/index.mjs';
 import { createSecurity } from './shared/auth/index.mjs';
+import { getCorsOrigins } from './shared/middleware/cors.mjs';
 import {
   checkDatabaseHealth,
   createDatabasePool,
@@ -18,7 +19,7 @@ import {
 const env = loadServerEnv();
 const host = env.API_HOST || '127.0.0.1';
 const port = Number(env.API_PORT || 3001);
-const corsOrigin = env.API_CORS_ORIGIN || '';
+const corsOrigin = getCorsOrigins(env);
 const trustProxy = env.API_TRUST_PROXY?.trim() || false;
 
 const pool = await createDatabasePool(env);

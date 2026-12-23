@@ -4,12 +4,13 @@ import express from 'express';
 import { createConsultationsModule } from './modules/consultations/index.mjs';
 import { createRateLimiter } from './rate-limit.mjs';
 import { createSecurity } from './shared/auth/index.mjs';
+import { createCorsMiddleware, getCorsOrigins } from './shared/middleware/cors.mjs';
 
 export function createApiApp({
   db,
   consultationsRepository,
   security = createSecurity(),
-  corsOrigin = '',
+  corsOrigin = getCorsOrigins(),
   trustProxy = false,
   consultationLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 10 }),
 }) {
@@ -23,16 +24,9 @@ export function createApiApp({
 
   app.use((req, res, next) => {
     res.set({ 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
-    if (corsOrigin) {
-      res.set({
-        'Access-Control-Allow-Origin': corsOrigin,
-        'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type, Authorization',
-      });
-    }
-    if (req.method === 'OPTIONS') return res.sendStatus(204);
     next();
   });
+  app.use(createCorsMiddleware(corsOrigin));
 
   app.get('/api/health', async (req, res) => {
     const database = await db.checkHealth();

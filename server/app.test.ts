@@ -5,13 +5,14 @@ import { createApiServer } from './app.mjs';
 import { createRateLimiter } from './rate-limit.mjs';
 import { validateConsultationPayload } from './modules/consultations/consultations.validator.mjs';
 import { createSecurity } from './shared/auth/index.mjs';
+import { getCorsOrigins } from './shared/middleware/cors.mjs';
 
 let activeServer: ReturnType<typeof createApiServer> | null = null;
 
 async function startTestServer(overrides: {
   db?: Record<string, unknown>;
   limiter?: ReturnType<typeof createRateLimiter>;
-  corsOrigin?: string;
+  corsOrigin?: string | string[];
   trustProxy?: string | boolean;
   security?: ReturnType<typeof createSecurity>;
 } = {}) {
@@ -281,18 +282,58 @@ describe('Node.js API server', () => {
   it('preserves CORS preflight and response headers', async () => {
     const corsOrigin = 'https://learn.example';
     const { baseUrl } = await startTestServer({ corsOrigin });
-    const preflight = await fetch(`${baseUrl}/api/consultations`, { method: 'OPTIONS' });
+    const preflight = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'OPTIONS',
+      headers: { Origin: corsOrigin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' },
+    });
     expect(preflight.status).toBe(204);
     expect(preflight.headers.get('access-control-allow-origin')).toBe(corsOrigin);
     expect(preflight.headers.get('access-control-allow-methods')).toContain('POST');
     expect(preflight.headers.get('access-control-allow-headers')).toBe('Content-Type, Authorization');
-    const response = await fetch(`${baseUrl}/api/health/`);
+    const response = await fetch(`${baseUrl}/api/health/`, { headers: { Origin: corsOrigin } });
     expect(response.status).toBe(200);
     expect(response.headers.get('access-control-allow-origin')).toBe(corsOrigin);
     expect(response.headers.get('cache-control')).toBe('no-store');
     expect(response.headers.get('x-content-type-options')).toBe('nosniff');
     expect(response.headers.get('x-powered-by')).toBeNull();
     expect(response.headers.get('etag')).toBeNull();
+  });
+
+  it.each(['http://localhost:5173', 'http://127.0.0.1:5173', 'http://localhost:4173'])(
+    'accepts a browser preflight and public POST from %s', async origin => {
+      const { baseUrl, db } = await startTestServer({ corsOrigin: getCorsOrigins({ NODE_ENV: 'development' }) });
+      const preflight = await fetch(`${baseUrl}/api/consultations`, {
+        method: 'OPTIONS',
+        headers: { Origin: origin, 'Access-Control-Request-Method': 'POST', 'Access-Control-Request-Headers': 'content-type' },
+      });
+      expect(preflight.status).toBe(204);
+      expect(preflight.headers.get('access-control-allow-origin')).toBe(origin);
+      const response = await fetch(`${baseUrl}/api/consultations`, {
+        method: 'POST',
+        headers: { Origin: origin, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ full_name: 'TEST - Client form', phone_number: '0000000000', consultation_class: 'TEST - Lop 3', channel: 'other' }),
+      });
+      expect(response.status).toBe(201);
+      expect(response.headers.get('access-control-allow-origin')).toBe(origin);
+      expect(response.headers.get('vary')).toContain('Origin');
+      expect((await response.json()).ok).toBe(true);
+      expect(db.insertConsultation).toHaveBeenCalledTimes(1);
+    },
+  );
+
+  it('returns the matching origin when multiple client origins are configured', async () => {
+    const { baseUrl } = await startTestServer({ corsOrigin: getCorsOrigins({ API_CORS_ORIGIN: 'https://one.example, https://two.example', NODE_ENV: 'production' }) });
+    const response = await fetch(`${baseUrl}/api/health`, { headers: { Origin: 'https://two.example' } });
+    expect(response.headers.get('access-control-allow-origin')).toBe('https://two.example');
+    await response.json();
+  });
+
+  it('does not grant browser access to unconfigured production origins', async () => {
+    const { baseUrl } = await startTestServer({ corsOrigin: getCorsOrigins({ NODE_ENV: 'production' }) });
+    const response = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'OPTIONS', headers: { Origin: 'https://unconfigured.example', 'Access-Control-Request-Method': 'POST' },
+    });
+    expect(response.headers.get('access-control-allow-origin')).toBeNull();
   });
 
   it('returns a JSON error when an async database operation rejects', async () => {

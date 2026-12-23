@@ -25,12 +25,25 @@ Server mặc định tại `http://127.0.0.1:3001`. Chạy `npm run dev` trong t
 | `DATABASE_POOL_MAX` | 10 kết nối, giới hạn trong khoảng 1–30 |
 | `API_HOST` | `127.0.0.1`; đặt `0.0.0.0` khi môi trường triển khai yêu cầu |
 | `API_PORT` | `3001` |
-| `API_CORS_ORIGIN` | Để trống khi cùng origin; đặt origin frontend cụ thể nếu API khác origin |
+| `API_CORS_ORIGIN` | Một hoặc nhiều origin frontend, phân cách bằng dấu phẩy; dev mặc định cho localhost/127.0.0.1 cổng 5173, 4173, 4175; production mặc định chỉ cùng origin |
 | `API_TRUST_PROXY` | Mặc định không tin proxy; chỉ đặt IP/subnet proxy đã biết, hoặc `loopback` nếu reverse proxy thực sự chạy trên cùng máy |
 | `CONSULTATION_MANAGER_IDS` | Tạm không áp dụng cho GET tư vấn; giữ cấu hình để dùng lại khi bật kiểm tra quyền quản lý |
 | `VITE_API_BASE_URL` | Biến build của frontend khi API khác origin, ví dụ `https://api.example.com`; không thêm `/api` |
 
 `API_TRUST_PROXY` nhận danh sách địa chỉ/subnet phân cách bằng dấu phẩy theo cấu hình Express. Chỉ tin các proxy thực sự kiểm soát và ghi đè header chuyển tiếp. Giới hạn gửi tư vấn dùng `req.ip`; mặc định bỏ qua `X-Forwarded-For` do client tự gửi.
+
+## Gửi form tư vấn từ client
+
+Mở hai terminal, chạy `npm run server:dev` và `npm run dev`. Mở trang ở địa chỉ Vite in ra (thường `http://localhost:5173`), điền form và gửi. Frontend mặc định POST `/api/consultations` qua proxy Vite tới API cổng 3001, không cần đăng nhập. Không mở trực tiếp file HTML bằng `file://`.
+
+Nếu client gọi API ở origin khác, đặt `VITE_API_BASE_URL` bằng địa chỉ server và `API_CORS_ORIGIN` bằng origin client, ví dụ:
+
+```dotenv
+VITE_API_BASE_URL=http://127.0.0.1:3001
+API_CORS_ORIGIN=http://localhost:5173,http://127.0.0.1:5173
+```
+
+Khởi động lại frontend và backend sau khi sửa môi trường. `VITE_API_BASE_URL` không thêm `/api` và phải được cấu hình lúc build nếu triển khai frontend tĩnh. Khi production khác origin, đặt `NODE_ENV=production` và origin website cụ thể trong `API_CORS_ORIGIN`; địa chỉ API phải truy cập được từ máy người dùng. CORS trả origin phù hợp cho cả preflight OPTIONS, kết quả thành công và lỗi; form chỉ báo thành công khi API trả `ok: true`.
 
 ## API
 
