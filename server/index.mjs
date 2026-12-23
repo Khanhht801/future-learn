@@ -7,6 +7,7 @@
  */
 import { createApiServer } from './app.mjs';
 import { createConsultationsRepository } from './modules/consultations/index.mjs';
+import { createSecurity } from './shared/auth/index.mjs';
 import {
   checkDatabaseHealth,
   createDatabasePool,
@@ -24,6 +25,7 @@ const pool = await createDatabasePool(env);
 const server = createApiServer({
   corsOrigin,
   trustProxy,
+  security: createSecurity({ env }),
   consultationsRepository: createConsultationsRepository(pool),
   db: {
     checkHealth: () => checkDatabaseHealth(pool),
@@ -33,7 +35,7 @@ const server = createApiServer({
 
 server.listen(port, host, () => {
   console.log(`FutureLearn Express API listening at http://${host}:${port}`);
-  console.log('Endpoints: GET /api/health, GET /api/catalog/summary, POST /api/consultations');
+  console.log('Endpoints: GET /api/health, GET /api/catalog/summary, GET/POST /api/consultations');
 });
 
 async function shutdown(signal) {

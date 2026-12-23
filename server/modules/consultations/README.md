@@ -2,6 +2,8 @@
 
 Nhận yêu cầu tư vấn từ các form hiện có qua `POST /api/consultations`, lưu vào bảng `public.consultation_requests` trong PostgreSQL của Supabase hiện tại. Không thay đổi frontend, cấu trúc bảng hoặc tạo backend mới.
 
+`GET /api/consultations` lấy tối đa 50 yêu cầu mới nhất, sắp xếp theo `created_at DESC, id DESC`. Response gồm `ok`, `data`, `count`; `count` là số dòng trả về, không phải tổng số dòng trong bảng. Chưa hỗ trợ phân trang hoặc lọc.
+
 ## Tổ chức và luồng xử lý
 
 | File | Vai trò |
@@ -13,6 +15,8 @@ Nhận yêu cầu tư vấn từ các form hiện có qua `POST /api/consultatio
 | `consultations.service.mjs` | Điều phối yêu cầu tư vấn công khai, chỉ cho phép ghi các trường nghiệp vụ |
 | `consultations.repository.mjs` | INSERT có tham số, dùng pool/client được truyền vào |
 | `consultations.test.ts` | Kiểm tra giới hạn dữ liệu và truy vấn có tham số |
+
+Routes dùng middleware chung `security.authenticate` và `security.requirePermission('consultations:read')` cho GET. Module index nhận bộ `security` dùng chung và ghép các thành phần nội bộ; không có guard riêng phải truyền qua nhiều file cho từng API.
 
 1. Người dùng bấm gửi; frontend kiểm tra các trường và gọi `fetch()` với POST, JSON body.
 2. Express áp dụng header/CORS, router giới hạn 10 lần gửi/IP/15 phút, yêu cầu JSON không nén tối đa 16 KiB.
@@ -49,12 +53,16 @@ Các trường bổ sung như `status`, `id` được bỏ qua. Form mở rộng
 | HTTP status | Ý nghĩa |
 | --- | --- |
 | 201 | Đã tạo yêu cầu tư vấn |
+| 200 | Đã lấy danh sách yêu cầu tư vấn |
+| 401 | Thiếu, sai hoặc hết hạn access token cho GET |
+| 403 | Người dùng đã đăng nhập nhưng không có quyền xem tư vấn |
 | 400 | Sai dữ liệu, JSON hỏng hoặc tự chỉ định hồ sơ tài khoản |
 | 404 | Không có endpoint tương ứng |
 | 413 | Body lớn hơn 16 KiB |
 | 415 | Sai Content-Type, charset hoặc body nén không được hỗ trợ |
 | 429 | Quá tần suất, xem header `Retry-After` |
 | 500 | Lỗi hệ thống/database, chưa xác nhận thành công |
+| 503 | Chưa cấu hình hoặc dịch vụ xác thực đang gián đoạn |
 
 ## Thử bằng Postman
 
@@ -80,6 +88,14 @@ Thử lỗi: đổi `phone_number` thành `"123"`, giữ các trường khác r�
 
 Tham khảo giao diện Body/raw/JSON tại [tài liệu Postman](https://learning.postman.com/docs/use/send-requests/create-requests/parameters/).
 
+### Lấy danh sách bằng Postman
+
+Đặt `CONSULTATION_MANAGER_IDS` trong `.env.local` bằng User UID thật của tài khoản quản lý trong Supabase Authentication, nhiều UID phân cách bằng dấu phẩy, sau đó khởi động lại server. Chỉ cấu hình quyền cho tài khoản bạn muốn cho phép đọc danh sách.
+
+Tạo request GET `http://127.0.0.1:3001/api/consultations`, chọn Authorization → Bearer Token và nhập access token từ phiên đăng nhập Supabase của tài khoản đó. Không cần Body. Không dùng publishable key hoặc secret key thay access token. Thành công trả 200; không token/sai token trả 401; tài khoản ngoài danh sách quản lý trả 403. POST tiếp tục công khai như trước.
+
+Server xác minh token với Supabase Auth trước khi kiểm tra UID theo cấu hình server. Kết nối PostgreSQL trực tiếp không tự mang danh tính người dùng, nên quyền đọc danh sách được kiểm tra tại middleware trước khi chạy SELECT. Không thay chính sách RLS để mở dữ liệu ra công khai.
+
 ## Kiểm tra tự động
 
 ```sh
@@ -87,4 +103,4 @@ npm run test:server
 npm run test:consultations:db
 ```
 
-Lệnh đầu dùng giả lập repository/database, bao gồm HTTP thành công, validation, bảo vệ profile, tần suất và lỗi lưu. Lệnh thứ hai dùng Supabase PostgreSQL thật, HTTP server tạm trên cổng ngẫu nhiên, INSERT dữ liệu giả trong transaction rồi ROLLBACK và kiểm tra dữ liệu thử đã biến mất. Không chạy migration hoặc gửi tin nhắn.
+Lệnh đầu kiểm tra POST và GET, bao gồm xác minh token giả lập, quyền quản lý, lỗi database và bảo vệ dữ liệu khi cấu hình Auth thiếu. Lệnh thứ hai dùng Supabase PostgreSQL thật, Auth giả lập, HTTP server tạm trên cổng ngẫu nhiên, POST dữ liệu giả rồi GET danh sách, sau đó ROLLBACK và kiểm tra dữ liệu thử đã biến mất. Không chạy migration hoặc gửi tin nhắn.

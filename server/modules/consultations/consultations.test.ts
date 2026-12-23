@@ -26,6 +26,16 @@ describe('consultation input constraints', () => {
 });
 
 describe('consultations repository', () => {
+  it('lists only the latest 50 requests in a deterministic order', async () => {
+    const rows = [{ id: 'test-request' }];
+    const database = { query: vi.fn().mockResolvedValue({ rows }) };
+    expect(await createConsultationsRepository(database).list()).toEqual(rows);
+    const [sql] = database.query.mock.calls[0];
+    expect(sql).toContain('ORDER BY created_at DESC, id DESC');
+    expect(sql).toContain('LIMIT 50');
+    expect(sql).not.toContain('SELECT *');
+  });
+
   it('passes values separately from SQL and always leaves profile ownership unset', async () => {
     const created = { id: 'test-id', status: 'new', created_at: '2026-12-23T00:00:00Z' };
     const database = { query: vi.fn().mockResolvedValue({ rows: [created] }) };

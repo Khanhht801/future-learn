@@ -8,5 +8,14 @@ export function createConsultationsController(service) {
         message: 'Cảm ơn bố mẹ! Yêu cầu tư vấn đã được ghi nhận, FutureLearn sẽ liên hệ sớm nhất.',
       });
     },
+
+    async list(req, res) {
+      const consultations = await service.list();
+      res.status(200).json({
+        ok: true,
+        data: consultations,
+        count: consultations.length,
+      });
+    },
   };
 }

@@ -4,6 +4,7 @@ import type { AddressInfo } from 'node:net';
 import { createApiServer } from './app.mjs';
 import { createRateLimiter } from './rate-limit.mjs';
 import { validateConsultationPayload } from './modules/consultations/consultations.validator.mjs';
+import { createSecurity } from './shared/auth/index.mjs';
 
 let activeServer: ReturnType<typeof createApiServer> | null = null;
 
@@ -12,6 +13,7 @@ async function startTestServer(overrides: {
   limiter?: ReturnType<typeof createRateLimiter>;
   corsOrigin?: string;
   trustProxy?: string | boolean;
+  security?: ReturnType<typeof createSecurity>;
 } = {}) {
   const db = {
     checkHealth: vi.fn(async () => ({
@@ -34,12 +36,14 @@ async function startTestServer(overrides: {
       created_at: '2026-12-18T14:00:00.000Z',
       ...payload,
     })),
+    listConsultations: vi.fn(async () => []),
     ...overrides.db,
   };
 
   const server = createApiServer({
     db,
-    consultationsRepository: { create: db.insertConsultation },
+    consultationsRepository: { create: db.insertConsultation, list: db.listConsultations },
+    security: overrides.security,
     corsOrigin: overrides.corsOrigin,
     trustProxy: overrides.trustProxy,
     consultationLimiter: overrides.limiter || createRateLimiter({ windowMs: 60_000, max: 3 }),
@@ -281,7 +285,7 @@ describe('Node.js API server', () => {
     expect(preflight.status).toBe(204);
     expect(preflight.headers.get('access-control-allow-origin')).toBe(corsOrigin);
     expect(preflight.headers.get('access-control-allow-methods')).toContain('POST');
-    expect(preflight.headers.get('access-control-allow-headers')).toBe('Content-Type');
+    expect(preflight.headers.get('access-control-allow-headers')).toBe('Content-Type, Authorization');
     const response = await fetch(`${baseUrl}/api/health/`);
     expect(response.status).toBe(200);
     expect(response.headers.get('access-control-allow-origin')).toBe(corsOrigin);

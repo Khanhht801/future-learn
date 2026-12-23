@@ -14,5 +14,15 @@ export function createConsultationsRepository(database) {
       if (!rows[0]) throw new Error('Consultation insert returned no record.');
       return rows[0];
     },
+
+    async list() {
+      const { rows } = await database.query(`
+        SELECT id, full_name, phone_number, consultation_class, channel, status, created_at
+        FROM public.consultation_requests
+        ORDER BY created_at DESC, id DESC
+        LIMIT 50
+      `);
+      return rows;
+    },
   };
 }

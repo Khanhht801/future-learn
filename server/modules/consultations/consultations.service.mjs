@@ -12,5 +12,9 @@ export function createConsultationsService(repository) {
       });
       return { id: created.id, status: created.status, created_at: created.created_at };
     },
+
+    async list() {
+      return repository.list();
+    },
   };
 }

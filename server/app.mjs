@@ -3,10 +3,12 @@ import http from 'node:http';
 import express from 'express';
 import { createConsultationsModule } from './modules/consultations/index.mjs';
 import { createRateLimiter } from './rate-limit.mjs';
+import { createSecurity } from './shared/auth/index.mjs';
 
 export function createApiApp({
   db,
   consultationsRepository,
+  security = createSecurity(),
   corsOrigin = '',
   trustProxy = false,
   consultationLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 10 }),
@@ -25,7 +27,7 @@ export function createApiApp({
       res.set({
         'Access-Control-Allow-Origin': corsOrigin,
         'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',
-        'Access-Control-Allow-Headers': 'Content-Type',
+        'Access-Control-Allow-Headers': 'Content-Type, Authorization',
       });
     }
     if (req.method === 'OPTIONS') return res.sendStatus(204);
@@ -45,6 +47,7 @@ export function createApiApp({
   app.use('/api/consultations', createConsultationsModule({
     repository: consultationsRepository,
     limiter: consultationLimiter,
+    security,
   }));
 
   app.use((req, res) => {

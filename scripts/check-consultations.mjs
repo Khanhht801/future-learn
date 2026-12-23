@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createApiServer } from '../server/app.mjs';
 import { createDatabasePool, checkDatabaseHealth, getCatalogSummary } from '../server/db.mjs';
 import { createConsultationsRepository } from '../server/modules/consultations/index.mjs';
+import { createSecurity } from '../server/shared/auth/index.mjs';
 
 const pool = await createDatabasePool();
 let client;
@@ -18,6 +19,13 @@ try {
       getCatalogSummary: () => getCatalogSummary(client),
     },
     consultationsRepository: createConsultationsRepository(client),
+    // Only this test process uses a fictional identity; database queries are real.
+    security: createSecurity({
+      env: { CONSULTATION_MANAGER_IDS: 'fixture-manager' },
+      authClient: { auth: { getUser: async token => ({
+        data: { user: token === 'fixture-token' ? { id: 'fixture-manager' } : null }, error: null,
+      }) } },
+    }),
   });
   await new Promise((resolve, reject) => {
     server.once('error', reject);
@@ -46,6 +54,17 @@ try {
   );
   assert.deepEqual(rows, [{ profile_id: null, ...sample, status: 'new' }]);
   console.log('POST /api/consultations: HTTP 201; fictional data matched the database record.');
+  const listResponse = await fetch(`http://127.0.0.1:${server.address().port}/api/consultations`, {
+    headers: { Authorization: 'Bearer fixture-token' },
+    signal: AbortSignal.timeout(15000),
+  });
+  assert.equal(listResponse.status, 200);
+  const list = await listResponse.json();
+  assert.equal(list.ok, true);
+  assert.equal(list.count, list.data.length);
+  assert.ok(list.data.length <= 50);
+  assert.ok(list.data.some(item => item.id === createdId && item.phone_number === sample.phone_number));
+  console.log('GET /api/consultations: HTTP 200; list contains the fixture (mocked Auth, real database).');
 } finally {
   try {
     if (server?.listening) await new Promise(resolve => server.close(resolve));
