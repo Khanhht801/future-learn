@@ -3,7 +3,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { AddressInfo } from 'node:net';
 import { createApiServer } from './app.mjs';
 import { createRateLimiter } from './rate-limit.mjs';
-import { validateConsultationPayload } from './validation.mjs';
+import { validateConsultationPayload } from './modules/consultations/consultations.validator.mjs';
 
 let activeServer: ReturnType<typeof createApiServer> | null = null;
 
@@ -39,6 +39,7 @@ async function startTestServer(overrides: {
 
   const server = createApiServer({
     db,
+    consultationsRepository: { create: db.insertConsultation },
     corsOrigin: overrides.corsOrigin,
     trustProxy: overrides.trustProxy,
     consultationLimiter: overrides.limiter || createRateLimiter({ windowMs: 60_000, max: 3 }),
@@ -67,7 +68,6 @@ describe('validateConsultationPayload', () => {
     });
     expect(result.valid).toBe(true);
     expect(result.data).toEqual({
-      profile_id: null,
       full_name: 'Nguyễn An',
       phone_number: '0912345678',
       consultation_class: 'Lớp 5',
@@ -144,7 +144,7 @@ describe('Node.js API server', () => {
     const created = await first.json();
     expect(created.ok).toBe(true);
     expect(created.id).toBe('11111111-2222-4333-8444-555555555555');
-    expect(db.insertConsultation).toHaveBeenCalledWith({ profile_id: null, ...payload });
+    expect(db.insertConsultation).toHaveBeenCalledWith(payload);
 
     const second = await fetch(`${baseUrl}/api/consultations`, {
       method: 'POST',
@@ -188,6 +188,70 @@ describe('Node.js API server', () => {
     const { baseUrl } = await startTestServer();
     const res = await fetch(`${baseUrl}/api/unknown`);
     expect(res.status).toBe(404);
+  });
+
+  it('rejects a supplied profile ID without calling the repository', async () => {
+    const { baseUrl, db } = await startTestServer();
+    const response = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        full_name: 'TEST - Ho so gia lap', phone_number: '0000000000',
+        consultation_class: 'TEST - Lop 3', channel: 'other',
+        profile_id: '11111111-2222-4333-8444-555555555555',
+      }),
+    });
+    expect(response.status).toBe(400);
+    expect((await response.json()).errors.profile_id).toBeTruthy();
+    expect(db.insertConsultation).not.toHaveBeenCalled();
+  });
+
+  it('normalizes inputs and ignores caller-supplied status and IDs', async () => {
+    const { baseUrl, db } = await startTestServer();
+    const response = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        full_name: '  TEST - Ho so gia lap  ', phone_number: '0000-000-000',
+        consultation_class: '  TEST - Lop 3  ', channel: ' other ',
+        status: 'resolved', id: 'caller-supplied-id',
+      }),
+    });
+    expect(response.status).toBe(201);
+    expect(db.insertConsultation).toHaveBeenCalledWith({
+      full_name: 'TEST - Ho so gia lap', phone_number: '0000000000',
+      consultation_class: 'TEST - Lop 3', channel: 'other',
+    });
+    expect((await response.json()).status).toBe('new');
+  });
+
+  it.each(['null', '[]', '123', '"text"'])('rejects a non-object body: %s', async body => {
+    const { baseUrl, db } = await startTestServer();
+    const response = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body,
+    });
+    expect(response.status).toBe(400);
+    expect((await response.json()).errors._form).toBeTruthy();
+    expect(db.insertConsultation).not.toHaveBeenCalled();
+  });
+
+  it('does not report success or expose database details when saving fails', async () => {
+    vi.spyOn(console, 'error').mockImplementation(() => {});
+    const { baseUrl } = await startTestServer({
+      db: { insertConsultation: vi.fn().mockRejectedValue(new Error('private database detail')) },
+    });
+    const response = await fetch(`${baseUrl}/api/consultations`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        full_name: 'TEST - Ho so gia lap', phone_number: '0000000000',
+        consultation_class: 'TEST - Lop 3', channel: 'other',
+      }),
+    });
+    expect(response.status).toBe(500);
+    const result = await response.json();
+    expect(result.ok).toBe(false);
+    expect(JSON.stringify(result)).not.toContain('private database detail');
+    expect(result.id).toBeUndefined();
   });
 
   it('rejects oversized JSON before writing to the database', async () => {

@@ -2,6 +2,8 @@
 
 Server dùng Express 5 và ES modules, kết nối PostgreSQL qua `pg.Pool` trong `db.mjs`. `app.mjs` tạo ứng dụng qua `createApiApp()` và giữ hàm `createApiServer()` trả về HTTP server để khởi động, kiểm thử và đóng kết nối như trước. `index.mjs` nạp môi trường, gắn database adapter và chạy server.
 
+Nghiệp vụ tư vấn nằm trong [module Consultations](modules/consultations/README.md): routes, controller, service, repository và validator. Module dùng pool được truyền từ `index.mjs`, không tạo kết nối hoặc database riêng. `app.mjs` chỉ gắn router tại `/api/consultations`; Health và Catalog vẫn giữ vị trí hiện tại.
+
 ## Chạy trên máy
 
 Cài dependency bằng `npm install` từ thư mục gốc. Cấu hình `DATABASE_URL` trong `.env.local` trỏ tới PostgreSQL hiện có; với Supabase pooler, dùng kết nối TLS như hướng dẫn trong `supabase/README.md`. Không chạy migration chỉ để khởi động Express.
@@ -44,8 +46,11 @@ Các response lỗi dùng JSON; lỗi database trả thông báo chung. Middlewa
 ```sh
 npm run test:server
 npm run db:server:check
+npm run test:consultations:db
 ```
 
 Kiểm thử API dùng database adapter giả lập, không ghi database thật. Lệnh `db:server:check` kiểm tra kết nối thật bằng truy vấn chỉ đọc.
+
+`test:consultations:db` gọi HTTP API với dữ liệu giả lập qua repository thật trong một transaction, đọc lại bản ghi để đối chiếu, rồi rollback và xác nhận bản ghi thử không còn. Không gửi email hoặc gọi điện.
 
 Bản build frontend trong `dist/` không chứa tiến trình API. Khi triển khai, chạy `npm run server` như một dịch vụ riêng và cấu hình reverse proxy cho `/api`, hoặc cấu hình API khác origin bằng các biến ở trên. Server xử lý SIGINT/SIGTERM để đóng HTTP server và pool. Nền tảng chạy API cần cài dependency phát triển vì `db.mjs` hiện dùng `loadEnv` từ Vite; nếu bỏ dependency phát triển, cần tách phần nạp môi trường trước.

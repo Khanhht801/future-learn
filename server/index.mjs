@@ -6,11 +6,11 @@
  * Default address: http://127.0.0.1:3001 (override with API_HOST / API_PORT).
  */
 import { createApiServer } from './app.mjs';
+import { createConsultationsRepository } from './modules/consultations/index.mjs';
 import {
   checkDatabaseHealth,
   createDatabasePool,
   getCatalogSummary,
-  insertConsultationRequest,
   loadServerEnv,
 } from './db.mjs';
 
@@ -24,10 +24,10 @@ const pool = await createDatabasePool(env);
 const server = createApiServer({
   corsOrigin,
   trustProxy,
+  consultationsRepository: createConsultationsRepository(pool),
   db: {
     checkHealth: () => checkDatabaseHealth(pool),
     getCatalogSummary: () => getCatalogSummary(pool),
-    insertConsultation: payload => insertConsultationRequest(pool, payload),
   },
 });
 

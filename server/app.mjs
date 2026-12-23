@@ -1,11 +1,12 @@
 ﻿/** Express API for the learning catalog, health checks and consultation intake. */
 import http from 'node:http';
 import express from 'express';
-import { validateConsultationPayload } from './validation.mjs';
+import { createConsultationsModule } from './modules/consultations/index.mjs';
 import { createRateLimiter } from './rate-limit.mjs';
 
 export function createApiApp({
   db,
+  consultationsRepository,
   corsOrigin = '',
   trustProxy = false,
   consultationLimiter = createRateLimiter({ windowMs: 15 * 60 * 1000, max: 10 }),
@@ -41,38 +42,10 @@ export function createApiApp({
     res.json({ ok: true, catalog });
   });
 
-  app.post('/api/consultations', (req, res, next) => {
-    // Express only honors forwarded IPs when the connecting proxy is trusted.
-    const limit = consultationLimiter.check(req.ip || req.socket.remoteAddress || 'unknown');
-    if (!limit.allowed) {
-      return res.set('Retry-After', String(limit.retryAfterSec)).status(429).json({
-        ok: false,
-        message: 'Bạn vừa gửi quá nhiều yêu cầu. Vui lòng thử lại sau ít phút.',
-      });
-    }
-    if (!req.is('application/json')) {
-      return res.status(415).json({ ok: false, message: 'Vui lòng gửi dữ liệu dạng application/json.' });
-    }
-    next();
-  }, express.json({ limit: '16kb', strict: false, inflate: false }), async (req, res) => {
-    const validation = validateConsultationPayload(req.body);
-    if (!validation.valid) {
-      return res.status(400).json({
-        ok: false,
-        message: 'Vui lòng kiểm tra lại các thông tin còn thiếu.',
-        errors: validation.errors,
-      });
-    }
-
-    const created = await db.insertConsultation(validation.data);
-    res.status(201).json({
-      ok: true,
-      id: created.id,
-      status: created.status,
-      created_at: created.created_at,
-      message: 'Cảm ơn bố mẹ! Yêu cầu tư vấn đã được ghi nhận, FutureLearn sẽ liên hệ sớm nhất.',
-    });
-  });
+  app.use('/api/consultations', createConsultationsModule({
+    repository: consultationsRepository,
+    limiter: consultationLimiter,
+  }));
 
   app.use((req, res) => {
     res.status(404).json({ ok: false, message: 'Không tìm thấy endpoint.' });

@@ -95,23 +95,6 @@ export async function checkDatabaseHealth(pool) {
   };
 }
 
-export async function insertConsultationRequest(pool, payload) {
-  const { rows } = await pool.query(
-    `INSERT INTO public.consultation_requests
-      (profile_id, full_name, phone_number, consultation_class, channel)
-     VALUES ($1, $2, $3, $4, $5)
-     RETURNING id, status, created_at`,
-    [
-      payload.profile_id || null,
-      payload.full_name,
-      payload.phone_number,
-      payload.consultation_class,
-      payload.channel,
-    ],
-  );
-  return rows[0];
-}
-
 export async function getCatalogSummary(pool) {
   const { rows } = await pool.query(`
     SELECT
