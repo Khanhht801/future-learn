@@ -39,20 +39,20 @@ describe('consultation list authentication and permissions', () => {
     expect(repository.list).not.toHaveBeenCalled();
   });
 
-  it('rejects ordinary users even if they claim an admin role in user metadata', async () => {
-    const { url, repository } = await start({ user: { id: 'ordinary-user', user_metadata: { role: 'admin' } } });
+  it('temporarily allows verified users outside the manager list', async () => {
+    const { url, repository } = await start({ user: { id: 'ordinary-user' } });
     const response = await fetch(url, { headers: { Authorization: 'Bearer user-token' } });
-    expect(response.status).toBe(403);
-    expect((await response.json()).ok).toBe(false);
-    expect(repository.list).not.toHaveBeenCalled();
+    expect(response.status).toBe(200);
+    expect((await response.json()).ok).toBe(true);
+    expect(repository.list).toHaveBeenCalledTimes(1);
   });
 
-  it('denies access when no managers have been configured', async () => {
+  it('does not require manager configuration during the temporary policy', async () => {
     const { url, repository } = await start({ managers: '' });
     const response = await fetch(url, { headers: { Authorization: 'Bearer manager-token' } });
-    expect(response.status).toBe(403);
+    expect(response.status).toBe(200);
     await response.json();
-    expect(repository.list).not.toHaveBeenCalled();
+    expect(repository.list).toHaveBeenCalledTimes(1);
   });
 
   it('returns the list and count to a verified manager', async () => {

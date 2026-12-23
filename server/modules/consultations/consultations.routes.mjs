@@ -3,7 +3,8 @@ import { validateConsultationPayload } from './consultations.validator.mjs';
 
 export function createConsultationsRoutes({ controller, limiter, security }) {
   const router = Router({ caseSensitive: true });
-  router.get('/', security.authenticate, security.requirePermission('consultations:read'), controller.list);
+  // Temporary policy: any authenticated user may read; manager allowlist is suspended.
+  router.get('/', security.authenticate, controller.list);
   router.post('/', (req, res, next) => {
     const limit = limiter.check(req.ip || req.socket.remoteAddress || 'unknown');
     if (!limit.allowed) {

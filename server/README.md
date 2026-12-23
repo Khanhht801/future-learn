@@ -27,7 +27,7 @@ Server mặc định tại `http://127.0.0.1:3001`. Chạy `npm run dev` trong t
 | `API_PORT` | `3001` |
 | `API_CORS_ORIGIN` | Để trống khi cùng origin; đặt origin frontend cụ thể nếu API khác origin |
 | `API_TRUST_PROXY` | Mặc định không tin proxy; chỉ đặt IP/subnet proxy đã biết, hoặc `loopback` nếu reverse proxy thực sự chạy trên cùng máy |
-| `CONSULTATION_MANAGER_IDS` | Danh sách User UID của Supabase được phép xem tư vấn, phân cách bằng dấu phẩy; để trống thì không ai có quyền |
+| `CONSULTATION_MANAGER_IDS` | Tạm không áp dụng cho GET tư vấn; giữ cấu hình để dùng lại khi bật kiểm tra quyền quản lý |
 | `VITE_API_BASE_URL` | Biến build của frontend khi API khác origin, ví dụ `https://api.example.com`; không thêm `/api` |
 
 `API_TRUST_PROXY` nhận danh sách địa chỉ/subnet phân cách bằng dấu phẩy theo cấu hình Express. Chỉ tin các proxy thực sự kiểm soát và ghi đè header chuyển tiếp. Giới hạn gửi tư vấn dùng `req.ip`; mặc định bỏ qua `X-Forwarded-For` do client tự gửi.
@@ -39,7 +39,7 @@ Server mặc định tại `http://127.0.0.1:3001`. Chạy `npm run dev` trong t
 | GET | `/api/health` | Tình trạng server và kết nối database |
 | GET | `/api/catalog/summary` | Số lượng nội dung đã xuất bản |
 | POST | `/api/consultations` | Kiểm tra và lưu yêu cầu tư vấn |
-| GET | `/api/consultations` | 50 yêu cầu mới nhất; cần Bearer access token hợp lệ và quyền `consultations:read` |
+| GET | `/api/consultations` | 50 yêu cầu mới nhất; tạm cho mọi tài khoản có Bearer access token hợp lệ, không kiểm tra danh sách quản lý |
 
 POST yêu cầu `Content-Type: application/json`, body tối đa 16 KiB, không nhận body nén. Các trường: `full_name`, `phone_number` (10 chữ số), `consultation_class`, `channel` (`ambassador`, `advertising`, `school`, `other`). Response thành công là 201; lỗi kiểm tra dữ liệu là 400, quá dung lượng là 413, sai định dạng là 415, quá tần suất là 429 kèm `Retry-After`. Giới hạn mặc định: 10 lần gửi/IP/15 phút, lưu trong bộ nhớ từng tiến trình và được đặt lại khi khởi động lại server.
 
